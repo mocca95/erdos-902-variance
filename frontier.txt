@@ -1,0 +1,14 @@
+Product sampling, including saturation: 4096 vectors checked
+Transitive base, n=6, M=40, eps=1/1000: uniform cost 4.832911, fixed-point upper bound 0.625000
+Injection test, overlap 0: joint mean 1, bound 1
+Injection test, overlap 1: joint mean 16/3, bound 25
+Injection test, overlap 2: joint mean 31, bound 625
+Fixed weight 6n on 13n rows: three integer inequalities verified
+n=512: union bound below 2^-99
+Numerical root, k=2: X_k/2^k = 3.33776
+Numerical root, k=3: X_k/2^k = 4.37602
+Numerical root, k=4: X_k/2^k = 5.33089
+Numerical root, k=8: X_k/2^k = 8.69454
+Numerical root, k=16: X_k/2^k = 14.78379
+Numerical root, k=32: X_k/2^k = 26.45620
+Quotient test, all nonempty subsets of F_2^4 by number of selected vectors: {0: 49335, 3: 16200}

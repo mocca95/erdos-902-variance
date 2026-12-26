@@ -1,8 +1,29 @@
-# Coupling successive witnesses in Schütte’s tournament problem
+# Bounds and construction limits for Schütte’s tournament problem
 
-Tony Montero Canete · 26 December 2026 · **Partial result for [Erdős problem 902](https://erdosproblemaday.com/problem/902)**
+Tony Montero Canete · 26 December 2026 · **Partial results for [Erdős problem 902](https://erdosproblemaday.com/problem/902)**
 
-[Read the new paper](output/pdf/cascade.pdf) · [LaTeX source](cascade.tex) · [Channel certificate](channel.py) · [Joint certificate](cascade.py) · [Research log in Spanish](RESEARCH.md)
+A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. The [unrestricted lower bound](output/pdf/cascade.pdf) on this page is still $(0.7755-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
+
+## How much independent noise can a Schütte tournament tolerate?
+
+[Proof](output/pdf/noise.pdf) · [Source](noise.tex) · [Experiments](frontier.py) · [Research log in Spanish](RESEARCH.md)
+
+For independent orientations with any probabilities in $[\varepsilon,1-\varepsilon]$, if $n\varepsilon\to\infty$ and $M\le(\ln 2-\delta)n^2 2^n$ for a fixed $\delta>0$, then the probability of $S_n$ tends to zero. This matches the leading constant achieved above the threshold by fair orientations. The same obstruction applies to independent reversals in an arbitrary base tournament. At $M\le Cn2^n$ with fixed $C<1$, even $2^n\varepsilon\to\infty$ suffices for failure with high probability. The paper gives additional bounds in between.
+
+The proof samples target sets using a fixed point and bounds a weighted second moment. For very sparse reversals it assigns opponents to distinct slots at targets and averages over the assignments. The theorem does not preclude exceptional deterministic tournaments.
+
+### Two companion notes
+
+* [All column intersections in random local models](output/pdf/blocks.pdf) · [Source](blocks.tex). For fixed $k\ge 2$, a local binary array must cover every $n$ rows by zeros and leave more than $n$ common ones in every $k$ columns. A sharp threshold applies when $2^{n+o(n)}$ columns are independent and identically distributed and groups of $o(n)$ rows are independent within each column. A fixed-weight example on $13n$ rows for $k=2$ shows why this qualification matters.
+* [Obstructions to affine and cyclic constructions](output/pdf/obstructions.pdf) · [Source](obstructions.tex). A bipartite construction with one side made of parallel translates of binary dimension $n$ needs $\Omega(n^2)$ translates even at fixed positive density. Arbitrary nonempty subsets require $\Omega(n\log n)$ translates. The paper also treats binary rank, the special case with all nonzero linear forms as rows, and a cyclic rule for comparisons between teams in ordinary tournaments.
+
+Run `make frontier` with Python 3.10+ to compare the [finite tests](frontier.py) with their [recorded output](frontier.txt). They check the sampling inequality on a finite grid, compare exact joint weights by two methods, check the fixed-weight example and exhaust all nonempty subsets of the four-dimensional binary space for a quotient lemma. The tabulated roots are numerical. None of the three proofs depends on the experiments. Use `make frontier-pdf` with pdfLaTeX to rebuild the three PDFs.
+
+## Coupling successive witnesses in Schütte’s tournament problem
+
+[Revision submitted as 6Z9EST](https://github.com/mocca95/erdos-902-variance/tree/a07f7e0cad4ce76fac1df70d758612716d7066bc) · [Submission page if public](https://erdosproblemaday.com/submission/6z9est)
+
+[Read the second paper](output/pdf/cascade.pdf) · [LaTeX source](cascade.tex) · [Channel certificate](channel.py) · [Joint certificate](cascade.py) · [Research log in Spanish](RESEARCH.md)
 
 Let $f(n)$ be the minimum order of a tournament on at least $n$ vertices in which every $n$-set has a common predecessor. The new lower bound is
 
@@ -28,7 +49,7 @@ Run these commands from this directory with Python 3.10 or later. No third-party
 | `python3 cascade.py` | Uses [certify.py](certify.py) for logarithms. Checks the information bound for the signal, the six pairs of inequalities and the three positive linear combinations | [cascade.txt](cascade.txt) |
 | `python3 diagnostics.py` | Demonstrates the dependence issue on two bits exactly and compares the profile identities numerically at eleven depths | [diagnostics.txt](diagnostics.txt) |
 
-The first two programs certify the proof. The third is a separate experiment. An [independent rational implementation](independent902.py) reads only the two literal tables and enumerates all information and size endpoints jointly. Run it with `python3 independent902.py` and compare the [output](independent902.txt). `make signals` also compares all four outputs. Use `make signals-pdf` to rebuild the new PDF with pdfLaTeX.
+The first two programs certify the proof. The third is a separate experiment. An [independent rational implementation](independent902.py) reads only the two literal tables and enumerates all information and size endpoints jointly. Run it with `python3 independent902.py` and compare the [output](independent902.txt). `make signals` also compares all four outputs. Use `make signals-pdf` to rebuild the second PDF with pdfLaTeX.
 
 ## First paper · Conditional variance in Schütte’s tournament problem
 
@@ -62,7 +83,7 @@ Use Python 3.10 or later with only the standard library. Run each script from th
 
 Only the first script enters the proof. It bounds logarithms by rational series and square roots by integer square roots. The second uses a different entropy formula. The third uses exact fractions for the counts and floating point for the entropy tests. The finite examples do not establish an asymptotic estimate.
 
-Use `make check audit examples` for all three comparisons. Use `make paper` with pdfLaTeX and the packages listed in the source to rebuild the PDF, or `make all` to run both papers’ checks and rebuild the PDFs.
+Use `make check audit examples` for all three comparisons. Use `make paper` with pdfLaTeX and the packages listed in the source to rebuild the PDF, or `make all` to run all checks and rebuild the PDFs.
 
 ## Authorship and review
 

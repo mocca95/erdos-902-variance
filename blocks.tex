@@ -1,0 +1,268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\HH}{\mathsf H}
+\newtheorem{theorem}{Theorem}
+\title{All column intersections in random local models\\for Sch\"utte's tournament problem}
+\author{Tony Montero Canete}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A local model for Sch\"utte's problem asks for a binary array covering
+every $n$-set of rows by zeros in one column, with more than $n$ ones
+in the intersection of every $k$ columns.
+For $2^{n+o(n)}$ independent identically distributed columns, we give
+the sharp first-order threshold for the number of rows when groups of
+$o(n)$ rows are independent within each column. The groups may have
+arbitrary internal laws. In this class, independent bits with a
+vanishing bias attain the threshold. This result concerns a random
+construction and does not give a new lower bound for tournaments.
+\end{abstract}
+
+\section{The local model}
+Let $n\ge k+1$. In a tournament of order at least $n$ where every $n$-set has a common predecessor,
+fix $n-k-1$ vertices and let $R$ be their common predecessors.
+For each vertex $v$ form a column on $R$, with a one at $u$ if
+$u=v$ or $u$ beats $v$. Every $n$ rows admit a column zero throughout
+them. Every $k$ columns have at least $n+1$ common ones.
+Indeed, common predecessors of the fixed vertices and the $k$ column
+indices give such ones. If a set of at most $n-1$ vertices had at
+most $n$ common predecessors, adjoin a vertex beating all those
+predecessors and obtain a contradiction. By padding, the properties hold for at most $n$ rows and at most $k$ columns respectively. For background on the tournament problem see \cite{jeffries}. The argument below concerns all tuples at once. Related methods include second moments for symmetric properties of random codes \cite{random} and likelihood weighting in mutual covering \cite{mutual}.
+
+Let $L=\ln 2$. For a fixed integer $k\ge2$ write $X_k>2^k$ for the
+unique solution of
+\[
+ X_k D(1/X_k\Vert 2^{-k})=kL,\qquad
+ D(t\Vert u)=t\ln(t/u)+(1-t)\ln((1-t)/(1-u)).
+\]
+The left side as a function of $X>2^k$ starts at zero and has
+positive derivative $\ln((1-1/X)/(1-2^{-k}))$ tending to a positive
+constant. With $X=2^k z$ and $z$ of order $k$ the left side equals
+$z-1-\ln z+O(z2^{-k})$, so
+\[
+ X_k=2^k\big(kL+\ln(kL)+1+o(1)\big) \qquad(k\to\infty).
+\]
+
+\begin{theorem}
+Take $m=(X+o(1))n$ rows with $X\ge1$ fixed and $M=2^{n+o(n)}$
+independent columns of the same law $\mu$. Partition the rows
+into groups, each of size at most $h=o(n)$, which are independent
+under $\mu$. The groups, their individual laws and $\mu$ may vary
+with $n$. Consider the two requirements
+\begin{enumerate}
+\item Every $n$ rows admit a column zero throughout them.
+\item Every $k$ distinct column indices have more than $n$ common ones.
+\end{enumerate}
+If $X<X_k$ and $m\ge n$, the probability of satisfying both tends
+to zero. If $X>X_k$ there is a choice with independent bits satisfying
+both with probability tending to one.
+\end{theorem}
+
+For the upper side choose the probability of zero to be
+$(n^2/M)^{1/n}$, which tends to $1/2$. The probability of a missed
+$n$-set is at most $2^m e^{-n^2}$ after a union bound.
+For any $k$ column indices the number of common ones is binomial
+with success probability $2^{-k}+o(1)$. The lower-tail Chernoff
+bound, multiplied by $M^k$, tends to zero by the strict inequality
+in the threshold definition.
+
+We prove the lower side by contradiction. Suppose both properties
+hold with probability at least a constant $\gamma>0$ along a
+subsequence with $X<X_k$. All subsequent estimates are on this
+subsequence.
+
+\section{Extrapolating the coverage constraint}
+
+For rows $U$, let $d(U)=-\log_2\mu(\text{zero on }U)$.
+Every $|U|\le n$ satisfies $d(U)\le\log_2(M/\gamma)=n+o(n)$ by
+padding $U$ to an $n$-set and using a union bound over the columns.
+The cost $d$ adds across groups. In particular, if $G_b$ are
+the groups then $\sum_b d(G_b)=O_X(n)$, by packing whole groups
+greedily into subsets of at most $n$ rows. All but the last
+subset have more than $n-h$ rows.
+
+Discard the groups with $d(G_b)>n\sqrt{h/n}$. They contain
+$O_X(\sqrt{nh})=o(n)$ rows in total. On the remaining set $R_0$
+we claim that there is some $0\le\alpha\le1$ with
+\begin{equation}\label{extension}
+ d(U)\le (1-\alpha)n+\alpha|U|+o(n)
+ \qquad (U\subseteq R_0).
+\end{equation}
+The error is uniform and $\alpha$ may vary with $n$.
+
+To prove this, choose one subset $V_b\subseteq G_b$ in each
+retained group, allowing a probability distribution over the
+subsets in each group. Maximize $\sum_b \E d(V_b)$ subject to
+$\sum_b\E|V_b|\le n$. An extreme optimum is deterministic in
+all but at most one group. Indeed, the number of positive
+variables is at most the number of probability normalization
+constraints plus one. Replacing the possible fractional choice
+by the empty set loses at most $n\sqrt{h/n}=o(n)$ in the objective.
+The integral optimum is at most $n+o(n)$ by the coverage
+constraint. Linear programming duality now gives some $\alpha\ge0$
+with
+\[
+ \alpha n+\sum_b\max_{V\subseteq G_b}
+                 (d(V)-\alpha |V|)\le n+o(n).
+\]
+Each maximum is nonnegative, so $\alpha\le1+o(1)$.
+Truncating it to $1$ changes the bound by $o(n)$ since $m=O(n)$.
+This proves~\eqref{extension}.
+
+\section{An exponential tilt with a small information cost}
+
+In this section let $\mu$ also denote its projection onto the
+retained rows. Identify a column with its set of ones.
+For $0\le x\le1$, a fixed set $S\subseteq R_0$ and $P\sim\mu$,
+\[
+ \E(1-x)^{|S\cap P|}
+ =\E_V\mu(\text{zero on }V)
+ \ \ge\ 2^{-B}(1-xp)^{|S|},
+ \qquad
+ B=(1-\alpha)n+o(n),\quad p=1-2^{-\alpha}.
+\]
+Here $V$ includes each row of $S$ independently with probability $x$,
+and the inequality is~\eqref{extension}. For $k$ independent
+columns let $T$ count their common ones on $R_0$. Iteration on any
+$r\le k$ columns and monotonicity under adding columns yield
+\begin{equation}\label{laplace}
+ Z(\lambda)=\E_{\mu^k}e^{-\lambda T}
+ \ge 2^{-rB}(1-p^r+p^r e^{-\lambda})^{|R_0|}
+ \quad (\lambda\ge0).
+\end{equation}
+
+Write $x_n=|R_0|/n\to X$ and, for $0<y<x_n$, put
+\[
+ I_y(x_n,u)=
+ \begin{cases}
+  x_nD(y/x_n\Vert u)&x_nu>y,\\
+  0&x_nu\le y .
+ \end{cases}
+\]
+Choose $0<y<1$ so close to $1$ that $I_y(X,2^{-k})<kL$.
+There is some $\lambda\ge0$ such that the law
+\[
+ \frac{dQ}{d\mu^k}=\frac{e^{-\lambda T}}{Z(\lambda)}
+\]
+has $\E_Q T=yn$, or take $\lambda=0$ if the original expectation
+is at most $yn$. Existence follows by continuity since
+$\Pr_{\mu^k}(T=0)>0$ by~\eqref{extension}. In the case
+$\lambda>0$,~\eqref{laplace} gives
+\[
+ \KL(Q\Vert\mu^k)=-\lambda yn-\ln Z(\lambda)
+ \le rBL+n I_y(x_n,p^r),
+\]
+by maximizing the last expression from the binomial Laplace
+bound over $\lambda\ge0$. This inequality holds also when
+$\lambda=0$. Moreover $\lambda=O_{X,k,y}(1)$, since the
+nonnegativity of the divergence gives $\lambda yn\le-\ln Z(\lambda)$
+in the positive case, and the latter is $O(n)$ by~\eqref{laplace}.
+
+We claim that for some constant $\eta>0$,
+\begin{equation}\label{cost}
+ \KL(Q\Vert\mu^k)\le (kL-\eta)n .
+\end{equation}
+If $\alpha$ is smaller than a sufficiently small fixed positive
+constant, choose $r=k-1$. Then $x_n p^{k-1}<y$ and the claim
+follows. Otherwise choose $r=k$ and set
+$F(a)=I_y(x_n,(1-2^{-a})^k)$ on $0<a\le1$. We have
+$F(a)\le a F(1)$. Indeed, where $u=(1-2^{-a})^k>y/x_n$,
+\[
+ F(a)\le\frac{x_n u-y}{1-u},\qquad
+ aF'(a)=\frac{kaL}{2^a-1}\frac{x_n u-y}{1-u}\ge F(a).
+\]
+The first bound drops the nonpositive term of the divergence
+and uses $\ln(1+t)\le t$. The second uses $2^a-1\le a$ and
+$kL\ge1$. Thus $F(a)/a$ is nondecreasing. Consequently
+\[
+ \KL(Q\Vert\mu^k)/n\le (1-\alpha)kL+\alpha I_y(x_n,2^{-k})+o(1).
+\]
+As $\alpha$ is bounded below in this case,~\eqref{cost} follows.
+
+\section{Finding a bad tuple in the sampled columns}
+
+The tilted law $Q$ is symmetric in its $k$ column indices. For
+$J\subseteq[k]$ of size $j$ write $Q_J$ for the marginal and
+$L_J=\ln(dQ_J/d\mu^j)$. Symmetry and the entropy chain rule give
+\[
+ \E_Q L_J=\KL(Q_J\Vert\mu^j)
+ \le\frac jk\KL(Q\Vert\mu^k)
+ \le jn(L-\eta/k).
+\]
+In fact the mean negative log likelihood under the reference
+product law scales exactly by $j/k$, and the entropy of $j$
+coordinates is at least $j/k$ of the total entropy since the
+successive conditional entropies are nonincreasing.
+
+The law $Q$ remains a product across groups because $T$ is
+additive across them. Each $L_J$ is a sum of independent terms
+bounded in absolute value by $\lambda |G_b|$ for each retained
+group $b$. This holds first for the full likelihood ratio by
+its definition and then for each marginal by averaging the
+ratio. Hence the variances of $T$ and of each $L_J$ are
+$O(\sum_b |G_b|^2)=o(n^2)$.
+With $Q$-probability $1-o(1)$ we therefore have simultaneously
+\[
+ T\le (1+y)n/2,\qquad
+ L_J\le jn(L-\eta/(2k))\quad(\emptyset\ne J\subseteq[k]).
+\]
+Call this event $E$. Even after restoring the discarded $o(n)$
+rows, a tuple in $E$ has fewer than $n$ common ones.
+
+For each ordered tuple of distinct column indices, give it
+weight $W=\mathbf1_E\,dQ/d\mu^k$ evaluated on the corresponding
+columns. The expected weight is $1-o(1)$. For two tuples with
+$j\ge1$ common indices, condition on their common columns.
+The two remaining sets of columns are independent, and the
+conditional expected weight of either tuple is at most
+$\exp(jn(L-\eta/(2k)))$. Indeed it vanishes if the shared
+marginal likelihood test fails, and otherwise is bounded by
+the marginal likelihood ratio. The expected product of the
+two weights is at most the same bound since either weight has
+expectation at most one. Disjoint tuples are independent.
+
+There are $O_k(M^{2k-j})$ pairs with $j$ common indices. Dividing
+the variance of the total weight by the square of its mean
+gives the upper bound
+\[
+ O_k(1)\sum_{j=1}^k M^{-j}\exp(jn(L-\eta/(2k)))=o(1).
+\]
+With probability tending to one the total weight is positive.
+This contradicts the assumed probability of the two requirements
+and proves the theorem.
+
+\section{What changes without independent groups}
+For $k=2$ we have $X_2>13$, since $13D(1/13\Vert 1/4)<2L$ is equivalent to $16^{12}<13^{13}$. Nevertheless, take $m=13n$ and $M=2^n$ independent columns, each uniform among the sets of $6n$ ones. Both requirements hold with probability tending to one.
+
+For fixed $n$ rows the probability of avoiding them in one column is
+\[
+ q_n=\binom{12n}{6n}\big/\binom{13n}{6n}.
+\]
+Stirling's formula gives $\lim n^{-1}\ln(2^n q_n)>0$ since $2^{13}6^67^7>13^{13}$. The probability that any such set of rows goes uncovered is at most $2^{13n}\exp(-2^n q_n)=o(1)$.
+For two columns the probability of at most $n$ common ones is
+\[
+ \sum_{j=0}^n
+ \frac{\binom{6n}j\binom{7n}{6n-j}}{\binom{13n}{6n}}
+ \le (n+1)\frac{\binom{6n}n\binom{7n}{5n}}{\binom{13n}{6n}},
+\]
+since the ratio of successive summands is $(6n-j)^2/((j+1)(n+j+1))>1$ for $j<n$. Multiplying the bound by $4^n$ still gives exponential decay, by Stirling's formula and $13^{13}5^{10}>6^{12}7^{14}$. This proves the assertion. The fixed weight couples all rows within each column.
+
+\paragraph{Scope.}
+With $k=N-1$, the coefficient of $2^N n$ in this threshold
+diverges as $(L/2+o(1))N$ when $N$ tends to infinity after $n$.
+The theorem leaves open matrices with arbitrary dependence and
+the order of growth in Erd\H{o}s problem 902.
+OpenAI Codex (GPT-6) developed and drafted this argument under
+the submitter's direction.
+\begin{thebibliography}{9}
+\bibitem{jeffries} J. Jeffries, \href{https://arxiv.org/abs/2604.08790}{\emph{Schuttes property for sets of tournaments and an application to dice games}} (2026).
+\bibitem{random} V. Guruswami, J. Mosheiff, N. Resch, S. Silas and M. Wootters, \href{https://arxiv.org/abs/2009.04553}{\emph{Threshold rates for properties of random codes}} (2020).
+\bibitem{mutual} J. Liu, M. H. Yassaee and S. Verd\'u, \href{https://arxiv.org/abs/1901.00179}{\emph{Sharp bounds for mutual covering}} (2019).
+\end{thebibliography}
+\end{document}

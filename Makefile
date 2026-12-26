@@ -1,5 +1,5 @@
 .PHONY: all check audit examples paper
-all: check audit examples paper signals signals-pdf
+all: check audit examples paper signals signals-pdf frontier frontier-pdf
 
 check:
 	@mkdir -p tmp
@@ -39,3 +39,18 @@ signals-pdf:
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs cascade.tex > tmp/signal1.txt
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs cascade.tex > tmp/signal2.txt
 	cp tmp/pdfs/cascade.pdf output/pdf/cascade.pdf
+
+.PHONY: frontier frontier-pdf
+frontier:
+	@mkdir -p tmp
+	python3 frontier.py > tmp/frontier.txt
+	diff -u frontier.txt tmp/frontier.txt
+
+frontier-pdf:
+	@mkdir -p tmp/pdfs output/pdf
+	@set -e; for name in noise blocks obstructions; do \
+		for pass in 1 2 3; do \
+			pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs $$name.tex > tmp/$$name-$$pass.txt; \
+		done; \
+		cp tmp/pdfs/$$name.pdf output/pdf/$$name.pdf; \
+	done

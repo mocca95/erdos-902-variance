@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{How much independent noise can a Sch\"utte tournament tolerate?}
+\author{Tony Montero Canete}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $0<\eps\le1/2$. Let the edges on $M\ge n$ vertices be oriented independently, with arbitrary probabilities in $[\eps,1-\eps]$. Put $L=\ln 2$. If $n\eps\to\infty$ and $M\le (L-\delta)n^2 2^n$ for any fixed $\delta>0$, then with high probability some $n$ vertices have no common predecessor. Thus even nonuniform biases cannot improve the leading constant of the fair construction with nonvanishing probability in this range. We give bounds also for smaller noise. For example, on at most $C n2^n$ vertices with fixed $C<1$, independently reversing each edge of any tournament with probability $\eps\gg 2^{-n}$ destroys the property with high probability. Our convention here for $\gg$ is that the ratio tends to infinity. The unrestricted order of growth in Erd\H{o}s problem 902 remains open.
+\end{abstract}
+
+\section{Statements}
+A tournament of order $M\ge n$ has $S_n$ if every $n$-set has a common predecessor, a vertex beating the entire set. Equivalently, it has no dominating $n$-set, where a set dominates if it beats each outside vertex at least once. The classical random construction gives $f(n)\le (L+o(1))n^2 2^n$ for the least possible order $f(n)$ \cite{erdos}. The fair random tournament has a well-studied domination number \cite{lee}. For the generalized random tournament model see e.g.\ \cite{ms}. The point here is uniformity over all choices of biases, including arrays close to deterministic tournaments.
+
+All limits are as $n\to\infty$. Let $0<\eps\le1/2$ vary with $n$. All results apply both to independent reversals with probability $\eps$ in an arbitrary tournament and to arbitrary independent edge orientations with probabilities in $[\eps,1-\eps]$. Indeed, to generate the latter for $\eps<1/2$, first orient each pair independently with probability $(p-\eps)/(1-2\eps)$ in its designated direction, then independently reverse edges with probability $\eps$. We prove bounds uniform in the intermediate tournament. The case $\eps=1/2$ is immediate from the same reversal model.
+
+\begin{theorem}\label{main}
+Put $d=n\eps$, $a=1+\max\{0,\ln(1/d)\}$ and $B=n^2/a$. Suppose $a=o(n)$. In each of the following regimes $\PP(S_n)\to0$.
+\begin{enumerate}
+\item $d\to\infty$ and $\limsup M/(B2^n)<L$.
+\item $d\to0$ and $\limsup M/(B2^n)<L$.
+\item $M=o(B2^n)$, with no limit assumption on $d$.
+\end{enumerate}
+In the first regime the constant is best possible. If $M=\lceil (L+\delta)n^22^n\rceil$, the fair model has $S_n$ with probability tending to one.
+\end{theorem}
+The positive assertion follows from $\binom Mn(1-2^{-n})^{M-n}=o(1)$. We make no matching assertion for the second regime. Section~\ref{positive} strengthens part 3 to $\limsup M/(B2^n)<0.02$.
+
+\begin{theorem}\label{small}
+Fix an integer $\ell\ge1$ and a constant $0<C<\ell$. If
+\[
+ n\le M\le Cn2^n,\qquad
+ \frac{n\eps}{(n2^{-n})^{1/\ell}}\longrightarrow\infty,
+\]
+then $\PP(S_n)\to0$.
+\end{theorem}
+Thus a putative construction at the scale $n2^n$ would be fragile even under exponentially sparse independent errors. The theorem concerns a random perturbation and gives no deterministic lower bound at that scale.
+
+\section{Choosing the target distribution}
+Condition on the base tournament. Write $p_{ij}$ for the probability that $i$ beats $j$, with $p_{ii}=1/2$. Off the diagonal the entries are $\eps$ or $1-\eps$. The case $M=n$ is trivial, so assume $M>n$. For a probability vector $x$ put $r_i(x)=\sum_j p_{ij}x_j$. Choose $x$ and $Z>0$ with
+\begin{equation}\label{cap}
+ x_i=\min\{1/n,r_i(x)^n/Z\},\qquad \sum_i x_i=1.
+\end{equation}
+For each input vector, normalization uniquely determines the positive denominator, since the sum decreases strictly wherever it is below $M/n$. Continuity follows from positivity and monotonicity, and Brouwer's theorem supplies a fixed point. With $r_i=r_i(x)$, skew symmetry gives $\sum_i x_i r_i=1/2$. With $\HH(x)=-\sum_i x_i\ln x_i$, taking logarithms in \eqref{cap} and using Jensen gives
+\begin{equation}\label{entropy}
+ \ln Z\le \HH(x)+n\sum_i x_i\ln r_i\le \HH(x)-nL,\qquad Z\le M2^{-n}.
+\end{equation}
+
+\begin{lemma}\label{sampling}
+There is a distribution on $n$-sets $Y$ with inclusion probabilities $nx_j$ and
+\begin{equation}\label{product}
+ \E\prod_{j\in Y}t_j\le\left(\sum_j x_j t_j\right)^n
+ \quad(t_j\ge0).
+\end{equation}
+All indices with $nx_j=1$ are included. On the others the law assigns mass proportional to a product of positive weights. For two nonsaturated indices $i,j$ the weights satisfy
+\begin{equation}\label{ratio}
+ w_i/w_j\le x_i/[x_j(1-nx_i)].
+\end{equation}
+\end{lemma}
+\begin{proof}
+After including the saturated indices, let $m$ further elements be needed from $b$ remaining indices. The desired inclusion vector $y$ lies in the relative interior of $\{z\in[0,1]^b:\sum z_j=m\}$, the convex hull of all $m$-set indicators by inspection of its extreme points. Minimize
+\[
+ \ln\sum_{|S|=m}\exp\left(\sum_{j\in S}u_j\right)-y\cdot u
+\]
+on $\sum u_j=0$. It is coercive there since the polytope contains a relative ball about $y$. Its gradient at the minimum is zero (the gradient sums to zero), giving weights $w_j=e^{u_j}$.
+
+The generating polynomial $\E\prod_{j\in Y}(z+t_j)$ is monic of degree $n$ with only real nonpositive roots. In fact, apart from saturated factors and normalization the polynomial is the coefficient of $v^{b-m}$ in $\prod_j(v+w_j(z+t_j))$. For $\operatorname{Im} z>0$ all roots in $v$ lie strictly below the real axis. The same holds for derivatives by Gauss--Lucas, so the coefficient does not vanish. Reality and nonnegative coefficients prove the assertion. The arithmetic mean of the negated roots is $\sum_jx_jt_j$ by the coefficient of $z^{n-1}$. Their product gives \eqref{product} by AM--GM.
+
+Finally the inclusion indicators of any two nonsaturated indices have nonpositive covariance, since the elementary symmetric sums on the other weights satisfy $e_{m-2} e_m\le e_{m-1}^2$ by Newton's inequalities (out-of-range terms are zero). The ratio of the probabilities of including just $i$ and just $j$ out of these two is $w_i/w_j$, proving \eqref{ratio}.
+\end{proof}
+
+Define
+\[
+ b_i(Y)=\prod_{j\in Y}p_{ij},\quad
+ \Lambda(Y)=\sum_{i\notin Y} b_i(Y),\quad
+ A_j(Y)=\sum_{i\notin Y}b_i(Y)(1-p_{ij})\quad(j\in Y).
+\]
+The following two bounds are useful together.
+\begin{equation}\label{costs}
+ \E\Lambda\le Z,\qquad
+ \E\sum_{j\in Y}A_j\le d\big(e^4 Z+ M(1/4+1/n)^n\big).
+\end{equation}
+For the first apply \eqref{product} to each nonsaturated row and use \eqref{cap}. For the second, replace each off-diagonal $p_{ij}$ in that row by $p_{ij}(1+(1-p_{ij})/d)$, leaving the diagonal unchanged. The product bounds the sum of its first-order additions from above. Its mean is at most $(r_i+1/n)^n$ since $p_{ij}(1-p_{ij})\le\eps$. For $r_i\ge1/4$ this is at most $e^4r_i^n$. This proves \eqref{costs}.
+
+If $Z<1/n$, an independent random $Y$ and the union bound already give $\PP(S_n)\le 1/n$. In what follows assume $Z\ge1/n$, so $\ln M-\HH(x)=O(\ln n)$ and $\ln M=nL+O(\ln n)$ under either theorem.
+
+\section{Freezing a set of vertices}
+We record the selection argument explicitly. Let $D$ be a set of heavy indices, containing all saturated ones, and suppose $x(D)$ is small. For a family of good sets of probability at least $\gamma>0$, suppose with probability at least $\gamma/2$ the set is good and $|Y\cap D|\le b_0$. Fix the exact intersection with $D$ by averaging so that conditional probability of goodness is at least $\gamma/2$ and the bound on size holds. The remaining law is still product-weighted on sets of fixed size.
+
+If each good set marks at most $s_n=o(n)$ additional elements, these can also be fixed at the price of retaining a fraction at least $\exp(-o(n))$ under the new product-weighted law. Indeed, order the remaining elements uniformly, partition the good sets with their orderings by the positions of their marked elements, and choose one of the $\sum_{j\le s_n}\binom nj=\exp(o(n))$ possible patterns. Average over the values at these positions to fix them as well. Conditional only on these values at the specified positions, before imposing goodness or the marks, the unassigned set has the product-weighted law on the remaining light indices. Restrict to completions that were good with precisely this pattern. Equivalently, retain those unordered completions, since the marks depend on the set.
+
+Write $H$ for all fixed elements and $T$ for a remaining set, of size $k=n-|H|$. Write $\nu$ for the unrestricted product-weighted law on completions. If the remaining light mass is bounded below and $u_*=\max_{j\notin D} x_j$ satisfies $nu_*=o(1)$, then for any $j$ prescribed distinct light elements,
+\begin{equation}\label{collision}
+ \nu(\text{all prescribed elements occur})\le (C_1 n u_*)^j
+\end{equation}
+with a constant depending only on the mass bound. Indeed \eqref{ratio} shows that the largest remaining weight divided by the total is $O(u_*)$, even after removing any $O(n)$ indices. For sampling $k'$ elements, the inclusion probability of an element of weight $w$ is at most $k'w$ divided by the sum of weights minus $(k'-1)$ times the largest weight. This follows by extending all $(k'-1)$-sets in the elementary symmetric sums. Apply successively after prescribed inclusions.
+
+For Theorem~\ref{main} fix $\tau>0$ small and let $D=\{i:x_i>\exp(-(L-\tau)n)\}$. Its mass tends to zero by the entropy bound, since $|D|\le\exp((L-\tau)n)$ and
+$\ln M-\HH(x)\ge x(D)\ln(M/|D|)-\ln 2$ for nonempty $D$.
+We may take $b_0=o(n)$ by Markov's inequality. After the above restrictions $k=n-o(n)$, and for fixed $T$ the fraction of $T'$ having an overlap of size at least $j\ge1$ with $T$ under $\nu$ is at most
+\begin{equation}\label{pair}
+ \binom kj(C_1n u_*)^j\le \exp(-(L-\tau-o(1))nj).
+\end{equation}
+
+\section{Proof of Theorem~\ref{main}}
+It suffices by subsequences to treat $d\to\infty$, $d\to0$, and $d$ tending to a finite positive limit. In the last case we assume $M=o(n^22^n)$. Choose $\tau>0$ with $10\tau<L$ and $\limsup M/(B2^n)<L-10\tau$.
+
+\subsection{Controlling the contribution of individual targets}
+By \eqref{costs} and Markov's inequality we can retain a family of probability bounded away from zero with
+\begin{equation}\label{good}
+ \Lambda(Y)\le (L-9\tau)B.
+\end{equation}
+In the finite positive limit case we may in addition require $\Lambda=o(n^2)$ uniformly, since its expectation is $o(n^2)$. When $d\to\infty$ require also $\sum A_j\le d^{3/2}n^2$ and mark the elements with $A_j>nd^2$. There are at most $n/\sqrt d$. When $d$ is bounded, the mean of $\sum A_j$ is $o(n^2)$ by \eqref{costs}. For some $\beta_n\to0$ we can require $\sum A_j\le\beta_n^2 n^2$ and mark the at most $\beta_n n$ elements with $A_j>\beta_n n$. Each extra restriction costs probability $o(1)$.
+
+Use Section 3 and reveal all tournament edges incident to $H$. For a retained completion $T$ let $I_T$ consist of the vertices outside $H\cup T$ that beat all of $H$. Write $b_i=\prod_{j\in T}p_{ij}$ for $i\in I_T$ and
+\[
+ \Lambda'=\sum_{i\in I_T}b_i,\qquad A_j'=\sum_{i\in I_T} b_i(1-p_{ij}) \quad(j\in T).
+\]
+For each fixed $T$, these are sums of independent variables in $[0,1]$ with expectations $\Lambda(Y)$ and $A_j(Y)$, respectively. With probability $1-o(1)$ over the exposure we can retain a family $\mathcal F$ of $\nu$-mass $f\ge\exp(-o(n))$ satisfying
+\begin{align}
+ &\Lambda'\le (L-8\tau)B,\qquad
+ \Lambda'=o(n^2)\ \text{if }d\text{ tends to a finite positive limit},\label{after}\\
+ &\max_{j\in T}A'_j\le 2nd^2\ \text{if }d\to\infty,\qquad
+ \max_{j\in T}A'_j=o(n)\ \text{otherwise}.\notag
+\end{align}
+Indeed, for each fixed completion, sums of mean $\mu$ exceed $\mu+O(\sqrt{\mu\ln n}+\ln n)$ with probability at most $n^{-3}$ by Bernstein's inequality with an absolute constant chosen sufficiently large. Use a union bound over the $k+1$ sums and Markov's inequality for the fraction lost among the retained completions. Here $B/n\to\infty$. Fix a successful exposure.
+
+\subsection{A second moment with separate sets of targets and opponents}
+Independently place each remaining vertex in a pool $P$ with probability $p=n^{-4}$. For each $T\in\mathcal F$ use a nonnegative weight
+\[
+ W_T=p^{-k}\ind_{T\subset P}\, F_T.
+\]
+Given a pool containing $T$, the factor $F_T$ will depend only on edges from $I_T\setminus P$ into $T$. It is zero unless every such opponent loses to at least one member of $T$, and will satisfy $1-o(1)\le \E F_T\le1$ uniformly given the pool. For disjoint $T,T'$ these edges are disjoint. We will prove for $j=|T\cap T'|>0$, given any pool containing both sets,
+\begin{equation}\label{joint}
+ \E(F_T F_{T'})\le \exp((L-3\tau)nj).
+\end{equation}
+
+Here is why these facts suffice. In each weight also require that no vertex of $I_T\cap P$ beats $T$. The expected weight lost for each $T$ is at most $p\Lambda'=o(1)$, by the union bound and independence of the additional edges given the pool. Indeed, conditional on $T\subset P$, each vertex of $I_T$ enters the pool with probability $p$. Let $W$ be the average of these restricted weights under $\nu$ conditioned on $\mathcal F$. It has mean $1-o(1)$, and using the unrestricted weights as upper bounds for products gives
+\[
+ \E W^2\le 1+ f^{-1}\sum_{j=1}^k
+  \exp(-(L-\tau-o(1))nj)\,p^{-j}\exp((L-3\tau)nj)=1+o(1)
+\]
+by \eqref{pair}. Thus with probability tending to one some $H\cup T$ dominates. The pool is only an auxiliary randomization, so the same conclusion holds for the tournament alone.
+
+\subsection{Diverging or positive limiting \texorpdfstring{$d$}{d}}
+For each opponent $i\in I_T\setminus P$ take the indicator that it fails to beat all of $T$, divided by $1-b_i$, and multiply these independent factors to obtain $F_T$. The mean is one. Put $z=(1-\eps)^k$. Opponents common to two tests contribute factors
+\[
+ 1+\frac{b_i\prod_{t\in T'\setminus T}p_{it}
+ \left(1-\prod_{t\in T\cap T'}p_{it}\right)}{(1-b_i)(1-b_i')},
+ \qquad b_i'=\prod_{t\in T'}p_{it}.
+\]
+All other factors integrate to one. Hence
+\begin{equation}\label{direct}
+ \ln\E(F_TF_{T'})\le
+ \frac{(1-\eps)^{k-j}}{(1-z)^2}\sum_{t\in T\cap T'} A'_t.
+\end{equation}
+If $d$ tends to a finite positive limit this is $o(nj)$. If $d\to\infty$, choose $\gamma>0$ with $(L-3\tau)(1-\gamma)>L-7\tau$. For $j\le(1-\gamma)n$ the bound is $O(e^{-\gamma d/2}d^2 nj)=o(nj)$. For larger $j$ use $F_T\le\exp(\Lambda'/(1-z))$ and $\E F_{T'}=1$. As $z=o(1)$ this proves \eqref{joint}.
+
+\subsection{Vanishing \texorpdfstring{$d$}{d}}
+Classify the opponents $i\in I_T\setminus P$ as strong if all $p_{it}=1-\eps$ for $t\in T$, and weak otherwise. The $m$ strong opponents have $b_i=z$, where $1-z\sim d$ since $k\sim n$. Consequently $m\le (L-7\tau)B$ eventually by \eqref{after}. The weak opponents have $b_i\le\eps$.
+
+Our criterion for \eqref{joint} will be
+\begin{equation}\label{proj}
+ \E(F_T\mid\text{all tested edges into }J)\le \exp((L-3\tau)n|J|)
+ \qquad (J\subseteq T).
+\end{equation}
+Given the shared edges, the remaining tests for $T,T'$ are independent. The shared edges are a subset of the tested edges into $T\cap T'$, so the bound persists upon taking conditional expectations. Bound the first projected weight by \eqref{proj} and integrate the second, whose mean is at most one.
+
+Start with the weak opponents. Use the same normalized failure indicators as above. Under their product as a density the rows are independent, each conditioned to fail. Write $w_i=-\ln(1-b_i)$ and $D_{it}=\ind_{t\to i}$. For a fixed $t$, the expected load $\sum_i w_iD_{it}$ under this density, summing over the weak rows, is
+\[
+ \sum_i w_i(1-p_{it})/(1-b_i)\le (1-\eps)^{-2}A_t'=o(n).
+\]
+The summands are bounded by $2\eps$ for large $n$. By Bernstein and a union bound we can truncate the density to the event that the load at every $t$ is at most $\tau n$, losing $o(1)$ of its mean. For a fixed observation of the edges into $J$, a row with an observed loss has projected untruncated factor $e^{w_i}$. A row with no such loss has factor at most one, since conditioning on wins only makes failure less likely. If an observed load exceeds its cap, the truncated projection vanishes. Otherwise the product of the untruncated projections is at most $e^{\tau n|J|}$. This bounds the weak part.
+
+If $a\le\sqrt n$, treat the strong rows separately by the same construction. Each now has $w_i=-\ln(1-z)\sim a$ and the mean load per position is
+\[
+ m\,[-\ln(1-z)]\,\eps/(1-z)\le (L-6\tau)n
+\]
+for large $n$. Truncate the strong loads at $(L-5\tau)n$. Each summand is bounded by $2a$, so the probability of exceeding the cap at some position is at most $n\exp(-\Omega(n/a))=o(1)$ by Bernstein. The strong projection is at most $e^{(L-5\tau)n|J|}$.
+
+If $a>\sqrt n$, assign one position to each strong opponent, using each position at most $\lceil m/k\rceil$ times. Require the opponent to lose there, and normalize its indicator by $\eps$. These independent factors have product of mean one and projected product at most $\eps^{-|J|\lceil m/k\rceil}$. Since $\ln(1/\eps)=a-1+\ln n\sim a$ and $a=o(n)$,
+\[
+ \lceil m/k\rceil\ln(1/\eps)\le (L-5\tau)n
+\]
+eventually. Multiplying the weak and strong parts, which concern disjoint rows for each $T$, proves \eqref{proj}. This completes Theorem~\ref{main}.
+
+\subsection{A uniform constant for intermediate noise}\label{positive}
+For any $a=o(n)$ we show that $\limsup M/(B2^n)<0.02$ implies $\PP(S_n)\to0$. Only subsequences with $d$ tending to a finite positive limit need a further argument. On such a subsequence thin the noise parameter to $D=\min(d,10^{-4})$ by using the mixture from Section 1 with reversal probability $D/n$. Condition again on the resulting base tournament. In the rest of this subsection use $D/n$ in place of $\eps$, $a_*=1+\ln(1/D)\le10.211 a$ and $B_*=n^2/a_*$. Here $a_*$ is bounded along this subsequence.
+
+By \eqref{costs} we have $\E\Lambda\le0.20422 B_*$ and $\E\sum A_j\le0.000110 n^2$ eventually, using $a_*\ge 1+\ln(10^4)>10.21$ and $e^4<54.6$. Retain sets with
+\[
+ \Lambda\le0.26 B_*,\qquad \sum A_j\le0.001 n^2 .
+\]
+They have probability bounded away from zero since $0.20422/0.26+0.110<0.90$. Mark positions with $A_j>0.05n$, at most $0.02n$ of them. Use the freezing argument of Section 3 with $\tau=0.05$ for the heavy cutoff. The one change is that the number of patterns is now at most $\exp(0.099 n)$ by the binomial entropy bound at $0.02$. Thus $k\ge0.97n$, and after the same exposure and concentration as in \eqref{after} we have with high probability a family of mass at least $\exp(-0.100 n)$ with
+\[
+ \Lambda'\le0.261 B_*,\qquad \max_{j\in T} A_j'\le0.051 n.
+\]
+Use the pool and the truncations of the vanishing-$d$ proof. For the strong opponents, $z=(1-D/n)^k\ge1-D$ and $1-z\ge1-e^{-0.97D}\ge0.96D$. Thus $m\le0.262 B_*$, $-\ln(1-z)\le a_*$ and the mean load per position is at most $0.262n/0.96<0.28n$. For the weak rows the mean is below $0.06n$. Truncate the two loads at $0.32n$ and $0.08n$ respectively. All summands are bounded, so Bernstein's inequality again gives loss $o(1)$. The projection cost is now at most $\exp(0.40nj)$ on $j$ positions. Since $L-0.05-0.40>0.100$, the second moment sum still tends to zero after paying for the smaller family. This proves the uniform assertion.
+
+\section{Proof of Theorem~\ref{small}}
+If $\eps\ge n^{-5}$, Theorem~\ref{main}(3) applies along these indices. On the remaining subsequence $d<n^{-4}$. Suppose $\PP(S_n)\ge\eta>0$. We first show that $Z=\Omega_\eta(n)$. In any tournament with $S_n$ every $(n-1)$-set has at least $n+1$ predecessors. Otherwise pad its predecessors to an $n$-set and take a vertex beating this set. If the predecessor set is empty there is already a contradiction. Otherwise the new vertex is outside the original set. Adjoining it to that set leaves no common predecessor, contradicting $S_n$ (which extends to smaller sets by padding).
+
+Sample $Y$ independently of the reversals and remove a uniform member $j$ of $Y$. The removed vertex contributes at most one predecessor. Averaging over the removed position gives
+\[
+ \eta(n+1)\le 1+\E\left[\Lambda(Y)+\frac1n
+ \sum_{j\in Y}\sum_{i\notin Y} b_i(Y)\frac{1-p_{ij}}{p_{ij}}\right]
+ \le 1+(1+e^4)Z+o(1)
+\]
+by \eqref{costs}. Consequently $M=\Theta(n2^n)$ and $\ln M-\HH(x)=O(1)$.
+
+For $i\notin Y$ call $i$ strong if it beats all of $Y$ in the base tournament, and weak otherwise. Write $m(Y)$ for the number of strong opponents. Since $m(Y)(1-\eps)^n\le\Lambda(Y)$, we have $\E m(Y)\le (C+o(1))n$. Also
+\[
+ \E\sum_{\text{weak }i} b_i(Y)
+ \le (1-\eps)^{-1}\E\sum_{j\in Y} A_j(Y)=O(dn)=o(1).
+\]
+Choose $C<C'<\ell$ and $0<\beta<1-C'/\ell$. We may retain a family of probability at least a constant $\gamma>0$ with $m(Y)\le C'n$ and weak sum $o(1)$ uniformly, by Markov's inequality.
+
+Use Section 3 with $D=\{i:x_i>K/M\}$. By the bounded entropy deficit, choosing the constant $K$ large ensures $x(D)<\beta\gamma/2$. We can fix $H=Y\cap D$ with $|H|\le\beta n$ and retain conditional mass $f\ge\gamma/2$. No additional marks are needed. We have $k=n-|H|$, $\ell k-C'n=\Omega(n)$ and for fixed $T$,
+\begin{equation}\label{overlap}
+ \nu(|T\cap T'|\ge j)\le\binom kj(C_1nK/M)^j
+ \le (C_2 n2^{-n})^j
+\end{equation}
+for a constant $C_2$.
+
+For $Y=H\cup T$, give each $t\in T$ exactly $\ell$ labelled slots. Assign the $m=m(Y)$ strong opponents uniformly to distinct slots by a random injection. Require that every strong opponent lose its edge to the vertex of its assigned slot. Let $V_T$ be the average over the injections of the indicator of this requirement divided by $\eps^m$. It has mean one. Further restricting $V_T$ to the event that no weak opponent beats all of $Y$ costs $o(1)$ of this mean, since the weak tests use disjoint edges from the strong tests for the same $Y$.
+
+Consider unrestricted products $V_T V_{T'}$, using independent injections in the two averages. Every required edge is directed from the strong opponent to the target in the base tournament. Thus shared requirements must have both the same opponent and the same target, even if a target for one set is an opponent for the other. Conditional on the assignments, the mean of the normalized product is $\eps^{-R}$ for $R$ shared requirements. Given the first assignment there are at most $\ell j$ possible matches when $|T\cap T'|=j$. For any $s$ specified matches the probability of realizing them all in the second assignment is at most
+\[
+ \left(\frac{\ell}{\ell k-m(Y')+1}\right)^s\le(C_3/n)^s,
+\]
+by revealing the prescribed assignments successively. Expanding $(1+(\eps^{-1}-1))^R$ therefore gives
+\[
+ \E(V_T V_{T'})\le (1+C_3/(n\eps))^{\ell j}.
+\]
+Average the restricted weights under $\nu$ conditioned on the retained family. The average has mean $1-o(1)$ and second moment at most
+\[
+ 1+f^{-1}\sum_{j=1}^k
+ [C_2 n2^{-n}(1+C_3/(n\eps))^\ell]^j=1+o(1)
+\]
+by \eqref{overlap} and the hypothesis. Positivity supplies a dominating $n$-set with probability tending to one, contradicting $\PP(S_n)\ge\eta$. This proves Theorem~\ref{small}.
+
+\paragraph{Limitations and attribution.}
+These estimates do not rule out exceptional deterministic orientations. For example even in the last theorem the expected number of reversals in the whole tournament can grow exponentially. The proof uses no numerical assumptions. OpenAI Codex (GPT-6) developed and drafted this argument under the submitter's direction.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P. Erd\H{o}s, On a problem in graph theory, \emph{Math. Gaz.} 47 (1963), 220--223.
+\bibitem{lee} C. Lee, The domination number of a tournament, \emph{Kangweon-Kyungki Math. J.} 9 (2001), 21--28.
+\bibitem{ms} P. Manurangsi and W. Suksompong, \href{https://arxiv.org/abs/2105.00193}{\emph{Generalized kings and single-elimination winners in random tournaments}} (2021).
+\end{thebibliography}
+\end{document}

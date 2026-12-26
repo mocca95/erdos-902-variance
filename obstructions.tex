@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\spn}{\operatorname{span}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{Obstructions to affine and cyclic constructions\\for Sch\"utte's tournament problem}
+\author{Tony Montero Canete}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A tournament has property $S_n$ if every $n$ vertices have a common predecessor. In a bipartite tournament the requirement holds in both directions. We show that a bipartite construction with one side consisting of parallel binary affine spaces of dimension $k\le n+o(n)$ needs at least $\Omega(n^2)$ such spaces. The same bound holds for subsets of constant positive density in those translates. Even for arbitrary nonempty subsets, $\Omega(n\log n)$ translates are necessary when $k=n+O(\log n)$. The other side can be arbitrary. The proof combines a selection of rows with the linearity test over $\F$. We deduce that if both parts have size $O(n2^n)$, the binary rank of the bipartite incidence matrix is at least $2n+\log_2 n-O(1)$. We also give an obstruction to a cyclic construction of ordinary tournaments. These restrictions leave the order of growth in Erd\H{o}s problem 902 open.
+\end{abstract}
+
+\section{Parallel affine spaces}
+A predecessor beats all the specified vertices. We assume each part has at least $n$ vertices. With a one denoting a win by the row, the bipartite version of $S_n$ asks that every set of at most $n$ columns have a row of ones on that set, and every set of at most $n$ rows have a column of zeros there. A smaller set can be padded to size $n$. Equivalently, the second requirement says that no $n$ rows can together hit every column, where a hit means a one.
+
+In an attempt to attain the order $n2^n$ in Sch\"utte's problem \cite{erdos}, one could take about $n$ translates of a common space of size $2^n$. The following theorem rules out this possibility even for the bipartite version. Throughout, logarithms are to base two unless denoted by $\ln$.
+
+\begin{theorem}\label{main}
+Consider a sequence as $n$ tends to infinity. Suppose the columns consist of pairs $(i,z)$, $1\le i\le m$, $z\in Z_i\subseteq\F^k$, with $k\le n+o(n)$. The rows $a$ are arbitrary and their entries are
+\[
+ M(a,(i,z))=r_i(a)+u(a)\cdot z,\qquad
+ r(a)\in\F^m,\quad u(a)\in\F^k.
+\]
+Assume that for some integer $1\le L\le n$ every vector of $\F^k$ is an odd sum of at most $L$ members of $Z_i$, for each $i$. If $M$ satisfies the bipartite $S_n$ conditions, then
+\[
+ mL=\Omega(n^2).
+\]
+\end{theorem}
+For complete translates take $L=1$. In particular, if $k=n$ the model with complete translates needs $\Omega(n^2 2^n)$ columns. A set $Z$ of density greater than $1/2$ allows $L=3$, since $Z+Z=\F^k$ and $Z$ is nonempty. The theorem permits repeated columns and repeated rows. In particular it applies when the columns in the original binary matrix are the union of translates of a common $k$-dimensional subspace of column vectors. Choose a basis of that subspace and take $u(a)$ to be the entries of the basis columns on row $a$.
+
+\subsection{Three tools}
+\begin{lemma}\label{game}
+Suppose every set of at most $p$ columns has a common row of ones, and every set of at most $p$ rows has a common column of zeros, where $p\ge1$. With $R$ distinct rows and $C$ distinct columns,
+\[
+ RC\ge 4^p .
+\]
+For $p\ge2$ one also has $RC\ge (p+1)^2 4^{p-1}$.
+\end{lemma}
+\begin{proof}
+Delete duplicate rows and columns. The hypotheses on sets of at most $p$ survive. Let $v$ be the value of the finite zero-sum game whose payoff to the maximizing row player is the matrix entry. By minimax, there is a distribution on columns under which every row wins with probability at most $v$, and dually a distribution on rows under which every column wins with probability at most $1-v$. Take $p$ independent draws in each experiment. Counting common predecessors in expectation gives $Rv^p\ge1$ and $C(1-v)^p\ge1$. Multiply and use $v(1-v)\le1/4$.
+For $p-1$ draws in either experiment there are at least $p+1$ predecessors. Otherwise a single vertex of the sampled part beats all those predecessors by hypothesis, and appending that vertex eliminates them all. This proves the second bound.
+\end{proof}
+
+\begin{lemma}\label{diam}
+Let $U$ be a nonempty subset of $\F^k$. There is a subset $H\subseteq U$ of size at most $3(k-\log |U|)$ such that every element of $\spn U$ is a sum of elements of $H$ and at most two further elements of $U$.
+\end{lemma}
+\begin{proof}
+Start with $H$ empty. Initially the ambient space is $\F^k$. In the current ambient space of dimension $q$, let $U'$ be the current image of $U$. If every vector of $\spn U'$ is a sum of at most two members of $U'$ we stop. Otherwise choose a vector whose shortest representation has length $d\ge3$, and denote its summands by $b_1,\ldots,b_d$. These are independent. In each coset of their span two elements of $U'$ differ in at most two of these coordinates, since otherwise replacing the corresponding summands by the two elements would shorten the representation.
+
+A subset of $\F^d$ of diameter at most two has size at most $d+1$ when $d\ge3$. Indeed, translate one member to zero. The supports of size two form a pairwise intersecting family, and every singleton must lie in every such pair. With no pairs the bound is immediate. One pair gives at most four members. Two or more pairs form a star or the three edges of a triangle, giving at most $d+1$ members.
+
+Add lifts of the $b_j$ from $U$ to $H$ and quotient by their span in the current space. The number of distinct images falls by a factor at most $d+1$. Thus the nonnegative quantity $q-\log |U'|$ drops by at least $d-\log(d+1)\ge d/3$. The last inequality is equality at $d=3$ and the difference increases thereafter. The sum of the numbers $d$ is at most $3(k-\log |U|)$. At termination the kernel of the composite quotient is $\spn H$. Lift the final representations of length at most two, and use $H$ for the remaining difference.
+\end{proof}
+
+\begin{lemma}\label{blr}
+Let $g:V\to\F$ on a finite binary vector space $V$. If
+$\Pr_{x,y}[g(x)+g(y)\ne g(x+y)]<1/8$
+for independent uniform $x,y$, there is a linear form agreeing with $g$ on more than $7/8$ of $V$.
+\end{lemma}
+\begin{proof}
+This is the Fourier argument for the Blum--Luby--Rubinfeld test \cite{blr,bchks}. Put $f=(-1)^g$. For each linear form $\lambda$ put $\widehat f(\lambda)=\E_x f(x)(-1)^{\lambda(x)}$. The characters form an orthonormal basis, since any nonzero linear form has equally many zeros and ones and there are $|V|$ forms. Expanding in this basis yields
+\[
+ 3/4<\E_{x,y} f(x)f(y)f(x+y)
+ =\sum_\lambda \widehat f(\lambda)^3
+ \le \max_\lambda\widehat f(\lambda)
+ \sum_\lambda\widehat f(\lambda)^2=\max_\lambda\widehat f(\lambda).
+\]
+A coefficient greater than $3/4$ gives the asserted agreement.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{main}}
+Suppose along a subsequence that $mL=o(n^2)$, so $m=o(n^2)$. We will select fewer than $n$ rows that together hit every column. Call index $i$ eliminated if every column $(i,z)$ has been hit. The following criterion concerns a list of selected rows, allowing repetitions. If the sum of their $u$-vectors is zero and the sum of their $r_i$-bits is one, they eliminate $i$. Indeed the corresponding entries add to one for every $z$.
+
+\paragraph{Rows with the same linear part.}
+Set $t=\lceil\sqrt m\rceil=o(n)$. As long as two rows with the same $u$ differ at more than $t$ remaining indices, select both and discard those indices. By the criterion this costs $s\le2m/t=o(n)$ rows, where $s$ denotes the actual number selected, counting repetitions. If all indices have been discarded we already have a contradiction. Keep all columns of the remaining indices, including any previously hit columns. This restricted matrix satisfies both conditions in Lemma~\ref{game} for $p=n-s$. The row of ones comes from the original property. To find a column of zeros, append the $s$ selected rows to the specified rows before applying the original property, which excludes all discarded indices.
+
+\paragraph{Counting distinct linear parts.}
+Let $U=\{u(a)\}$ over all rows. We prove that $\log |U|\ge n-o(n)$. The restricted matrix has at most $m2^k\le 2^{n+o(n)}$ columns. In the proof of Lemma~\ref{game} its value $v$ satisfies $m2^k(1-v)^p\ge1$. Since $p=n-o(n)$, we have $v\le 1/2+o(1)$. Fix a distribution on its columns against which each row wins with probability at most $v$.
+
+Write $w_i$ for the mass of index $i$. Call an index heavy if $w_i\ge1/\sqrt{nt}$, and light otherwise. There are at most $\sqrt{nt}=o(n)$ heavy indices. For each $u$ and each pattern of bits $r_i$ on heavy indices that occurs for this $u$, choose one actual representative row. There are at most $|U|2^{o(n)}$ representatives. Every row differs from its representative only at columns in at most $t$ light indices, by the stopping condition of the first step.
+
+Draw $n$ independent columns from this distribution. Let $N_i$ be the number of draws at index $i$, and let $Q$ be the maximum number of draws in a union of at most $t$ light indices. Cauchy--Schwarz gives
+\[
+ \E Q^2\le t\sum_{i\text{ light}}\E N_i^2
+ \le t\left(n+\frac{n^2}{\sqrt{nt}}\right)=o(n^2).
+\]
+Thus for some deterministic $h=o(n)$, $Q\le h$ with probability at least $1/2$, for example by taking $h=\lceil\sqrt{2\E Q^2}\rceil$. Every sample has a row of ones by the original property, even though we are drawing from the restricted matrix. With probability at least $1/2$ its representative therefore wins on at least $n-h$ draws. For a fixed representative the probability of this event is at most
+\[
+ \binom nh v^{n-h}\le 2^{-n+o(n)}
+\]
+by a union bound over the positions that can be ignored, using $\log\binom nh=o(n)$ for $h=o(n)$. A second union bound gives $1/2\le |U|2^{-n+o(n)}$, as claimed.
+
+\paragraph{Reusing selected rows.}
+By Lemma~\ref{diam}, select once and for all a row for each member of a set $H$ of at most $3(k-\log |U|)=o(n)$ linear parts. For each $x$ of $V=\spn U$ fix a list $P(x)$ of rows with linear parts summing to $x$ that uses at most two rows outside this selection. The list can be long, but using it in a new test adds at most two rows to the union of selected rows. Use the empty list for zero.
+
+\paragraph{Detecting nonlinearity.}
+For each remaining index $i$ define $g_i(x)=\sum_{a\in P(x)}r_i(a)$. If $g_i$ fails a linearity test at $x,y$, selecting the three lists $P(x),P(y),P(x+y)$ eliminates $i$ by the criterion. Use $\lceil8\ln(2m)\rceil$ independent uniform pairs. The probability of missing any one index with rejection probability at least $1/8$ is at most $1/(2m)$. A union bound fixes pairs eliminating every such index for a cost of at most $6\lceil8\ln(2m)\rceil=O(\log(2m))$ new rows.
+For each remaining index choose a linear form given by Lemma~\ref{blr}. Extending the form from $V$ to $\F^k$ gives some $z_i\in\F^k$ with
+\[
+ \Pr_{x\in V}[g_i(x)=x\cdot z_i]>7/8.
+\]
+
+\paragraph{Eliminating the remaining indices.}
+Take a batch of at most $B=\lfloor n/L\rfloor$ remaining indices. Represent each $z_i$ as an odd sum of at most $L$ elements of $Z_i$. At most $n$ actual columns are used. A single row $a$ hits them all. Taking the odd sum of its entries for each $i$ gives
+\[
+ r_i(a)+u(a)\cdot z_i=1 .
+\]
+Choose $x$ uniformly from $V$. For each index of this batch the two equalities $g_i(x)=x\cdot z_i$ and $g_i(x+u(a))=(x+u(a))\cdot z_i$ hold together with probability at least $3/4$. For each such index the row $a$ and the lists $P(x),P(x+u(a))$ give a zero sum of linear parts and a sum of one on $r_i$. Thus some choice of $x$ eliminates at least three quarters of the batch for at most five new rows. No independence across indices is needed.
+
+While at least $B$ indices remain, use batches of size $B$. Once fewer remain, take them all in each subsequent batch. As $B\ge n/(2L)$, this uses $O(mL/n+\log(2m))=o(n)$ batches. In total the initial pairs, the rows selected for $H$, the linearity tests and the batches use $o(n)$ distinct rows. This contradicts the existence of a common column of zeros for any set of at most $n$ rows. The contradiction rules out any subsequence with $mL/n^2$ tending to zero, proving the $\Omega$ statement.
+\qed
+
+\subsection{Removing the odd representation hypothesis}
+For the next result, the sets $Z_i$ can be arbitrary nonempty subsets of $\F^k$. In particular, they need not span the ambient affine space.
+
+\begin{theorem}\label{arbitrary}
+Consider a sequence of bipartite $S_n$ matrices of the form
+\[
+ M(a,(i,z))=r_i(a)+u(a)\cdot z,\qquad
+ 1\le i\le m,\quad z\in Z_i\subseteq\F^k,\quad k\le n+o(n).
+\]
+Assume all $Z_i$ are nonempty. The following conclusions hold.
+\begin{enumerate}
+\item If $|Z_i|\ge2^{k-b}$ for every $i$, where $0\le b=o(n)$, then $m(1+b)=\Omega(n^2)$.
+\item With no density assumption, $m/n\to\infty$.
+\item If $k\le n+O(n^\alpha)$ for a fixed $\alpha<1$, then $m=\Omega(n\log n)$, again with no density assumption.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each contradiction sought in this proof permits us to assume $m=o(n^2)$. Repeat the proof of Theorem~\ref{main} through the linearity tests. Those steps use only $m=o(n^2)$ and $k\le n+o(n)$. We have selected $s_0=o(n)$ rows and, for each index $i$ still under consideration, fixed $z_i\in\F^k$ with
+$\Pr_{x\in V}[g_i(x)=x\cdot z_i]>7/8$.
+Put $D_i=Z_i+z_i$ and put $\delta_i(a)=r_i(a)+u(a)\cdot z_i$. In the new coordinates $d\in D_i$ a column has entry $\delta_i(a)+u(a)\cdot d$. Keep these coordinates fixed for the rest of the proof.
+
+\paragraph{Two selections.}
+Given a row $a$, we can eliminate at least three quarters of any prescribed set of indices for which $\delta_i(a)=1$ at the cost of at most five new rows. This is the last averaging argument of Theorem~\ref{main}, using $a,P(x),P(x+u(a))$. Also, given a vector $w\in V$ with $w\cdot d=1$ throughout some union of the $D_i$, we can eliminate at least three quarters of those indices at the cost of at most four new rows. Indeed, the lists $P(x),P(x+w)$ have sum of linear parts $w$. With probability at least $3/4$ their sum of $r_i$-bits equals $w\cdot z_i$, so that their entries add to one on the entire class $i$. Averaging over $x$ proves both claims.
+
+\paragraph{Cost for any group of large classes.}
+Define the deficit of index $i$ to be $b_i=k-\log |Z_i|$. We claim that any $q_0$ remaining indices with $b_i\le b$, where $0\le b\le n/4$, can all be eliminated using at most
+\begin{equation}\label{cost}
+ K\left(\sqrt{q_0}+\frac{q_0(1+b)}n\right)
+ \quad\text{new rows},\qquad K=500,
+\end{equation}
+for all sufficiently large $n$. Empty groups cost zero.
+
+For $d\in D_i$ let $d|_V$ denote $x\mapsto x\cdot d$ on $V$. Each set of restrictions has density at least $2^{-b}$ in $V^*$, since the restriction map from $\F^k$ onto $V^*$ has equal-sized fibers. For any nonempty union of these sets of restrictions, either there is a linear functional taking value one on the whole union or there is an odd dependence of length at most
+\[
+ G=\lceil 2b+8\rceil\le n .
+\]
+Indeed, inconsistency of the system assigning one to every restricted label implies an odd dependence. If the shortest has length $g\ge5$, the circuit coset bound of Geelen \cite[Theorem 3.1]{geelen}, recalled in the next section, gives $2^{-b}\le g2^{1-g}$ and hence $g-1-\log g\le b$. This implies $g\le G$ since $\log g\le g/2$ for $g\ge4$. Lengths one and three already suffice. In the first alternative the functional on $V^*$ is evaluation at some $w\in V$, precisely as needed for our second selection.
+
+Suppose $q>0$ indices of the group remain. Put $B=\lceil\sqrt q\rceil$. If any $B$ of these indices together admit the first alternative, eliminate at least $3B/4$ by the second selection. Otherwise partition into $\lfloor q/B\rfloor$ disjoint blocks of $B$ indices, ignoring any remainder. Every block gives an odd dependence on at most $G$ restricted labels, each supplied by an actual column. Take as many such blocks as possible up to $\lfloor n/G\rfloor$. The at most $n$ actual columns used have a common row $a$ of ones. For each of these dependences, summing the entries of $a$ gives one since the length is odd. The terms $u(a)\cdot d$ sum to zero by dependence on $V$, so at least one involved index has $\delta_i(a)=1$. Mark one such index per block. The first selection eliminates at least three quarters of the marked indices, which are distinct.
+
+Since $\lfloor q/B\rfloor\ge\sqrt q/4$ and $\lfloor n/G\rfloor\ge n/(2G)$, either case eliminates at least $\min(\sqrt q,n/G)/8$ indices for at most five new rows. The potential
+$2\sqrt q+qG/n$ decreases by at least $1/8$ in each round. Indeed a decrease by $d$ in $q$ decreases the potential by at least $d(1/\sqrt q+G/n)$. Thus the total cost is at most $40(2\sqrt{q_0}+q_0G/n)$, which implies \eqref{cost} since $G\le9(1+b)$.
+
+If $m(1+b)=o(n^2)$ in part 1, use \eqref{cost} for all the remaining indices. The total including $s_0$ is $o(n)$, a contradiction. This proves part 1.
+
+\paragraph{A lower bound on the number of columns left.}
+For parts 2 and 3 we need a uniform estimate for the later stages of the argument. Keep the notation $t=\lceil\sqrt m\rceil$. Use the deterministic choices
+\[
+ h=\left\lceil\sqrt{2t(n+n^2/\sqrt{nt})}\right\rceil,\qquad
+ E=(k-n)_+ +\sqrt{nt}+\log\binom nh+2h+\log(2m)+\sqrt m+2,
+\]
+where $x_+=\max(x,0)$. Both $h$ and $E$ are $o(n)$. Suppose $s<n$ rows have been selected, including the initial selections, and some nonempty collection of indices remains, with all removed indices eliminated by these rows. Let $C'$ be the number of columns of the remaining indices. Use all these columns in the following count, including any previously hit. We claim
+\begin{equation}\label{residual}
+ \log C'\ge n-s-2E .
+\end{equation}
+Indeed, for the current matrix let $v$ be the game value. The representative argument in Theorem~\ref{main} applies unchanged to the minimizing distribution on these columns. The bound $t$ on differences for each fixed $u$ persists under restriction, and the original row of ones exists for every sample of $n$ remaining columns. The chosen $h$ bounds the number of exceptional positions with probability at least $1/2$, uniformly in that distribution. Thus
+\begin{equation}\label{countnew}
+ \frac12\le |U|\,2^{\sqrt{nt}}\binom nh v^{n-h}.
+\end{equation}
+Since $|U|\le 2^k$, this gives $-\log v\le 1+2E/n$ for large $n$ where $h\le n/2$. Consequently $v\ge 1/2-(\ln 2) E/n$ and $\log(1-v)\le -1+2E/n$. Every $n-s$ rows have a common zero column in the remaining matrix, by adjoining the $s$ rows already used. Hence $C'(1-v)^{n-s}\ge1$ by the same minimax argument, proving \eqref{residual}.
+
+We also have $s_0=O(E)$. To see this quantitatively, immediately after selecting the initial pairs the number $s'$ of selected rows is at most $2\sqrt m$. The value there satisfies $(1-v)^{n-s'}m2^k\ge1$, so $v\le 1/2+O(E/n)$ using $k+\log m\le n+E$. Inequality \eqref{countnew} at that stage gives $\log |U|\ge n-O(E)$. This use of \eqref{countnew} requires only the initial pairs. Lemma~\ref{diam} thus costs $O(E)$ rows, and the linearity tests use $O(\log(2m))$ further rows.
+
+\paragraph{Successive thresholds.}
+Set $\eta=1/(100K)$. List the remaining indices after the linearity tests in order of nondecreasing $b_i$. Partition this list into consecutive blocks of $\lfloor\eta n\rfloor$ indices, with the last block possibly shorter. Let $J$ be the number of blocks. Choose a positive number $H_1$ such that
+\begin{equation}\label{threshold}
+ E=o(H_1),\qquad \sqrt n=o(H_1),\qquad 2^J H_1=o(n),
+\end{equation}
+and put $H_j=2^{j-1}H_1$ for $1\le j\le J$. We check existence of this choice below.
+
+In block $j$, eliminate all indices there of deficit at most $H_j$ using \eqref{cost}. We need count only the indices we deliberately remove, so any incidental additional hits cause no problem. For large $n$ the cost is at most
+\[
+ K\sqrt n+K\eta(1+H_j)\le H_j/40 .
+\]
+After block $j$ the total cost including $s_0$ is thus at most $H_j/10$, since $\sum_{\ell\le j}H_\ell<2H_j$ and $s_0=o(H_1)$. If any index in this block remains, all remaining indices have deficit greater than $H_j$ by the ordering, inductively assuming the previous blocks were removed. The number of remaining columns then satisfies
+\[
+ \log C'\le k+\log m-H_j\le n+E-H_j.
+\]
+This contradicts \eqref{residual}, since $s\le H_j/10$ and $E=o(H_1)$. Therefore this block is fully removed, proving the induction. At the end we have eliminated all columns with $o(n)$ rows, which is impossible.
+
+For part 2, if $m/n$ were bounded on a subsequence, $J$ would be bounded there, so $H_1=\sqrt{n(E+\sqrt n)}$ satisfies \eqref{threshold}. For part 3, if $m=o(n\log n)$ on a subsequence then $J=o(\log n)$. Now $t=O(\sqrt{n\log n})$, $h=O(n^{7/8}(\log n)^{1/8})$ and
+\[
+ E=O\left(n^\alpha+n^{7/8}(\log n)^{9/8}\right)
+\]
+by $\binom nh\le n^h$. Take $H_1=n^\beta$ for any fixed $\max(\alpha,7/8)<\beta<1$. Then $2^J=n^{o(1)}$ and \eqref{threshold} again holds. This proves both conclusions.
+\end{proof}
+\section{A binary rank restriction}
+The next argument applies to arbitrary bipartite tournaments. The rank is that of the matrix with ones for row wins. Let $R,C$ be its numbers of distinct rows and columns.
+
+\begin{theorem}\label{rank}
+If $n\ge3$ and the bipartite $S_n$ conditions hold, the binary rank $d$ satisfies
+\[
+ \min(R,C)\le(n+1)2^{d-n}.
+\]
+In particular, when both part sizes are at most $K n2^n$ for a fixed $K$, we have $d\ge 2n-\log(4K)$.
+\end{theorem}
+\begin{proof}
+Delete duplicates and factor the rank-$d$ matrix as $x\cdot y$, with the row and column labels spanning $\F^d$ on each side. Each set of at most $n$ column labels admits a row taking the value one on all of them. Thus there is no odd dependence on at most $n$ column labels.
+
+First suppose some odd dependence exists and let the shortest have length $g>n$. Its labels form a circuit, since any proper nonempty even subdependence could be removed. By Geelen's geometric Andr\'asfai--Erd\H{o}s--S\'os theorem \cite{geelen}, $C\le g2^{d-g+1}$. Here is the coset argument in this case. Each vector in the circuit span has two representations by subsets of the circuit, one even and one odd, which are complementary. In a coset of this span, take two distinct column labels. Their sum has an odd representation of length at least $g-2$ by minimality, since adjoining the two labels gives an odd dependence after cancelling any repetitions. The even representation thus has size two. Fix a base label in the coset. The pairs representing differences from it are distinct and pairwise intersecting, as disjoint pairs would give an even representation of size four between two labels. There are at most $g-1$ such pairs by the star or triangle argument, since $g\ge5$. The circuit has rank $g-1$, giving $C\le g2^{d-g+1}\le(n+1)2^{d-n}$.
+
+If there is no odd dependence, the linear system $a\cdot y=1$ for every column $y$ is consistent. Indeed assigning one to each label respects every dependence. Express $a$ as a shortest sum of row labels, of length $\ell$. These rows together hit every column, so $\ell>n$. The diameter argument of Lemma~\ref{diam} applied to this shortest sum gives $R\le(\ell+1)2^{d-\ell}\le(n+1)2^{d-n}$.
+
+Finally Lemma~\ref{game} gives $\min(R,C)\ge(n+1)^2 4^{n-1}/(Kn2^n)$. Combining the bounds gives the stated rank inequality.
+\end{proof}
+
+For an ordinary tournament, the zero-diagonal adjacency matrix $A$ already has rank at least $(M-1)/2$ on $M$ vertices, since $A+A^\top=I+J$ over $\F$ with $J$ the all-ones matrix. The rank restriction above is primarily of interest for the bipartite problem.
+
+\subsection{A stronger rank bound for small parts}
+\begin{theorem}\label{strongrank}
+For fixed $K>0$, any bipartite $S_n$ matrix with at most $Kn2^n$ rows and at most $Kn2^n$ columns has binary rank
+\[
+ d\ge 2n+\log n-O_K(1).
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose instead along a sequence that $2n+\log n-d\to\infty$. Delete duplicate rows and columns. By Lemma~\ref{game} each part still has at least $n2^n/(4K)$ vertices for large $n$. As before, write the entries as $x\cdot y$ with labels on each side spanning $\F^d$.
+
+\paragraph{Coordinates from a shortest relation.}
+In either case of the proof of Theorem~\ref{rank}, one of the parts can be encoded as distinct pairs
+\[
+ (t,z)\in T\times\F^g,\qquad
+ q=\dim T\le d-n,\qquad g\le d+1.
+\]
+There is a fixed linear map from these coordinates to the original labels. The essential property is that for every list of $l$ encoded pairs, allowing repetitions,
+\begin{equation}\label{weight}
+ \sum_{i=1}^l t_i=0
+ \quad\Longrightarrow\quad
+ \operatorname{wt}\left(\sum_{i=1}^l z_i\right)\le l ,
+\end{equation}
+where $\operatorname{wt}$ counts nonzero coordinates.
+
+If the columns contain an odd circuit of minimum odd length $g>n$, let its span have complement $T$ in $\F^d$. Encode a column by the component $t$ in $T$ and the unique odd subset $z$ of the circuit representing the other component. The decoding map adds $t$ to the sum specified by $z$. Here $q=d-g+1\le d-n$. When the $t_i$ sum to zero, the complement of the support of $\sum_i z_i$ represents the sum of the $l$ column labels. Together they give an odd dependence, as each $z_i$ has odd weight and $g$ is odd. After cancelling repetitions its length is at least $g$, so $l+g-\operatorname{wt}(\sum_i z_i)\ge g$.
+
+In the other case use the shortest sum of $g>n$ rows representing the functional that takes value one on all columns. These rows are independent. Encode the row labels using a complement $T$ of their span and the coordinates $z$ in this basis of the span, giving $q=d-g$. If \eqref{weight} failed we could replace the summands indexed by the support of $\sum_i z_i$ by the $l$ rows in the list and shorten the chosen representation. In this case transpose and complement the matrix to put the encoded part on the column side while preserving both $S_n$ conditions. Its entries are now $1+x\cdot y$.
+
+\paragraph{Many large fibers.}
+For each $t\in T$ put $S_t=\{z:(t,z)\text{ occurs}\}$. By \eqref{weight} with $l=2$, each $S_t$ has Hamming diameter at most two, and hence at most $g+1\le4n$ members for large $n$. If $|S_t|\ge5$, there is a center $v_t$ such that
+\[
+ S_t\subseteq v_t+\{0,e_1,\ldots,e_g\}
+\]
+with $e_i$ the coordinate vectors. Indeed after translating one point to zero, the pair supports in the diameter argument in Lemma~\ref{diam} are either absent or form a star with at least two edges. In the latter case the only possible singleton is the central coordinate, and translation by that singleton gives the assertion.
+
+The average fiber size $\mu$ satisfies
+\[
+ \mu\ge n2^n/(4K\,2^q)\ge 2^{2n+\log n-d}/(4K)\longrightarrow\infty .
+\]
+Set $J=\lfloor\log(16n/\mu)\rfloor$, which is at least two and satisfies $2^J=o(n)$. Some integer $1\le j\le J$ has
+\[
+ A=\{t: |S_t|\ge100j\},\qquad |A|\ge 2^{-j}|T|.
+\]
+Otherwise summing the tails of the fiber sizes in increments of $100$ gives
+$\mu\le100+100\sum_{j=1}^{J-1}2^{-j}+4n\,2^{-J}\le200+\mu/2$, a contradiction for large $n$.
+
+\paragraph{Alignment of the centers.}
+Let $H=\spn A$ and $r=q-\dim H\le j$. Every vector of $H$ is a sum of at most $D=3j+2$ members of $A$, by Lemma~\ref{diam}. We claim that $t\mapsto v_t$ on $A$ extends linearly to $H$. Indeed, consider any relation of length $l\le3D$ among elements of $A$. For each occurrence of $t$ we may choose a label $v_t+e_i$ with at least $100j-1$ possible coordinates. Write $w$ for the sum of the centers in the relation. By \eqref{weight} and the triangle inequality, $\operatorname{wt}(w)\le 2l$. We may therefore choose the $l$ coordinates distinct and outside the support of $w$, since $3l\le9D<100j-1$. Then \eqref{weight} gives $\operatorname{wt}(w)+l\le l$, so $w=0$. Fix for each vector of $H$ an expression by at most $D$ members of $A$, using a single member for each element of $A$. The sum of the corresponding centers is additive by the relation test on the three expressions for $x,y,x+y$. Extend this linear map to $F:T\to\F^g$.
+
+Replace $(t,z)$ by $(t+H,z+F(t))$ in $(T/H)\times\F^g$. These new pairs satisfy \eqref{weight} for all $l\le r+2$. To check this, take a list whose first components sum to zero in $T/H$, and choose original lifts. Express the sum of their original $t$ components by $p\le D$ members of $A$. Append the corresponding pairs, again choosing unit coordinates freely. If $w$ is the sum of the $l$ new second components, \eqref{weight} in the original coordinates says
+\[
+ \operatorname{wt}\left(w+\sum_{a=1}^p e_{i_a}\right)\le l+p .
+\]
+First $\operatorname{wt}(w)\le l+2p$. Now choose the $p$ coordinates distinct and outside its support, possible because $l+3p\le j+2+3D<100j-1$. Hence $\operatorname{wt}(w)\le l$.
+
+\paragraph{Further quotients.}
+At any step let the current first-coordinate space have dimension $a\le r$ and suppose \eqref{weight} holds through length $a+2$. The zero fiber has at most $g+1$ elements by the length-one condition. If a nonzero $t_*$ has a fiber of size at least $a+5$, choose a center $v$ as above. Pick a linear form $\lambda$ taking value one at $t_*$, and replace the current pairs $(t,z)$ by
+\[
+ \bigl(t+\lambda(t)t_*,\ z+\lambda(t)v\bigr).
+\]
+The dimension drops to $a-1$ by taking the new first-coordinate space to be $\ker\lambda$. For any new relation of length $l\le a+1$, choose lifts of the pairs. The old first components sum to either zero or $t_*$. In the first case the second-component sum is unchanged, so the bound holds. In the second case let $w$ be the new sum of second components. Appending a pair $(t_*,v+e_i)$ to the old list gives $\operatorname{wt}(w+e_i)\le l+1$ for at least $a+4$ possible indices $i$. Thus $\operatorname{wt}(w)\le l+2\le a+3$. At least one such $i$ is outside its support, so $\operatorname{wt}(w)\le l$, as required.
+
+Iterate until no such nonzero fiber remains. The number of distinct final pairs is at most
+\[
+ g+1+(r+4)2^r=o(n\log n)
+\]
+because $g=O(n)$, $r\le j\le J=O(\log n)$ and $2^J=o(n)$.
+
+\paragraph{Returning to the matrix.}
+The composite map from the original pairs to the final pairs is linear, of the form $(t,z)\mapsto(Pt,z+Qt)$. Its kernel consists of $(t,Qt)$ for $t\in\ker P$. The original pairs with any one final value therefore lie in a translate of a common space of dimension $k=\dim\ker P\le q\le n+\log n$. Compose with the original linear decoding map. It is injective on this kernel, since projection onto the original complement $T$ recovers $t$. Choosing a basis of that common space and an origin in each occupied translate now gives exactly the form of Theorem~\ref{arbitrary} with arbitrary subsets $Z_i$ and with $m=o(n\log n)$. The constant one in the transpose-complement case is absorbed into the bits $r_i(a)$. This contradicts part 3 of Theorem~\ref{arbitrary}.
+\end{proof}
+\subsection{When all nonzero linear forms occur as rows}
+
+\begin{theorem}\label{fullrows}
+Let the column labels span a binary vector space $W$ of dimension $d$.
+Suppose the rows are evaluations of linear forms on these labels and every
+nonzero linear form on $W$ occurs. If the bipartite $S_n$ conditions hold,
+then
+\[
+ d\ge 3n+1-\min_{1\le t\le n}
+ \left(t+\left\lceil\frac{n+1}t\right\rceil\right)
+ =3n-2\sqrt n+O(1),
+\]
+where $t$ ranges over integers.
+\end{theorem}
+\begin{proof}
+Assume $n\ge1$ and discard duplicate labels. No column label is zero, so
+$d>n$, since otherwise a basis of the dual space would give a cover by at
+most $n$ rows. Also, no odd number of at most $n$ distinct labels can
+sum to zero, since some row takes value one on all of them.
+
+Fix an integer $1\le t\le n$. Choose $n-t$ independent linear forms and
+let $Y$ consist of the column labels in their common kernel, of dimension
+$d-n+t$. No linear map from $\spn Y$ to $\F^t$ can be nonzero on every
+member of $Y$. Otherwise its coordinate forms would extend to $W$ and,
+after discarding zero forms, complete a cover by at most $n$ rows.
+In particular $Y$ is nonempty and admits no linear form identically one
+on it. Thus $Y$ has an odd dependence. Let $C$ be a shortest one and
+write $g=|C|$. It is a circuit, and $g>n$.
+
+Choose $y_1,\ldots,y_s$ in $Y$ whose images form a basis modulo $\spn C$.
+Since $\dim\spn C=g-1$, we have
+\[
+ s\le d-n+t-g+1.
+\]
+Each $y\in Y$ has a representation
+\[
+ y=\sum_{j\in J} y_j+\sum_{c\in P_y}c,\qquad
+ J\subseteq\{1,\ldots,s\},\quad P_y\subseteq C,\quad
+ |P_y|\equiv 1+|J|\pmod 2 .
+\]
+Indeed $J$ is determined by the coset, and the two choices of subset of
+$C$ are complementary, hence of opposite parity. For any list $y^{(1)},\ldots,y^{(u)}$ of labels, denote the symmetric
+differences of the associated sets by $P$ and $J$. Then
+\begin{equation}\label{symdiff}
+ |P|\le u+|J|.
+\end{equation}
+Indeed, summing the representations gives $|P|\equiv u+|J|\pmod 2$.
+Replacing $P$ by its complement in $C$ preserves the vector sum and
+gives an odd dependence of length $u+|J|+g-|P|$ before cancellation.
+Cancelling repeated labels in pairs leaves an odd dependence, whose
+length is at least $g$.
+
+We claim that every $t$-subset $T=\{c_1,\ldots,c_t\}$ of $C$ is contained
+in some $P_y$. Put $A=(1,\ldots,1)\in\F^t$ and let $e_i$ denote the
+standard basis vectors. Send all $y_j$ and all points of $C\setminus T$
+to $A$, and send $c_i$ to $A+e_i$. This defines a linear map on $\spn Y$,
+since the only relation on these generators is the circuit relation,
+and $gA+\sum_i e_i=0$. The image of $y$ is
+$A+\sum_{i:\,c_i\in P_y}e_i$ by the prescribed parity. Some $y\in Y$
+must have zero image, which proves the claim.
+
+Cover $C$ by $\ell=\lceil g/t\rceil$ sets of size $t$ and choose a label
+as above for each set, allowing repetitions. Retain each of the $\ell$
+list positions independently with probability $1/2$. Apply
+\eqref{symdiff} to the resulting sublist. Every element of $C$ belongs
+to at least one of the original $P_y$, so it belongs to the random
+symmetric difference with probability $1/2$. Each of the $s$ external
+indices belongs to its corresponding symmetric difference with probability
+at most $1/2$. Taking expectations in \eqref{symdiff} gives
+\[
+ g/2\le \ell/2+s/2.
+\]
+Combining this with the upper bound on $s$ yields
+\[
+ d\ge n-t+2g-1-\left\lceil\frac gt\right\rceil
+ \ge 3n+1-t-\left\lceil\frac{n+1}t\right\rceil ,
+\]
+since $g\ge n+1$. The last bound holds for every $t$. Taking
+$t=\lceil\sqrt{n+1}\rceil$ and using the arithmetic--geometric mean
+inequality gives the stated asymptotic expression.
+\end{proof}
+
+\section{A cyclic construction for ordinary tournaments}
+The following model can handle any set of targets in distinct teams with a team to spare when $b=0$. The obstruction arises from repeated teams.
+
+Arrange $m$ teams in cyclic order. A player of team $i$ has a binary label $x$ indexed by the other $m-1$ teams, and all labels occur. Internal tournaments are arbitrary. Fix $0\le b<m$. For $i\ne j$ let the bit denoting a win of $(i,x)$ over $(j,y)$ be
+\[
+ x_j+y_i+F_{ij}\bigl(x_{(i,j)},x_{(j,j+b]},y_{(j,i)},y_{(i,i+b]}\bigr).
+\]
+Here $(i,j)$ is the open clockwise arc, and $(j,j+b]$ denotes the next $b$ positions after $j$. Omit any coordinate corresponding to the player's own team. The functions are arbitrary subject to complementary outcomes in the two directions. When $b=0$, a player in a vacant team $i$ can beat one specified player in each of any number of other teams. In clockwise order from $i$, assign $x_j$ to win against the target in team $j$, using the earlier bits already fixed. Set bits of untargeted teams arbitrarily along the way.
+
+\begin{theorem}
+Put $n=2r$, $m=2r+c$ with $c\ge1$, and $L=c+2b+4$. If $r\ge3L+b$, every tournament of the displayed form fails $S_n$.
+\end{theorem}
+\begin{proof}
+Number teams from $1$ to $m$. Put two targets in each team $j=1,\ldots,r$. For each potential witness team $i$ in $[r-L+1,r+L]$ designate a different target pair from the first $2L$ teams. Its team $j$ satisfies $j<i$. Require its two labels to agree in positions $j+1,\ldots,i-1$ and $i+1,\ldots,i+b$ and disagree at $i$. These intervals do not wrap. The two outcomes against any fixed player of team $i$ are opposite by the formula. Choose all bits by independent fair coins except for the required agreements and disagreements, using one independent fair coin per constrained pair of bits.
+
+Fix $i\le r-L$. Use only targets in teams $j=i+1,\ldots,r$. Their $2(r-i)$ bits in position $i$ are independent and fair, even conditional on all their other bits, because every forced condition on a label in team $j$ involves a position strictly after $j$. The candidate's outcomes use at most $r-i+b$ of its own bits, all in $[i+1,r+b]$. A union bound over these assignments shows that the probability of any successful candidate in this team is at most $2^{b-(r-i)}$.
+
+Now fix $i>r+L$. Only pairs designated for positions in $[i-b,i-1]$ can have constrained bits at $i$. Ignore one member of each such pair. There are at least $2r-b$ remaining target bits in position $i$. They are independent and fair given all other coordinates of the retained labels. A candidate uses at most $m-i+r+b$ of its own bits, in $[i+1,m]$ and $[1,r+b]$. The probability of any successful candidate in this team is at most $2^{m-i-r+2b}$.
+
+Summing the two geometric series gives a total at most
+\[
+ 2^{b+1-L}+2^{c+2b-L}<1.
+\]
+Hence a choice without a predecessor exists. Repeated labels can be collapsed and the target set padded to size $n$. No internal orientation was used.
+\end{proof}
+Consequently the model fails whenever $m=n+o(n)$ with $m>n$ and $b=o(n)$ for large $n$. For odd $n$ apply the even case to $n-1$ and increase $c$ by one.
+
+\paragraph{Scope.}
+The parallel-space theorem requires a common linear part $u(a)$ across all classes. The rank theorem imposes no such assumptions. The cyclic theorem concerns a particular rule for the comparisons between teams. None of these conclusions determines the order of the minimum tournament size in Erd\H{o}s problem 902. OpenAI Codex (GPT-6) developed and wrote this draft under the submitter's direction. No independent human verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P. Erd\H{o}s, \emph{On a problem in graph theory} (1963). For a discussion of Sch\"utte's property and bounds see also \href{https://arxiv.org/abs/2604.08790}{J. Jeffries (2026)}.
+\bibitem{blr} M. Blum, M. Luby and R. Rubinfeld,
+\href{https://doi.org/10.1016/0022-0000(93)90044-W}{\emph{Self-testing/correcting with applications to numerical problems}},
+Journal of Computer and System Sciences 47 (1993), 549--595.
+\bibitem{bchks} M. Bellare, D. Coppersmith, J. H{\aa}stad, M. Kiwi and M. Sudan,
+\href{https://people.seas.harvard.edu/~madhusudan/papers/1995/bchks-conf.pdf}{\emph{Linearity testing in characteristic two}}, conference version (1995).
+\bibitem{geelen} J. Geelen, \href{https://arxiv.org/abs/1401.5769}{\emph{A geometric version of the Andr\'asfai--Erd\H{o}s--S\'os theorem}}, arXiv:1401.5769 (2014).
+\end{thebibliography}
+\end{document}
