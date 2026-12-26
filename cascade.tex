@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\II}{\mathsf I}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\av}{\mathcal E}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Coupling successive witnesses in Sch\"utte's tournament problem}
+\author{Tony Montero Canete}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $f(n)$ be the minimum order, among tournaments on at least $n$ vertices, in which every $n$-set has a common predecessor. We prove
+$\liminf f(n)/(n2^n)\ge 0.7755$. The argument uses a noisy observation of the second witness. It permits a change of coupling that increases a conditional overlap, while three posterior copies give an upper bound on how much the observation can reduce the available variance. The same entropy constraint pays for two different comparisons at adjacent levels. The estimates include rational certificates. The order of growth in Erd\H{o}s problem 902 remains open.
+\end{abstract}
+
+\section{Result and plan}
+A predecessor beats every member of the specified set. In a bipartite tournament the set is in one part and the predecessor in the other.
+\begin{theorem}\label{main}
+Suppose both parts $A,B$ have at least $n$ vertices and every $n$-set on either side has a predecessor. Then
+\[
+ \sqrt{|A||B|}\ge (0.7755-o(1))n2^n.
+\]
+The same bound holds for $f(n)$.
+\end{theorem}
+The classical bounds are $(n+2)2^{n-1}-1\le f(n)\le(\ln 2+o(1))n^2 2^n$ for $n>2$ \cite{classical}. We use Mukunda's recursion for predecessor counts \cite{m} and Patel's comparison of two successive witnesses \cite{p}. Other related bounds use coupled signs \cite{j} and finite estimates \cite{s}. The two-copy calculation in \cite{old} gives $0.7723$ and admits a formal profile at $0.775$ for the scalar constraints listed there.
+
+Here we change the joint distribution while preserving both conditional marginals. A binary signal transmits information from a later witness to the current sample. We also use the signal in a separate experiment that bounds the residual variance. Finally we combine the comparisons along a single chain. The proof below does not require the numerical bounds or the profile in \cite{old}.
+
+\section{Predecessor counts and a random chain}
+Copy a tournament onto two parts indexed by its vertices. Direct $a_i\to b_j$ precisely if $i=j$ or $i$ beats $j$. For any $n$ indices, the original predecessor is distinct from them and works on the opposite side in either direction. This gives the last assertion of Theorem~\ref{main} from the first.
+
+For $S\subset A$ let $D(S)\subset B$ be its predecessors. Let $\nu_m$ be the minimum of $|D(S)|$ for $|S|=m$, and define $\nu'_m$ with the parts exchanged. For $m<n$, $\nu_m\ge n+1$. Otherwise extend $D(S)$ to an $n$-set and take a predecessor $a$ of it. A predecessor of $S\cup\{a\}$ would belong to $D(S)$ and beat $a$, a contradiction.
+
+Write $v$ for the value of the game with payoff $\ind_{b\to a}$ to the maximizing player $B$. Minimax gives a distribution on $A$ against which every $b$ wins with probability at most $v$, and dually a distribution on $B$ against which each $a$ wins with probability at most $1-v$. Extend a minimizing set by one vertex sampled from the appropriate distribution. Repetitions can be replaced without increasing the count. Taking expectations gives
+\[
+ \nu_m\le v^m|B|,\qquad \nu'_m\le(1-v)^m|A|,\qquad
+ \nu_m\nu'_m\le4^{-m}|A||B|.
+\]
+It suffices to treat sequences with $\sqrt{|A||B|}\le n2^n$. At $m=n-1$ these inequalities force $v\to 1/2$, and each side then has logarithm $(L+o(1))n$, where $L=\ln 2$.
+
+Put $F(x)=x\ln x-(x-1)\ln(x-1)$ for $x\ge1$, with $0\ln 0=0$.
+We prove the following lower bounds on $\liminf \nu_{n-i}/n$ in both directions.
+\[
+\begin{array}{c|rrrrr}
+ i&1&2&3&4&5\\\hline
+ b_i&1&2.562&5.682&11.898&24.316
+\end{array}
+\]
+Fix a depth $N$ and start with a minimizing $(n-N)$-set $S_N$ in $A$. Pass to any subsequence with $|R_N|/n$ bounded, where $R_N=D(S_N)$. For $i=N,\ldots,2$, take an $n$-subset $U_i$ of $R_i$ and a deterministic predecessor $P_i=p(U_i)\in A$. Put
+\[
+ S_{i-1}=S_i\cup\{P_i\},\qquad R_{i-1}=D(S_{i-1})=R_i\cap D(\{P_i\}).
+\]
+We have $P_i\notin S_i$ and $U_i\subseteq R_i\setminus R_{i-1}$. Initially choose each sample uniformly conditional on the past. Condition the path on a most probable full list of sizes $|R_i|$. The loss in log probability is $O(\log n)$, since $N$ is fixed. On this class the paths have equal weight. Write $C_i=(P_N,\ldots,P_{i+1})$ for the history. Given $C_i$, the sample $U_i$ is independent of all earlier samples, since the current set and the conditions on future sizes depend on the past only through $C_i$. Similarly, given $(C_i,P_i)$, later samples are independent of $U_i$. These assertions follow also by factoring the path probabilities at each fixed witness.
+
+Take limits $|R_i|/n\to X_i$. All entropies use nats, and subsequent normalized quantities are taken along further subsequences as needed. The path entropy divided by $n$ tends to $\sum_{i=2}^N F(X_i)$ by the binomial estimate. Each chain-rule term is separately bounded above by its corresponding binomial count. Thus
+\[
+ \HH(U_i\mid C_i)/n\to F(X_i).
+\]
+For $W_i=X_i-X_{i-1}\ge1$, the support given $P_i$ gives
+\begin{equation}\label{basic}
+ F(X_i)-F(W_i)\le L,\qquad X_i\ge 2X_{i-1}+1/2 .
+\end{equation}
+Indeed $F(x)-F(x-y)$ decreases in $x$ and at $x=2y+1/2$ equals the integral of $\ln((2y+1/2-t)/(y+1/2-t))$ over $[0,1]$. This strictly convex integrand takes value $L$ at the midpoint. This proves the claimed doubling. For $N=2$ the stronger bound follows from $F(2.562)-F(1.562)>L$.
+
+For depths $N=3,4,5$ use fixed reference numbers
+\[
+ (m_1,m_2,m_3,m_4,m_5)=(1,2.574,5.687,11.891,24.293),
+\]
+\[
+ r_i=1/m_i,\quad s_i=1/(m_i-m_{i-1})\quad (i\ge2).
+\]
+Write $B(p,x)=-\ln p-(x-1)\ln(1-p)$ and $M(p,t)=\ln(1-p+pe^t)-pt$. Define
+\begin{align*}
+ D_i&=B(r_i,X_i)-F(X_i),\\
+ H_i&=B(s_i,W_i)-\lim \HH(U_i\mid C_i,P_i)/n,\\
+ K_i&=\lim \II(P_i;P_{i-1}\mid C_i)/n\quad (3\le i\le N),\qquad K_{N+1}=0 .
+\end{align*}
+The first two are normalized divergences to products of Bernoulli laws on the indicated sets. Because $P_i$ is determined by $U_i$, the entropy of $P_i$ given $C_i$ is the drop in sample entropy. Also $C_i=(C_{i+1},P_{i+1})$ for $i<N$. Consequently
+\begin{equation}\label{budget}
+ 0\le L+B(s_i,W_i)-F(X_i)-H_i-K_{i+1}.
+\end{equation}
+This sharing of the budget will matter in the final sum.
+
+\section{The binary signal}
+At steps $i=3,4,5$ respectively set $\lambda=0.34,0.20,0.13$, $s=s_i$, $\delta=\lambda s(1-s)$,
+$\rho=0.94\lambda\delta/2$, and $c_*=1.03\lambda\delta/8$. Write $D(p\Vert s)$ for Bernoulli relative entropy.
+
+\begin{lemma}\label{signal}
+Given a bit $J$ with mean $q$, draw a signal bit $G$ with probability $s+\delta(J-1/2)$ of being one. Couple a bit $I$ of prescribed mean $p$ to $G$ by the increasing quantile coupling, independently of $J$ given $G$. Then
+\[
+ \lambda\operatorname{Cov}(I,J)-\II(I;J)\ge
+ \rho q(1-q)-0.08D(p\Vert s),\qquad \II(J;G)\le c_* .
+\]
+\end{lemma}
+\begin{proof}
+Put $g=s+\delta(q-1/2)$ and $a=\delta\min(p/g,(1-p)/(1-g))$. The coupling has $\Pr(I=G=1)=\min(p,g)$, so $\E(I\mid J)=p+a(J-q)$. The first inequality reduces to
+\begin{multline}\label{binary}
+ \lambda a q(1-q) - qD(p+a(1-q)\Vert p) \\
+ -(1-q)D(p-aq\Vert p)+0.08D(p\Vert s)\ge\rho q(1-q).
+\end{multline}
+Section~\ref{cert} gives the rational verification. The second inequality follows by bounding the information by the average divergence from the fixed output law of mean $s$. Both $D(s\pm\delta/2\Vert s)\le c_*$ are checked there.
+\end{proof}
+
+\section{Two experiments with the same signal}
+Fix $i\ge3$. Suppress conditioning on $C_i$, retaining the average over that history in all expressions. Use the notation
+\[
+ R=R_i,\quad U=U_i,\quad P=P_i,\quad S=R_{i-1},\quad V=U_{i-1},\quad Q=P_{i-1}.
+\]
+In particular $S$ is determined by $P$ and the history. Write $J_j=\ind_{j\to Q}$ for $j\in R$. The trace of $Q$ inside $S$ is $R_{i-2}$. Let
+\[
+ X=X_i,\quad Y=X_{i-1},\quad T=X_{i-2},\quad W=X-Y,\quad
+ Z=\lim\E\sum_{j\in R}J_j/n .
+\]
+Here $Z\ge b_{i-1}$ by induction on the depth. Indeed $Q$ beats $V\subseteq R_i$, hence is outside $S_i$, and $\sum_{j\in R}J_j=|D(S_i\cup\{Q\})|$.
+
+Generate $G$ given $Q$ by the independent channels of Lemma~\ref{signal} on \emph{all} of $R$, including $S$. Define
+\[
+ q_j=\Pr(J_j=1\mid P,G),\qquad p_j=\Pr(j\in U\mid P)
+\]
+with the history still implicit. For any expression $f_j$ write $\av_D f=\lim n^{-1}\E\sum_{j\in D}f_j$, using further subsequences for the finitely many expressions needed. Set $O=R\setminus S$. Then $\av_O q=Z-T$, $\av_S q=T$, $\av_O p=1$ and
+\begin{equation}\label{marg}
+ \av_O D(p_j\Vert s)\le H_i
+\end{equation}
+by entropy subadditivity.
+
+\subsection{How far can the posterior move on the inside?}
+Put $a=r_{i-1}$, $b=s_{i-1}$ and $d=1-a/b$. For any $\xi>0$,
+\begin{equation}\label{inside}
+ \av_S (q_j-d)^2\le
+ J_*:=\frac{(1+\xi)(D_{i-1}+c_* X)+(1+1/\xi)H_{i-1}}{2b^2}.
+\end{equation}
+Indeed, generate $G$ independently of the original samples given $Q$ and the history. By conditional independence of its bits given $Q$ and the information bound of Lemma~\ref{signal},
+$\II(V;G\mid P)\le\II(Q;G\mid P)\le c_*\E |R|$.
+For $v_j=\Pr(j\in V\mid P,G)$, entropy subadditivity and $D(u\Vert v)\ge2(u-v)^2$ give
+$2\av_S(v_j-a)^2\le D_{i-1}+c_*X$.
+Given $(P,Q,G)$, the marginals of $V$ are unchanged from those given $(P,Q)$. They vanish where $J_j=1$, and their total normalized squared distance from $b(1-J_j)$ is at most $H_{i-1}/2$ by the same reasoning on $S\setminus R_{i-2}$. Projection onto $(P,G)$ gives
+$2\av_S(v_j-b(1-q_j))^2\le H_{i-1}$.
+Combining the two estimates by the weighted square inequality proves \eqref{inside}.
+
+\subsection{A test for the first sample}
+Let $r=r_i$. In any experiment preserving the conditional marginal of $U$ given the history, for any additional data $D$ and scores $t_j$ determined by $D$ and the history,
+\begin{equation}\label{test}
+ \av_R\big[(\ind_{j\in U}-r)t_j-M(r,t_j)\big]
+ \le D_i+\lim\II(U;D)/n.
+\end{equation}
+Indeed the right side is the normalized divergence given $D$ from the product of Bernoulli laws of mean $r$. Use subadditivity and the one-bit bound
+$D(p\Vert r)\ge(p-r)t-M(r,t)$ obtained by exponential tilting.
+
+\paragraph{First experiment.}
+Redraw $U$ in a coupling with $Q$, keeping the laws of $(P,U)$ and $(P,Q)$ separately. First draw $(P,Q)$ and then reveal the coordinates of $G$ successively in a fixed order on $R$. Given $P$ and the past bits of $U$, let $p$ be the original conditional probability that the current bit of $U$ is one. Let $q$ be the predicted probability for $J_j$ given $P$ and the earlier signal bits. Use the quantile coupling of Lemma~\ref{signal} for this bit of $U$ and the new signal bit. Equivalently, after the signal bit arrives, sample the bit of $U$ from the conditional quantile kernel with fresh randomness. Earlier bits of $U$ supply no further information about $Q$ given $P$ and the earlier signals. Hence the new bit has conditional mean $p$ even given both pasts. This proves the claimed preservation. On $S$ the bit is identically zero.
+
+Let $C$ denote the limit of $\II(U;Q\mid P)/n$ in this experiment. By the entropy chain rule it is bounded above by the normalized sum of the one-bit information costs in Lemma~\ref{signal}. In detail, in $\HH(U\mid P)$ the bit entropy given the preceding $U$ bits is unchanged when we add the preceding signals. In the subtracted entropy $\HH(U\mid P,Q)$ we can also condition each bit on the preceding signals, which can only decrease that entropy. Given both pasts and $P$, the new bit depends on $Q$ only via $J_j$. Also the normalized sum on $O$ of the expected $D(p\Vert s)$ is exactly $H_i$ in the limit by the chain rule.
+
+For each bit, Lemma~\ref{signal} bounds the gain relative to $p q$ given the two pasts. The expectation of this baseline need not be the product of the original marginals. We retain the random conditional probability $p$ in the following comparison.
+Denote this predictable $p$ by $p_j^*$. Given $P$, its mean is $p_j$. Moreover $\E[p_j^* q]=\E[p_j^* q_j]$ since earlier $U$ bits use only earlier signals and private randomness. The expected $q(1-q)$ is at least the expected $q_j(1-q_j)$ by conditioning on the whole signal.
+
+Apply \eqref{test} to $Q$ with scores $\lambda(J_j-1/2)$. The information term is $K_i+C$ by the chain rule, since $P$ remains a function of $U$. On subtracting the one-bit costs, Lemma~\ref{signal} gives
+\begin{align}
+ 0\le{}&K_i + D_i+0.08H_i + ZM(r,\lambda/2)+(X-Z)M(r,-\lambda/2)-\lambda g_0 \notag\\
+ &+\av_O\left[-\lambda(p_j^*-s)(q_j-1/2)-\rho q_j(1-q_j)\right], \label{first}\\
+ g_0={}&(s-r)Z-sT+(rX-sW)/2.\notag
+\end{align}
+Indeed $g_0$ is the part of the mean score divided by $\lambda$ obtained by replacing $p_j^*$ by $s$ on $O$ and by zero on $S$ before including the covariance gain.
+
+\paragraph{Second experiment.}
+Draw $U$ under its original law given $P$, independently of the signal and the following copies. Draw $Q_1,Q_2,Q_3$ independently from the law of $Q$ given $(P,G)$. With $\mathcal Q=(Q_1,Q_2,Q_3)$, conditional independence and subadditivity give
+\[
+ \II(U;\mathcal Q)\le\II(P;G)+3\II(P;Q\mid G)
+ \le 3\II(P;Q).
+\]
+Here the first bound uses $U\to P\to(G,\mathcal Q)$, then the entropy chain rule. The second uses $P\to Q\to G$. All statements include the history as conditioning. In particular we need the channel to be defined on all of $R$ without consulting $P$.
+
+Take a positive weight $u$ and numbers $z_0,\ldots,z_3$. For $\mathcal B_k(q)=\binom3k q^k(1-q)^{3-k}$ define
+\[
+ z(q)=\sum_{k=0}^3\mathcal B_k(q)z_k,\qquad
+ m(q)=\sum_{k=0}^3\mathcal B_k(q)uM(r,z_k/u).
+\]
+At coordinate $j$ count the number $k$ of copies beaten by $j$ and use the score $z_k/u$ in \eqref{test}, multiplying by $u$. Given $(P,G)$ this count is binomial with parameter $q_j$. We obtain
+\begin{align}
+ 0\le{}& 3uK_i+uD_i+\av_S[m(q_j)+rz(q_j)]\notag\\
+ &+\av_O[m(q_j)-(s-r)z(q_j)-(p_j-s)z(q_j)]. \label{second}
+\end{align}
+
+\section{Combining the two experiments}
+Take $h>0$, $v\ge0$ and real $\alpha,\beta,\eta$. Define
+\begin{align*}
+ A(q)&=m(q)+rz(q)+\alpha(q-d)-v(q-d)^2,\\
+ B_0(q)&=m(q)-(s-r)z(q)+\beta(q-1/2)-\rho q(1-q),\\
+ E(q,t)&=B_0(q)+hM\left(s,-\frac{\lambda(q-1/2)-\eta+z(t)}h\right).
+\end{align*}
+Suppose constants $a_0,b_0$ satisfy
+\begin{equation}\label{curves}
+ A(q)\le a_0,\qquad (E(q,t)+E(t,q))/2\le b_0\qquad (0\le q,t\le1).
+\end{equation}
+The inside contribution in \eqref{second} is at most $Ya_0-\alpha(T-dY)+vJ_*$ by \eqref{inside}.
+
+For the outside contributions, in the first experiment draw a fresh signal from its marginal law given $P$ and the history, independently of everything else under this conditioning. Let $\tilde q_j$ be the posterior computed from this fresh signal. Then
+\[
+ \av_O (p_j-s)z(q_j)=\av_O (p_j^*-s)z(\tilde q_j).
+\]
+The right hand side uses the random conditional probability from the first experiment. Replacing $p_j^*$ there by its mean in a product with the \emph{original} signal need not work. The two signals are exchangeable given $P$. With $t=\tilde q_j$ and $q=q_j$, apply
+\[
+ -(p_j^*-s)[\lambda(q-1/2)-\eta+z(t)]
+ \le h D(p_j^*\Vert s)+E(q,t)-B_0(q).
+\]
+The sum of the divergences on $O$, averaged and divided by $n$, tends to $H_i$. The sum of $p_j^*-s$ in the same convention is $1-sW$. Symmetrizing the remaining $E$ term by exchangeability gives the bound $W b_0$. Thus \eqref{first} and \eqref{second} imply
+\begin{align}
+ 0\le{}& (1+3u)K_i+(h+0.08)H_i+(1+u)D_i \notag\\
+ &+ZM(r,\lambda/2)+(X-Z)M(r,-\lambda/2)-\lambda g_0 \notag\\
+ &+ Ya_0+Wb_0+vJ_*-\alpha(T-dY)\notag\\
+ &-\beta(Z-T-W/2)-\eta(1-sW). \label{finaltest}
+\end{align}
+We use two choices of parameters at each level, with $\xi=0.055,0.55,0.423$ at levels $3,4,5$, respectively. Both tests at one level have the same $H_i$ and $K_i$.
+
+\section{Rational certificate}\label{cert}
+The numerical data and checks are included as short Python programs using only the standard library. The programs use exact fractions. The search for parameters was numerical and is unnecessary for verification.
+
+\paragraph{Channel.}
+For \eqref{binary}, discard $q=0,1$ where the result is immediate. Divide by $q(1-q)$ and put $u=a/\delta$. The two branches $p=ug$ and $p=1-u(1-g)$ are parametrized by the unit square in $(u,q)$. For $\phi(x)=x\ln x+(1-x)\ln(1-x)$, the divided information cost is $a^2$ times the second divided difference of $\phi$ on the three nodes
+\[
+ x=p-aq,\qquad y=p,\qquad z=p+a(1-q).
+\]
+This follows by expanding the two divergences. The divided difference equals
+$\int_0^1\int_0^{1-v}\phi''((1-v-w)x+vy+wz)\,dw\,dv$
+by two integrations. Since $\phi''(t)=1/t+1/(1-t)$ is convex, the divided cost is at most
+\[
+ \frac{a^2}{6}\big(\phi''(x)+\phi''(y)+\phi''(z)\big).
+\]
+This bound extends continuously by zero at $u=0$. Each summand is separately convex in $u,q$ since each node and $a$ are separately affine and $(a,x)\mapsto a^2/x$ is convex for $x>0$. Hence $\lambda a$ minus this upper bound attains its minimum on each rectangle at a corner. The program \texttt{channel.py} adds the lower bound
+$0.16\,\operatorname{dist}(s,[p_{\min},p_{\max}])^2/\max q(1-q)$
+on that rectangle by Pinsker's inequality. It certifies the six branches using $187+10$, $352+10$ and $256+10$ rectangles respectively.
+
+\paragraph{Signal tests.}
+The table \texttt{TESTS} in \texttt{cascade.py} lists
+$(h,\beta,\eta,\alpha,a_0,v,b_0,u,z_0,z_1,z_2,z_3)$ in units of $10^{-9}$, with two rows per level. The function \texttt{curves} verifies \eqref{curves}. In the degree-three Bernstein basis the coefficients of $1,q,q^2$ at index $k$ are $1,k/3,k(k-1)/6$. Subdivision at the midpoint uses repeated averaging of adjacent coefficients. On each rectangle, use products of the two Bernstein bases. They are nonnegative and sum to one. The argument of $M$ in $E(q,t)$ is a convex combination of the coefficient values in this product basis, so by convexity we may apply $M$ to those values before taking the combination for an upper bound. The same holds for $E(t,q)$ with the indices exchanged. The six tests respectively use $34,33,19,31,12,15$ rectangles.
+
+The upper bound for $M(p,t)$ uses $|t|\le1$ and the exponential series through degree ten with error at most $3|t|^{11}/11!$. For $\ln(1+x)$ use the upper polynomial through degree seven, valid for $x>-1$ by integration of the geometric remainder. Round the result upwards. Logarithms in $F$, $B$ and the channel capacities use \texttt{certify.py} from \cite{old}. After range reduction to $1\le t\le2$ it sums the first 24 terms for $2\operatorname{arctanh}((t-1)/(t+1))$ with geometric tail and rounds outwards.
+
+\paragraph{Closing the induction.}
+Suppose $X_N\le b_N$, with the earlier rows already proved. Necessarily
+\[
+ b_i\le X_i\le (b_N+1/2)2^{i-N}-1/2\quad(1\le i<N),\qquad
+ 2b_{N-1}+1/2\le X_N\le b_N
+\]
+by \eqref{basic}. This includes $X_1$ as a variable. By \eqref{budget} we may use $0\le H_i,K_i\le 1$, as checked by bounding the budget on this box. The coefficient of $Z$ in the upper estimates for \eqref{finaltest} is negative, so replace $Z$ by $b_{i-1}$.
+
+Sum \eqref{budget} in increasing order of $i$, followed by both copies of \eqref{finaltest} per level in table order, with respective positive multipliers in row $N$ of \texttt{DUAL} in units of $10^{-7}$. The resulting right side must be nonnegative. It is affine in the information variables with constant coefficients, so their maximizing endpoints are chosen separately. Its dependence on the sizes is affine plus a nonnegative combination of the convex functions $-F(X_i)$. Thus it suffices to check corners, using the stated outward bounds there. The code finds the following lower bounds for the negative of the maximum.
+\[
+\begin{array}{c|rrr}
+ N&3&4&5\\\hline
+ \text{corners}&8&16&32\\
+ \text{margin in units of }10^{-10}&1051356&239244&25458
+\end{array}
+\]
+This contradiction proves all rows. For each fixed $i>5$ continue by $b_i=2b_{i-1}+1/2$ using the first step of the chain at that depth. Apply the product estimate of Section 2 at $m=n-i$ to get the lower coefficient $b_i/2^i$, then let $i\to\infty$. The limit is $(24.316+1/2)/32=0.7755$, proving Theorem~\ref{main}.
+
+\section{Why the scalar estimates still leave a gap}\label{limit}
+Consider just \eqref{basic}, \eqref{budget}, nonnegative information variables and the local tests \eqref{finaltest} with \eqref{curves}, at arbitrary depths, using valid signal parameters and fixed reference probabilities in $(0,1)$. At higher levels the same tests make sense whenever Lemma~\ref{signal} holds with the chosen parameters. We give an all-depth profile satisfying these inequalities with limiting coefficient one. This is a restriction on that inference, without an upper bound on the tournament problem.
+
+Take $X_i=2^i-1$, so $X=2Y+1$, $Y=2T+1$ and $W=Y+1$ at any comparison. For binary entropy $h_2$ put
+\[
+ B_i^*=L-F(X_i)+F(W_i)
+      =X_i[L-h_2(X_{i-1}/X_i)]\ge0\qquad (i\ge2).
+\]
+For $i\ge2$ keep the definition of $D_i$ and put $H_i=B(s_i,W_i)-F(W_i)$. Take $Z=Y$ and $K_i=B_{i-1}^*-B_i^*$ for $i\ge3$ (set $K_{N+1}=0$ at the top of a finite chain). The budgets hold since their right sides equal $B_i^*-K_{i+1}$. Nonnegativity of $K_i$ also follows from the construction below.
+
+To check all the local tests it suffices to realize their information comparisons separately at each level. Use $Xn$ independent coordinates. The first witness is now a binary vector marking $S$, with probability $Y/X$ of a mark. The second is the vector $J$ itself, with probability $T/Y$ of a one on a mark and $1/2$ off the marks. Its marginal probability is $Y/X$, and the normalized mutual information of the two vectors is
+\[
+ Xh_2(Y/X)-Yh_2(T/Y)-W L=B_{i-1}^*-B_i^*.
+\]
+Given the vectors, generate both samples with fresh independent randomness. For $U$ use bits of mean $1/W$ off the marks and zero on them. For $V$ use independent bits of mean $1/(Y-T)$ on marked coordinates with $J_j=0$ and zero elsewhere. The marginal of $U$ is product of mean $1/X$. Given the first witness, $V$ has product law of mean $1/Y$ on the marks. Thus their normalized entropies in the two relevant conditionings are $F(X),F(W)$ and $F(Y),F(Y-T)$, respectively. All sizes used in Sections 4 and 5 enter there only through expected counts, which here agree exactly after normalization.
+
+In this local model the first witness need not be a function of $U$. In the first experiment use $\II(U;Q)\le\II(P;Q)+\II(U;Q\mid P)$ in place of equality, which suffices for \eqref{first}. The second experiment and \eqref{inside} apply unchanged. This proves \eqref{finaltest} for these parameters. The independent coordinates do not model the small number of possible witnesses or their simultaneous realization in a tournament. Those restrictions entered our scalar constraints through \eqref{budget}. Exploiting them beyond that budget could rule out the profile. Since $X_i/2^i\to1$, repeating the stated constraints by themselves cannot give a diverging lower coefficient.
+
+\newpage
+\subsection*{A deterministic witness rule with the same limiting sizes}
+The size profile also has a realization that keeps a small witness set and a deterministic rule. This is a separate example. We make no claim here about the values of $H_i,K_i$ above.
+
+Fix $N\ge3$. There are binary arrays with $(2^N-1)n$ rows and $n2^n$ columns for all sufficiently large $n$ such that every $n$-set of rows has a column zero throughout it. Select the first such column. Run the sampling rule of Section 2 starting with all the rows, retaining after each choice the rows of the current set with a one in the chosen column. Stop on failure if a sample cannot be taken. Conditional on a most probable full list of sizes, one can have simultaneously
+\[
+ |R_i|/n\to 2^i-1,\qquad
+ \frac1n\E|\{j\in R_i:(P_{i-1})_j=1\}|\to 2^{i-1}-1\quad (i\ge3)
+\]
+where the first limit includes $i=1,2$.
+
+To prove this choose independent entries with probability $\theta=1/2-N/n$ of a one. Write $a_n=(1-\theta)^n$. The probability of any uncovered set is at most
+\[
+ 2^{(2^N-1)n}\exp(-n2^n a_n)=o(1)
+\]
+since $2^na_n\to e^{2N}>(2^N-1)\ln 2$. Analyze a path before conditioning on coverage. At each step inspect columns on $U_i$ in order, recording just success or failure, then expose the full successful column. Previous samples are disjoint from $R_i$, and all previous successful columns are one throughout $R_i$. The columns not previously selected still have independent fresh entries on $R_i$. Thus if a sample can be taken the conditional probability of finding no column is at most $(1-a_n)^{n2^n-N}$. On success the next size is binomial with parameters $|R_i|-n$ and $\theta$, even given the sample and selected index. Inductively all sizes are within $O_N(n^{3/4})$ of $(2^i-1)n$ except with probability $\exp(-\Omega_N(\sqrt n))$, by the binomial tail bound. These sizes permit all the required samples.
+
+For the next selected column $P_{i-1}$, the number of ones on $R_{i-1}$ is $|R_{i-2}|$. On $R_i\setminus R_{i-1}$ its law is product with parameter $\theta$ except possibly for a failed test on $U_i$. Indeed, expose through the selection of its index, before revealing the remaining bits of this column. The new query lies in $R_{i-1}$, and queries before $U_i$ lie outside $R_i$. If an earlier failure on $U_i$ is recorded, conditioning on that failure costs at most a factor $(1-a_n)^{-1}$ in a tail bound. Thus the extra count differs from $(|R_i|-|R_{i-1}|)/2$ by $O_N(n^{3/4})$ with the same exponential tail. Adding gives the claimed profile.
+
+By averaging and Markov's inequality fix an array with full coverage and probability of path failure or deviation at most $\exp(-\Omega_N(\sqrt n))$. Some full list has inverse polynomial probability, so conditioning on a most probable one preserves the limits, including the expectations by boundedness. Only the limiting sizes are asserted. In particular $|R_1|\ge n+1$ on every path is not a requirement for these arrays. Intersections of arbitrary columns remain uncontrolled. The example explains why imposing the predecessor minima just on a typical path can lose information even when the deterministic selection rule is retained.
+
+\paragraph{Scope and assistance.}
+The argument rules out the earlier scalar profile as a sequence of minimum counts for such tournaments. It does not determine the order of growth. OpenAI Codex (GPT-6) developed and wrote the argument and certificate under the submitter's direction. No independent human verification is claimed.
+
+\newpage
+\begin{thebibliography}{9}
+\bibitem{classical}
+P. Erd\H{o}s, \emph{On a problem in graph theory} (1963). E. Szekeres and G. Szekeres, \emph{On a problem of Sch\"utte and Erd\H{o}s} (1965). See also the survey of bounds in \href{https://arxiv.org/abs/2604.08790}{Jeffries (2026)}.
+\bibitem{m}
+V. Mukunda, \href{https://github.com/Vittal-Mukunda/erdos-902-schutte/tree/schutte-paper-v1}{\emph{Improved lower bounds for Sch\"utte's tournament problem}}, 25 November 2026, Sections 2--5.
+\bibitem{p}
+Z. Patel, \href{https://gist.github.com/Kapersky1337/5dc6b7804f0a0fcea5db54c5724e9e57}{\emph{Two counts for Sch\"utte's tournament problem}}, revised 15 December 2026, file \texttt{overlap.tex}.
+\bibitem{s}
+Svyable, \href{https://github.com/Svyable/erdos-902/tree/faf656a136a076266eef5b5ef45aeb813196f991}{\emph{Erd\H{o}s 902 --- tournament lower bounds}}, files \texttt{Dual.lean} and \texttt{GrowthBarrier.md}, accessed 26 December 2026.
+\bibitem{j}
+Jugosky, \href{https://erdosproblemaday.com/submission/8ytdp7}{\emph{Partial results on Erd\H{o}s \#902}}, 21 December 2026.
+\bibitem{old}
+T. Montero Canete, \href{https://github.com/mocca95/erdos-902-variance/tree/e981df3d2124fae925000fdedd186a403d7e904b}{\emph{Conditional variance in Sch\"utte's tournament problem}}, 26 December 2026, Sections 3--5.
+\end{thebibliography}
+\end{document}

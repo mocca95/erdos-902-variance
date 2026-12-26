@@ -1,5 +1,5 @@
 .PHONY: all check audit examples paper
-all: check audit examples paper
+all: check audit examples paper signals signals-pdf
 
 check:
 	@mkdir -p tmp
@@ -21,3 +21,21 @@ paper:
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs paper.tex > tmp/pass1.txt
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs paper.tex > tmp/pass2.txt
 	cp tmp/pdfs/paper.pdf output/pdf/paper.pdf
+
+.PHONY: signals signals-pdf
+signals:
+	@mkdir -p tmp
+	python3 channel.py > tmp/channel.txt
+	diff -u channel.txt tmp/channel.txt
+	python3 cascade.py > tmp/cascade.txt
+	diff -u cascade.txt tmp/cascade.txt
+	python3 diagnostics.py > tmp/diagnostics.txt
+	diff -u diagnostics.txt tmp/diagnostics.txt
+	python3 independent902.py > tmp/independent902.txt
+	diff -u independent902.txt tmp/independent902.txt
+
+signals-pdf:
+	@mkdir -p tmp/pdfs output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs cascade.tex > tmp/signal1.txt
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs cascade.tex > tmp/signal2.txt
+	cp tmp/pdfs/cascade.pdf output/pdf/cascade.pdf

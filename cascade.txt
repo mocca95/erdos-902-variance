@@ -1,0 +1,9 @@
+test 1 pieces 34 margin > 896499 / 10^12
+test 2 pieces 33 margin > 1891027 / 10^12
+test 3 pieces 19 margin > 154093 / 10^12
+test 4 pieces 31 margin > 1326034 / 10^12
+test 5 pieces 12 margin > 315528 / 10^12
+test 6 pieces 15 margin > 824195 / 10^12
+stage 3 corners 8 margin > 1051356 / 10^10
+stage 4 corners 16 margin > 239244 / 10^10
+stage 5 corners 32 margin > 25458 / 10^10

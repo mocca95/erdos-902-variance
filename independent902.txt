@@ -1,0 +1,24 @@
+All margins are lower bounds in units of 10^-12.
+base margin 96700965
+capacity 3 margin 25098166
+capacity 3 margin 153394728
+channel 3 0 boxes 67 margin 432195
+channel 3 1 boxes 3 margin 369067707
+capacity 4 margin 4305880
+capacity 4 margin 34912552
+channel 4 0 boxes 102 margin 370639
+channel 4 1 boxes 3 margin 84532470
+capacity 5 margin 1763231
+capacity 5 margin 7461079
+channel 5 0 boxes 69 margin 40098
+channel 5 1 boxes 3 margin 24094367
+curve 1 boxes 43 margin 896500
+curve 2 boxes 43 margin 1891030
+curve 3 boxes 22 margin 154093
+curve 4 boxes 37 margin 1326034
+curve 5 boxes 16 margin 3089395
+curve 6 boxes 16 margin 824195
+dual 3 corners 64 margin 105135696
+dual 4 corners 512 margin 23924442
+dual 5 corners 4096 margin 2545850
+Lower bound 0.7755
