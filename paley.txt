@@ -1,0 +1,4 @@
+P_19, n=3: 81396 retained pairs, 19 first traces, 19 second traces
+  J1=0.73754755, J2=0.80692306, I=0.05946860, I2=0.11783623
+P_67, n=4: 31094673 retained pairs, 66 first traces, 66 second traces
+  J1=0.91517004, J2=0.97802804, I=0.28903202, I2=0.54415461

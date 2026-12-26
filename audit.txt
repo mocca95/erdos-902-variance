@@ -1,0 +1,9 @@
+Row 1 checked by the initial bound
+Row 2 ordinary margin 2.01776594E-7
+Row 3 adaptive leaves 32 accepted, 0 infeasible, minimum margin 4.30328973E-5
+Row 4 ordinary margin 9.92849786E-7
+Row 5 adaptive leaves 23 accepted, 0 infeasible, minimum margin 8.08088748E-6
+Row 6 ordinary margin 1.68038800E-6
+Row 7 adaptive leaves 2 accepted, 0 infeasible, minimum margin 5.01069518E-5
+Coefficient 0.7723
+Negative control 5.70 rejected at y = 2.5750585418, margin -2.81868659E-2

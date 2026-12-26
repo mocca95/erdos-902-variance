@@ -1,0 +1,283 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\II}{\mathsf I}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Conditional variance in Sch\"utte's tournament problem}
+\author{Tony Montero Canete}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $f(n)$ denote the least order of a tournament on at least $n$ vertices in which each $n$-set has a common predecessor. We prove
+$\liminf f(n)/(n2^n)\ge 7723/10000=0.7723$.
+The same lower bound holds for the geometric mean of the side sizes of a bipartite tournament satisfying the condition in both directions. The proof uses two conditionally independent copies of a predecessor trace. Comparing the intersection of the copies with a single trace transfers a variance bound from one region of the ground set to its complement. We also give a numerical profile showing that iteration of the resulting scalar inequalities cannot yield a coefficient above $0.775$. The order of growth in Erd\H{o}s problem 902 remains open.
+\end{abstract}
+
+\section{Setup and previous bounds}
+A predecessor of a set beats all its members. In the bipartite problem the set lies on one side and its predecessor lies on the other.
+
+\begin{theorem}\label{main}
+Let $A,B$ be the sides of a complete bipartite graph with an orientation. Suppose that $|A|,|B|\ge n$ and each $n$-set on either side has a common predecessor. Then
+\[
+  \sqrt{|A||B|}\ \ge\ (0.7723-o(1))n2^n .
+\]
+In particular $f(n)\ge (0.7723-o(1))n2^n$.
+\end{theorem}
+Erd\H{o}s asks for an estimate of $f(n)$. The classical bounds are $(n+2)2^{n-1}-1\le f(n)\le(\ln 2+o(1))n^2 2^n$ \cite{classical}. We use Mukunda's chain of minimum predecessor counts \cite{m}, which gives a lower coefficient of $0.769503\ldots$, and Patel's comparison of successive predecessors \cite{p}, which gives $0.771523046875$. Jugosky \cite{j} couples traces using nearly opposite signs. The repository \cite{s} reports $0.77153268$ for ordinary tournaments when $n\ge 5\cdot 10^{12}$. Our result is asymptotic and gives no explicit threshold.
+
+We recall the bipartite reduction and game estimates of \cite{m,p}. For a tournament $T$, use parts $A$ and $B$ both indexed by $V(T)$. Direct the edge between $a_i$ and $b_j$ from $a_i$ to $b_j$ exactly when $i=j$ or $i$ beats $j$ in $T$. A witness in $T$ for any $n$ indices is distinct from them all and works on the opposite side for either copy. This proves the ordinary case from the bipartite one.
+
+\subsection*{Minimum counts}
+For $S\subset A$ write $D(S)\subset B$ for its set of common predecessors. Let $\nu_s$ be the minimum of $|D(S)|$ for $|S|=s$, with $\nu'_s$ defined by reversing the roles. When $s<n$ we have $\nu_s\ge n+1$. Indeed, otherwise some $a\in A$ beats all of $D(S)$ by extending the latter to an $n$-set, but a predecessor of $S\cup\{a\}$ belongs to $D(S)$ and beats $a$.
+
+Use the zero-sum game in which $B$ receives one unit if $b$ beats $a$ and zero otherwise. By finite minimax there are a number $v$ and a distribution on $A$ under which every $b$ wins with probability at most $v$, and a distribution on $B$ under which every $a$ wins with probability at most $1-v$. Extend a minimizing $s$-set by a random vertex from its side using the indicated distribution. On side $A$, the expected number of surviving predecessors is at most $v\nu_s$. It is at least $\nu_{s+1}$ because any repeated vertex can be replaced by a fresh vertex without increasing the count. Iteration on both sides gives $\nu_s\le v^s|B|$ and $\nu'_s\le(1-v)^s|A|$. Since $v(1-v)\le 1/4$,
+\begin{equation}\label{game}
+ \nu_s\nu'_s\le 4^{-s}|A||B|.
+\end{equation}
+It suffices to treat sequences with $n\to\infty$ and $\sqrt{|A||B|}\le n2^n$. Taking $s=n-1$ gives $[4v(1-v)]^{n-1}\ge (n+1)^2/(4n^2)$ and hence $v\to1/2$. Consequently both side sizes are at least $\exp((\ln 2-o(1))n)$, and by the product bound both have logarithm $(\ln 2+o(1))n$.
+
+\section{The chain and the random sets}
+Use natural logarithms, $L=\ln 2$, and write
+\[
+ F(x)=x\ln x-(x-1)\ln(x-1),\qquad E(x)=\frac{x-1}{2x}
+ \quad (x\ge 1)
+\]
+with $0\ln 0=0$. Thus $\ln\binom{xn}{n}=nF(x)+O(\ln n)$ for bounded $x$ and integral arguments. Our aim is to prove $\liminf\nu_{n-i}/n\ge a_i$ and its reversed counterpart, where
+\begin{center}
+\begin{tabular}{c r r r r r r r}
+\toprule
+$i$&1&2&3&4&5&6&7\\
+\midrule
+$a_i$&1&2.562183&5.66995&11.85091&24.2118&48.9261&98.3544\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first entry follows from $\nu_{n-1}\ge n+1$. Fix $i\ge2$ and assume the earlier bounds. Put $b=a_{i-1}$, take $S\subset A$ with $|S|=n-i$ attaining $\nu_{n-i}$, and write $R=D(S)$. Pass to any subsequence with $|R|/n\to X<\infty$.
+
+For each $n$-set $U\subset R$, choose deterministically a predecessor $p(U)\in A$. It lies outside $S$ and its trace $P(U)=D(S\cup\{p(U)\})$ lies in $R\setminus U$. Counting $U$ according to $p(U)$ gives
+\[
+ \binom{|R|}n\le |A|\binom{|R|-\nu_{n-i+1}}n .
+\]
+In particular $X-b\ge1$ and
+\begin{equation}\label{basic}
+ F(X)-F(X-b)\le L .
+\end{equation}
+The left side decreases strictly in $X$ by concavity of $F$. This suffices at $i=2,4,6$ by the calculations in Section~\ref{cert}. It always gives $X\ge 2b+1/2$ for $b\ge 1$, since
+\[
+ F(2b+1/2)-F(b+1/2)=
+ \int_0^1\ln\frac{2b+1/2-t}{b+1/2-t}\,dt>L
+\]
+by strict convexity of the integrand and its value at $1/2$.
+For $i>7$ define $a_i=2a_{i-1}+1/2$. After the three odd steps $i=3,5,7$ are verified, \eqref{game} gives a lower coefficient $a_i/2^i$ for every fixed $i$. Letting $i\to\infty$ gives $(a_7+1/2)/128=7723/10000$.
+
+\subsection*{A second trace}
+Following Patel \cite{p}, sample a second set inside the first trace. We restrict only the two sizes below, leaving the overlap with $U$ free. This preserves a conditional independence needed to compare several copies of the second trace.
+
+For the odd steps put $c=a_{i-2}$. Keep a largest class of $U$ with fixed $|P(U)|$. For each of these $U$, form all pairs $(U,V)$ where $V$ is an $n$-subset of $P=P(U)$. Put $Q=P(V)$ and retain a largest class of pairs with fixed $|P\cap Q|$. These restrictions cost only polynomial factors. Use the uniform distribution on the retained pairs. Conditional on $P$, the allowed $V$ are determined by $P$ alone, so $U$ and $V$ are conditionally independent given $P$.
+
+Take a further subsequence on which $|P|/n\to Y$, $|P\cap Q|/n\to T$ and $\E|Q|/n\to Z$. We have $Y,Z\ge b$ and $T\ge c$, using $P\cap Q=D(S\cup\{p(U),p(V)\})$. The two predecessors differ because $p(U)$ loses to every member of $V$. Put $W=X-Y$. We have $W\ge1$, $Y-T\ge1$. Write $\HH$ for entropy, $\II$ for mutual information. The retained pair count gives
+\[
+ \HH(U)=nF(X)+o(n),\qquad \HH(V\mid P)=nF(Y)+o(n).
+\]
+Indeed $\HH(U,V)=n(F(X)+F(Y))+o(n)$, and both terms in the chain rule are bounded above by the respective binomial counts. Here $\HH(V\mid U)=\HH(V\mid P)$.
+
+Since $\HH(P),\HH(Q)\le\ln|A|$ and $V$ lies in $P\setminus Q$, we use two entropy bounds with parameters
+\begin{align}
+ A_0&=L-F(Y)+F(Y-T),& B_0&=L-F(X)+F(W).\label{budgets}
+\end{align}
+In detail, $\HH(U\mid P)\ge n(F(W)-B_0)+o(n)$, and the support of $U$ given $P$ gives $B_0\ge0$. Also $\HH(V\mid P,Q)\ge n(F(Y-T)-A_0)+o(n)$ gives $A_0\ge0$. Because $Q$ is a function of $V$,
+\[
+ \HH(Q\mid P)=\HH(V\mid P)-\HH(V\mid P,Q)
+ \ge n(F(Y)-F(Y-T))+o(n).
+\]
+Thus $\II(U;Q)=\II(P;Q)\le nA_0+o(n)$. Draw $Q'$ independently of $(U,V,Q)$ given $P$, from the conditional law of $Q$. By conditional independence and entropy subadditivity,
+\begin{equation}\label{two}
+ \II(U;Q,Q')=\II(P;Q,Q')=\HH(Q,Q')-2\HH(Q\mid P)
+ \le 2\II(P;Q)\le 2nA_0+o(n).
+\end{equation}
+
+\section{Transfer of conditional variance}
+We first record elementary forms of the entropy bounds used below. In this section expressions with limiting sizes in entropy estimates are understood up to $o(1)$ after division by $n$.
+
+\begin{lemma}\label{entropy}
+Conditionally on a variable $C$, let $J$ be a random $n$-set in a ground set $\Omega_C$ of size $mn$, where $m>1$ is fixed for the given $n$. Write $u_j=\Pr(j\in J\mid C)$ and $d=F(m)-\HH(J\mid C)/n$. Then
+\begin{align}
+ \frac1n\E\sum_{j\in\Omega_C}(u_j-1/m)^2&\le d/2,\label{coord}\\
+ \left|\frac{\E|J\cap K_C|}{n}-\frac{\E|K_C|}{mn}\right| &\le\sqrt{E(m)d}\label{test}
+\end{align}
+for any subset $K_C\subseteq\Omega_C$ determined by $C$.
+\end{lemma}
+\begin{proof}
+With $h$ the binary entropy in nats, subadditivity bounds conditional entropy at each value of $C$ by $\sum_j h(u_j)$. Concavity of $h(t)+2t^2$ gives \eqref{coord} since $\sum_j u_j=n$. For \eqref{test}, put $z=|K_C|/n$ and $\alpha=\sum_{j\in K_C}u_j/n$. Grouping the marginal entropies inside and outside $K_C$ shows the deficit at that value of $C$ is at least
+\[
+ F(m)-z h(\alpha/z)-(m-z)h((1-\alpha)/(m-z))
+ =m h(z/m)-h(\alpha)-(m-1)h((z-\alpha)/(m-1)).
+\]
+Zero-size groups contribute zero by continuity. The same concavity gives a lower bound $2m(\alpha-z/m)^2/(m-1)$ as in Patel's estimate \cite{p}. Average and apply Cauchy--Schwarz.
+\end{proof}
+
+Define $q_j=\Pr(j\in Q\mid P)$ for $j\in R$. Pass to a subsequence on which both sums below converge.
+\[
+ J_1=\lim\frac1n\E\sum_{j\in P}q_j(1-q_j),\qquad
+ J_2=\lim\frac1n\E\sum_{j\in R\setminus P}q_j(1-q_j).
+\]
+The condition $A_0\ge0$ implies $T<Y/2$, because $F(Y)-F(Y/2)>L$ for $Y>2$ by the integral above with the shift $1/2$ removed. Likewise $W>1$.
+
+\paragraph{Variation on $P$.}
+Given $P$, the entropy of $V$ is maximal to first order. Thus by \eqref{coord} its conditional marginals approach $1/Y$ in mean square, with the sum of squares divided by $n$. Given $(P,Q)$, the normalized mean square distance of the marginals on $P$ from $\mathbf 1_{j\notin Q}/(Y-T)$ is at most $A_0/2+o(1)$ by \eqref{coord} on $P\setminus Q$ and extension by zero. Conditional expectation onto $P$ contracts this norm. The triangle inequality therefore gives
+\[
+ \limsup\frac1n\E\sum_{j\in P}
+ \left(\frac1Y-\frac{1-q_j}{Y-T}\right)^2\le A_0/2.
+\]
+Using $\sum_{j\in P}q_j=|P\cap Q|$ (the latter size is fixed), we obtain
+\begin{equation}\label{inner}
+ J_1\ge \frac{T(Y-T)}Y-\frac{(Y-T)^2 A_0}{2}.
+\end{equation}
+
+\paragraph{Two measurements of the same overlap.}
+Pass to a further subsequence so that the following limits exist. Write
+\[
+ m=\lim\frac{\E|U\cap Q|}n,\qquad
+ m_2=\lim\frac{\E|U\cap Q\cap Q'|}n,\qquad
+ D=\sqrt{E(X)A_0}.
+\]
+Test $U$ on $R$ against $Q$ given $Q$, then against $Q\cap Q'$ given $(Q,Q')$. The respective entropy deficits are at most $A_0+o(1)$ and $2A_0+o(1)$ by \eqref{two} and the preceding bounds. Since the conditional intersection probability at $j$ is $q_j^2=q_j-q_j(1-q_j)$, \eqref{test} gives
+\[
+ m\le Z/X+D,\qquad
+ m_2\le (Z-J_1-J_2)/X+\sqrt{2}\,D .
+\]
+Keep the slack $s=Z/X+D-m\ge0$. Subtraction gives
+\[
+ m-m_2\ge(J_1+J_2)/X-(\sqrt2-1)D-s .
+\]
+As $U$ lies outside $P$, the same difference is the limit of
+\[
+ \frac1n\E\sum_{j\in R\setminus P} u_j q_j(1-q_j),\qquad
+ u_j=\Pr(j\in U\mid P).
+\]
+Here we used conditional independence. Apply \eqref{test} to $U$ on $R\setminus P$ given $P$, with the set $\{j\in R\setminus P:q_j(1-q_j)\ge t\}$. Integrate over $0\le t\le1/4$. The finite-$n$ bound is uniform in $t$, and the deficit is at most $B_0+o(1)$. Consequently $m-m_2\le J_2/W+\sqrt{E(W)B_0}/4$. Rearranging yields
+\begin{equation}\label{outer}
+ J_2\ge\frac WY\left[J_1-X\left((\sqrt2-1)D+s+\tfrac14\sqrt{E(W)B_0}\right)\right].
+\end{equation}
+
+\paragraph{Using the variance outside $P$.}
+By conditional independence and $\sum_{j\in R\setminus P} u_j=n$,
+\[
+ \frac{\E |U\cap Q|}{n}=\frac{Z-T}W+
+ \frac1n\E\sum_{j\in R\setminus P}(u_j-1/W)(q_j-1/2)+o(1).
+\]
+The mean square of the first factor, summed and normalized as above, is at most $B_0/2+o(1)$ by \eqref{coord}. That of the second tends to $W/4-J_2$. By Cauchy--Schwarz,
+$m\ge (Z-T)/W-\sqrt{(W/8-J_2/2)B_0}$.
+Substituting $m=Z/X+D-s$ and using $Z\ge b$ yields
+\begin{equation}\label{new}
+ \frac{bY/X-T}{W}\le D-s+\sqrt{(W/8-J_2/2)B_0}.
+\end{equation}
+The same slack that weakens \eqref{outer} strengthens \eqref{new}. Patel's separate tests on the two ground sets do not use $J_2$.
+
+\section{Rational certificate}\label{cert}
+At rows $i=2,4,6$ one checks $F(a_i)-F(a_i-b)>L$. At rows $i=3,5,7$ set $x=a_i$ and suppose $X\le x$. We know $X\ge 2b+1/2$. Since $B_0\ge0$ and $F(x)-F(x-b-1/(35b))>L$, we have $b\le Y<b+1/(35b)$.
+
+Divide this last range into 512 equal closed intervals $[l,h]$. On each choose rational bounds satisfying
+\[
+ v=2b+1/2-h,\quad w=x-l,\quad
+ a\ge L-F(h)+F(h-c),\quad d\ge L-F(x)+F(x-l).
+\]
+Then $v\le W\le w$, $A_0\le a$, $B_0\le d$ by monotonicity. Discard if $a<0$ or $d<0$. Since $c\le T<Y/2$, \eqref{inner} gives $J_1\ge p$ with
+\[
+ p=\frac{c(l-c)}l-\frac{(h-c)^2 a}{2},\qquad
+ q\le p-x\left((\sqrt2-1)\sqrt{E(x)a}+\tfrac14\sqrt{E(w)d}\right).
+\]
+For such a rational $q$, \eqref{outer} gives $J_2\ge W(q-xs)/Y$. Put $r=w(1/8-q/(2h))$. The certificate verifies $0<q<h/4$, $v>1$ and $x^2w^2d\le16l^2r$. Therefore
+\[
+ W/8-J_2/2\le r+\frac{xw}{2l}s,\qquad
+ -s+\sqrt{(W/8-J_2/2)B_0}\le\sqrt{rd}.
+\]
+Indeed, $W(1/8-q/(2Y))\le r$, and squaring gives $rd+xwds/(2l)\le(\sqrt{rd}+s)^2$.
+Write $\tau=T-c$. Since $F'(t)\ge 1/t$, we have $A_0\le a-\tau/h$.
+The checks $E(x)v^2>4h^2a$ and $W\ge v$ imply
+\[
+ \sqrt{E(X)A_0}+\tau/W\le \sqrt{E(x)a},
+\]
+by subtracting square roots, with $\tau=0$ immediate. Finally $(bY/X-c)/(X-Y)$ decreases with $X$ and increases with $Y$ in this range since $b^2>cx$ and $b>c$. Thus \eqref{new} forces
+\[
+ \frac{bl/x-c}{w}\le\sqrt{E(x)a}+\sqrt{rd}.
+\]
+The accompanying \texttt{certify.py} checks the strict reverse throughout. It bounds $\ln t$ after range reduction to $1\le t\le2$ by the first 24 terms of the series for $2\operatorname{arctanh}((t-1)/(t+1))$ with geometric tail, and rounds square roots upward by integer arithmetic. The upper bounds on the radicals, including $\sqrt 2$, give the rational $q$ above. The same $r$ computed from this $q$ is used in both checks. The margins below round down in units of $10^{-10}$. For ordinary rows the margin is the excess over $L$.
+
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+Row&Intervals retained&Minimum margin in units of $10^{-10}$\\
+\midrule
+2&---&2,017\\
+3&490&2,035,604\\
+4&---&9,928\\
+5&498&731,993\\
+6&---&16,803\\
+7&334&4,946,512\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves the three odd steps and completes the proof of Theorem~\ref{main}.
+
+\section{A limit of the scalar inequalities}
+A related obstruction for two earlier counts appears in \cite{s}. We give a profile for the inequalities derived here. Consider only \eqref{basic}, the nonnegative parameters in \eqref{budgets}, and \eqref{inner}, \eqref{outer}, \eqref{new} with $0\le J_1\le Y/4$, $0\le J_2\le W/4$, $s\ge0$. These necessary conditions admit a feasible sequence at every depth given by
+\[
+ t_1=1,\quad t_2=2.576,\quad
+ t_i=\frac{31}{40}2^i-\frac12-\frac1{8\cdot 2^i}\quad (i\ge3).
+\]
+Take $X=t_i$, $Y=Z=b=t_{i-1}$, and for $i\ge3$ let $T=c=t_{i-2}$ and
+\[
+ s=0,\qquad J_1=T(Y-T)/Y,\qquad
+ J_2=(Y-T)(W-Y+T)/W .
+\]
+At $i=2$ only \eqref{basic} is needed. This is a feasibility statement about real numbers. It makes no claim that tournaments with such a profile exist.
+
+To check it, write $e_j=t_j-2t_{j-1}-1/2$ for $j\ge2$. Then $0<e_j<0.08$ and $e_j=3/(8\cdot 2^j)$ for $j\ge4$. For $i\ge3$, $W>Y$ and
+\[
+ \left|\frac{Y-T}W-\frac12\right|
+ =\frac{|e_{i-1}-e_i|}{2W}
+ \le\frac{1/2+e_{i-1}}{2Y}=\frac12-\frac TY.
+\]
+Thus $J_2/W\ge J_1/Y$, sufficient for \eqref{outer}, and \eqref{inner} holds directly. Since $B_0$ in one row is $A_0$ in the next, it suffices to check for every $i\ge3$ that $A_0>0$ and
+\[
+ g=\frac{Y^2/X-T}{W}\le\sqrt{E(X)A_0}.
+\]
+The routine \texttt{ceiling()} verifies $0<g$ and $E(X)A_0-g^2>0$ for $i=3,4$.
+
+For $i\ge5$ set $e=e_{i-1}$ and $d_*=Y-1/2$. Then $Y>11$, $e<0.024$ and $d_*e>0.26$ by substitution. Integrating $\ln(2(Y-T-u)/(Y-u))$ for $0\le u\le1$ and pairing the points $1/2\pm z$ gives
+\[
+ A_0=\int_0^{1/2}\ln\frac{(d_*+e)^2-4z^2}{d_*^2-z^2}\,dz
+ \ge \frac{e}{d_*+e}-\frac{1}{6((d_*+e)^2-1)}>\frac{0.07}{Y^2}.
+\]
+Here we discarded $-\ln(1-z^2/d_*^2)\ge0$ and used $\ln(1-u)\ge-u/(1-u)$ and $\ln(1+u)\ge u/(1+u)$. The last step uses $d_*+e<Y$ and $Y^2/(6(d_*^2-1))<0.19$ for $Y>11$, together with $Ye>0.26$.
+Also $2Y+1/2<X<3Y$ gives
+\[
+ Y^2/X-T=1/4+e/2-Y(X-2Y)/(2X)<0.18.
+\]
+Hence $g<0.18/Y<\sqrt{E(X)A_0}$ since $E(X)>0.47$. This proves feasibility. Taking the same profile on both sides is consistent with \eqref{game} at coefficient $31/40$, since $t_i\le (31/40)2^i$. The coefficients $t_i/2^i$ increase to $31/40=0.775$, so this scalar system alone cannot force a larger lower coefficient.
+
+\paragraph{Computational assistance.}
+OpenAI Codex (GPT-6) developed and wrote this argument and the certificate under the submitter's direction. No independent human verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{classical}
+P. Erd\H{o}s, \emph{On a problem in graph theory} (1963). E. Szekeres and G. Szekeres, \emph{On a problem of Sch\"utte and Erd\H{o}s} (1965). See also the survey of bounds in \href{https://arxiv.org/abs/2604.08790}{Jeffries (2026)}.
+\bibitem{m}
+V. Mukunda, \href{https://github.com/Vittal-Mukunda/erdos-902-schutte/tree/schutte-paper-v1}{\emph{Improved lower bounds for Sch\"utte's tournament problem}}, 25 November 2026, Sections 2--5.
+\bibitem{p}
+Z. Patel, \href{https://gist.github.com/Kapersky1337/5dc6b7804f0a0fcea5db54c5724e9e57}{\emph{Two counts for Sch\"utte's tournament problem}}, revised 15 December 2026, file \texttt{overlap.tex}.
+\bibitem{s}
+Svyable, \href{https://github.com/Svyable/erdos-902/tree/faf656a136a076266eef5b5ef45aeb813196f991}{\emph{Erd\H{o}s 902 --- tournament lower bounds}}, files \texttt{Dual.lean} and \texttt{GrowthBarrier.md}, accessed 26 December 2026.
+\bibitem{j}
+Jugosky, \href{https://erdosproblemaday.com/submission/8ytdp7}{\emph{Partial results on Erd\H{o}s \#902}}, 21 December 2026.
+\end{thebibliography}
+\end{document}

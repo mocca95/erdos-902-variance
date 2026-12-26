@@ -1,0 +1,9 @@
+Row 2 ordinary margin > 2017 / 10^10
+Row 3 490 intervals retained of 512 margin > 2035604 / 10^10
+Row 4 ordinary margin > 9928 / 10^10
+Row 5 498 intervals retained of 512 margin > 731993 / 10^10
+Row 6 ordinary margin > 16803 / 10^10
+Row 7 334 intervals retained of 512 margin > 4946512 / 10^10
+Lower bound 7723/10000 = 0.7723
+Profile row 3 squared margin > 677305 / 10^10
+Profile row 4 squared margin > 2102254 / 10^10
