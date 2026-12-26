@@ -95,3 +95,7 @@ Siguiente paso para el problema completo. Para las columnas obtenidas al fijar n
 ### Cierre de la tercera revisión
 
 Se añadió el caso intermedio de ruido, con cota uniforme de 0,02 en la escala n²2^n/a, y se verificaron por separado los márgenes de concentración y entropía. El teorema adicional de rango da d≥2n+log₂ n−O_K(1) en el modelo bipartito de dos partes de tamaño a lo sumo K n 2^n. Una lectura adversarial comprobó las relaciones cortas y cada reducción de dimensión. Se aclaró la inyectividad sobre el núcleo. El argumento de cobertura por paridad con todas las formas como filas tuvo una segunda lectura independiente. No quedan objeciones de estas revisiones automatizadas. Ninguna constituye revisión humana ni certificación formal. No se halló una solución general en los dos catálogos ni en la búsqueda de trabajos recientes.
+
+### Acuse y comprobación pública
+
+La [versión enviada](https://github.com/mocca95/erdos-902-variance/tree/3ef05242db5d83e10c4690912787c7809faa2af1) contiene los tres manuscritos de esta tanda. Los 30 archivos descargados de GitHub coincidieron byte por byte y en esa copia pasaron `make frontier check audit examples signals`. El 26 de diciembre de 2026 el formulario de Erdős Problem a Day confirmó la recepción conjunta con referencia [EPNG8P](https://erdosproblemaday.com/submission/epng8p), pendiente de dictamen. Se declaró explícitamente el alcance parcial, el uso de Codex GPT-6 y el carácter automatizado de la revisión. El acuse de la cota 0,7755 es 6Z9EST. No duplicar ninguno de estos envíos.
