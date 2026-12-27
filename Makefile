@@ -1,5 +1,5 @@
 .PHONY: all check audit examples paper
-all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions profiles subsets deletion
+all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions profiles subsets deletion branches
 
 check:
 	@mkdir -p tmp
@@ -134,3 +134,11 @@ deletion:
 	@mkdir -p tmp
 	python3 deletion.py > tmp/deletion.txt
 	diff -u deletion.txt tmp/deletion.txt
+
+.PHONY: branches
+branches:
+	@mkdir -p tmp
+	python3 branches.py > tmp/branches.txt
+	diff -u branches.txt tmp/branches.txt
+	python3 real.py > tmp/real.txt
+	diff -u real.txt tmp/real.txt

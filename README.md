@@ -4,6 +4,20 @@ Tony Montero Canete · 27 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted lower bound is $(0.7766-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
 
+## What can be forced using actual tournament columns?
+
+[One exceptional set](real.md) · [Branching strategies](branches.md) · [Three terms of the threshold, in Spanish](window.md)
+
+There are tournaments of order $(\ln 2+o(1))n^2 2^n$ where **exactly one** $n$-set $P$ has no common predecessor. Every other $n$-set has at least $n^{2-o(1)}$ common predecessors. Every test of at most $n$ rows can be eliminated by one target if that target also eliminates itself. Even with full knowledge of the tournament, when the first player makes any feasible requests in the [individual probability game](margins.md), the second player can use actual targets and avoid a fixed set of $n-1$ members of $P$ on every path. The sampled targets can never form a dominating set in $n$ rounds. This is a limitation of that game.
+
+A more specific rule asks to eliminate any set of at most $n$ currently active rows in a single step and allows a different continuation after each possible response. For independent fair games and $M\ge c_0 n2^n$ with $c_0>0$ fixed, this rule and the more restrictive private-set certificate below have a common threshold for $M2^{-n}$ up to $o(n)$. Writing $C=\sqrt2\ln 2$, the transition is at
+
+$$
+ C n^{3/2}+\tfrac12 n\ln n+(1+\ln C-\tfrac32\ln 2)n+o(n).
+$$
+
+This threshold is for the two specified rules. It does not estimate the least order with $S_n$. Run `make branches` to compare [the four finite recurrences](branches.py) with [their saved output](branches.txt) and [rounding, type and overlap checks](real.py) with [their output](real.txt). The numerical experiments are supplementary.
+
 ## Private sets, deletion and actual tournament responses
 
 [Poisson law](deletion.md) · [Single-deletion criticality](critical.md) · [Paths with private witnesses, in Spanish](shells.md)

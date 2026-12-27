@@ -1,0 +1,9 @@
+Nonintegral cube vectors, conditional rounding 6220
+Rational upper bound for (4) 5576864999390823370501/5577744222000000000000
+Centered type matrix 257 min own and min other 31729/39321 -8751/30583
+Log loss per row 10 1.584288
+Log loss per row 100 1.935553
+Log loss per row 1000 1.991254
+Normalized (3) 10000 -0.364237 0.335416
+Normalized (3) 1000000 -0.3558 0.350528
+Normalized (3) 100000000 -0.353884 0.353144
