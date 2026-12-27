@@ -1,0 +1,5 @@
+restricted moment comparisons 197
+order 8 n 2 rounds 4 changes 11480
+private incidences by outcome 74460 5944 1804 15372
+order 9 n 3 rounds 4 changes 20664
+private incidences by outcome 471705 13616 8252 141845

@@ -19,6 +19,8 @@ This saves $(2Ln+\ln n+O(1))2^n$ vertices relative to the first moment estimate.
 
 With high probability even preserving just the original winners of **private** sets makes repair impossible for $2^{-n}M\le T(n)-\ln\ln n-C$, with $C$ an absolute constant. This concerns changes to a fair random tournament. The least order of an unrestricted tournament could be much smaller.
 
+Even if private winners may be replaced arbitrarily, the [endpoint bound](support.md) shows that with high probability every nonempty change touching at most $M\ln n/(2048n^4)$ players leaves some initially private test without a winner when $2^n\le M$ and $2^{-n}M\le T(n)-\ln n-C$. The proof uses a random selection of private sets to account for repetitions among the changed games. Use `make support` for the finite check.
+
 Use `make repair simultaneous` for the two finite tests. [The second program](simultaneous.py) checks all 97,185 assignments of candidates in the retained examples. All 66,146 avoiding the two specified types of conflict worked. Some of the other assignments also worked. The proofs do not depend on these tests.
 
 ## Restrictions at minimum order
