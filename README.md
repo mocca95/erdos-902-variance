@@ -4,6 +4,39 @@ Tony Montero Canete · 27 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted lower bound is $(0.7766-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
 
+## Reversing one edge per uncovered set
+
+[The local lemma bound](simultaneous.md) · [Repair using short lists](repair.md) · [A limit of both rules](preservation.md) · [Private sets on individual arcs](arclimit.md)
+
+Put $L=\ln 2$. With natural logarithms we obtain
+
+$$
+ 2^{-n}f(n)\le T(n)+O(1),\qquad
+ T(n)=L n^2+n\ln n+(1+\ln L-2L)n+(1/L-3/2)\ln n .
+$$
+
+This saves $(2Ln+\ln n+O(1))2^n$ vertices relative to the first moment estimate. At the order used in the proof, a fair tournament typically has $\Theta(n4^n)$ uncovered sets. Each can be given a winner by reversing a single game against it. We choose these changes simultaneously, keeping at least one original winner of each initially covered set. The proof bounds the number of conflicting choices of games before applying the local lemma.
+
+With high probability even preserving just the original winners of **private** sets makes repair impossible for $2^{-n}M\le T(n)-\ln\ln n-C$, with $C$ an absolute constant. This concerns changes to a fair random tournament. The least order of an unrestricted tournament could be much smaller.
+
+Use `make repair simultaneous` for the two finite tests. [The second program](simultaneous.py) checks all 97,185 assignments of candidates in the retained examples. All 66,146 avoiding the two specified types of conflict worked. Some of the other assignments also worked. The proofs do not depend on these tests.
+
+## Restrictions at minimum order
+
+[Simultaneous compression](compression.md) gives a stronger count at many cutoffs. Let $B_r$ be the number of $n$-sets with at most $r$ common predecessors. In any minimum tournament of order $M$, for any $h$ tending to infinity with at most polynomial growth,
+
+$$
+ B_{hn}\ge 2^{-24}Mh\frac{2^{\sqrt{\log_2 h}}}{\sqrt{\log_2 h}}.
+$$
+
+In particular $B_{n^2/\ln n}/(nM)\to\infty$. The proof deletes many players at once, redistributes their responsibilities to fewer new players, and controls tests involving several of these replacements.
+
+[Transferring private tests](transfer.md) · [Merging a pair](merge.md) · [Counting distinct predecessor sets](distinct.md) · [Mixed orientations](reverse.md)
+
+A minimum tournament of order $M=f(n)$ has at least $(\ln 2-o(1))nM/\ln n$ sets of size $n$ with at most $2+2n\lfloor n\ln 2/\ln n\rfloor$ common predecessors. One proof merges two players and counts the different predecessor sets forced by the failure of every such merger. [The weighted inequality](transfer.md) addresses the smaller cutoff of $n$ predecessors. Use `make merge` to test the merger on small tournaments.
+
+At infinitely many indices $n$, every minimum tournament also realizes a prescribed pattern of $r$ wins and $\ell$ losses against a positive fraction of ordered lists with the expected scale of multiplicity, when $r+\ell/(2\ln 2-1)\le (1-\epsilon)n$ for fixed $\epsilon>0$. The [comparison with erasures](reverse.md) explains the sampling law and gives a stronger frequency statement for sublinear list lengths.
+
 ## The last step and tournaments in which every deletion matters
 
 [Prescribed multiplicity](last.md) · [One private set for each player](protected.md) · [Finite checks](last.py) · [Recorded output](last.txt)

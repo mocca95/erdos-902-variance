@@ -1,0 +1,8 @@
+n=2 M=19 seed=902 draws=600 with 1 to 3 uncovered tests
+avoiding 66146
+examples 353
+failed 26421
+first 481
+multiple 407
+second 1229
+tested 97185

@@ -1,5 +1,5 @@
 .PHONY: all check audit examples paper
-all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions profiles subsets deletion branches antidiagonal last
+all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions profiles subsets deletion branches antidiagonal last repair simultaneous merge
 
 check:
 	@mkdir -p tmp
@@ -154,3 +154,21 @@ last:
 	@mkdir -p tmp
 	python3 last.py > tmp/last.txt
 	diff -u last.txt tmp/last.txt
+
+.PHONY: repair
+repair:
+	@mkdir -p tmp
+	python3 repair.py > tmp/repair.txt
+	diff -u repair.txt tmp/repair.txt
+
+.PHONY: simultaneous
+simultaneous:
+	@mkdir -p tmp
+	python3 simultaneous.py > tmp/simultaneous.txt
+	diff -u simultaneous.txt tmp/simultaneous.txt
+
+.PHONY: merge
+merge:
+	@mkdir -p tmp
+	python3 merge.py > tmp/merge.txt
+	diff -u merge.txt tmp/merge.txt

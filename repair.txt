@@ -1,0 +1,13 @@
+intersection moment checks 726
+n 2 order 23 random tournaments 1000 list size all
+repairable examples 382 with covered threatened sets 249
+all protected assignments tested 34470 failures 0
+one uncovered set, unrestricted assignments 4028 failures 271
+n 2 order 23 random tournaments 1000 list size 3
+repairable examples 402 with covered threatened sets 64
+all protected assignments tested 2038 failures 0
+one uncovered set, unrestricted assignments 873 failures 32
+n 3 order 88 random tournaments 30 list size 2
+repairable examples 19 with covered threatened sets 2
+all protected assignments tested 58 failures 0
+one uncovered set, unrestricted assignments 24 failures 2
