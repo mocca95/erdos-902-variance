@@ -4,6 +4,20 @@ Tony Montero Canete · 27 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted lower bound is $(0.7766-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
 
+## Local multiplicities on all subsets in a fair random tournament
+
+[Extremal averages](restricted.md) · [Threshold for the adaptive game](localgame.md)
+
+For a fixed $K>1$, let $h=\lfloor Kn\rfloor$, $a=K/(K-1)$ and $M=2^n n^{O(1)}$ with $\ln M=n\ln2+O(\ln n)$. From a set of at least $h$ targets draw a uniform $t$-subset. For $t$ in a fixed interval $[(1-\delta_K)n,n]$, the largest average number of common predecessors over all such sets is, with high probability,
+
+$$
+ M2^{-t}+an+a^2\log_2(M/(n2^n))+O_K(1).
+$$
+
+The individual-probability game below can be enlarged to let the first player recompute the minimum number of witnesses on any subset after every round. The leading threshold is unchanged in a fair random tournament. There are orders at which actual targets can eliminate all common predecessors with high probability, while a response law preserving only the required individual probabilities can prevent this on every path. The game still allows responses which are incompatible with any one tournament.
+
+Run `make subsets` for [finite checks](subsets.py) and compare the [output](subsets.txt). The asymptotic results do not depend on these examples.
+
 ## Prescribed probabilities against all opponents
 
 [Finite criterion](clocks.md) · [Entropy bound](entropy.md) · [Exact threshold using only individual probabilities](margins.md)

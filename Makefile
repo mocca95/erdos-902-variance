@@ -1,5 +1,5 @@
 .PHONY: all check audit examples paper
-all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions profiles
+all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions profiles subsets
 
 check:
 	@mkdir -p tmp
@@ -122,3 +122,9 @@ profiles:
 	@mkdir -p tmp
 	python3 profiles.py > tmp/profiles.txt
 	diff -u profiles.txt tmp/profiles.txt
+
+.PHONY: subsets
+subsets:
+	@mkdir -p tmp
+	python3 subsets.py > tmp/subsets.txt
+	diff -u subsets.txt tmp/subsets.txt

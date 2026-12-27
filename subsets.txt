@@ -1,0 +1,6 @@
+M h t 9 4 2 h-sets 126 max full/average/minimum 1 17/6 2
+M h t 11 6 3 h-sets 462 max full/average/minimum 1 7/4 1
+M h t 15 6 3 h-sets 5005 max full/average/minimum 2 31/10 2
+M h t 16 8 4 h-sets 12870 max full/average/minimum 1 159/70 1
+Second moment comparisons 44
+Probability retained by conditioning 1007494803/1073741824
