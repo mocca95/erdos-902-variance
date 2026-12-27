@@ -1,0 +1,422 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{A harmonic lower bound for binary affine teams\\in Sch\"utte tournaments}
+\author{Tony Montero Canete}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Partition an ordinary tournament into teams, each a full binary
+affine space of dimension $n$. Suppose the comparison between
+each pair of teams is affine in each argument separately, with
+arbitrary games within each team. If the tournament has at least
+$n$ vertices and every $n$ vertices admit a common predecessor,
+it needs at least $n\ln n-n\ln\ln n-O(n)$ teams. We also obtain a
+bound for unequal dimensions, and bipartite versions allowing
+incomplete teams on one side. A random construction in the same
+class uses $(1+o(1))n^2$ teams. The general growth problem in
+Erd\H{o}s 902 remains open.
+\end{abstract}
+
+\section{The model}
+Let the two sides be disjoint unions of teams
+\[
+ X=\bigsqcup_{i=1}^m X_i,\qquad
+ Y=\bigsqcup_{j=1}^h Y_j,\qquad
+ X_i\subseteq\F^{d_i},\qquad Y_j=\F^{e_j}.
+\]
+Assume that each $X_i$ affinely spans its ambient space, as can be
+arranged by reducing $d_i$. All points of each $Y_j$ occur.
+Write $A(x,y)=1$ when $x\in X$ beats $y\in Y$, and $A(x,y)=0$
+when $y$ beats $x$. On each $X_i\times Y_j$ the rule has the form
+\[
+ A(x,y)=x^\top B_{ij}y+a_{ij}^\top x+b_{ij}^\top y+c_{ij}
+ \qquad \text{over }\F.
+\]
+The coefficients may depend arbitrarily on both indices. In particular
+there is no common linear part or invertibility hypothesis.
+Use the same formula on the ambient spaces of the $X_i$.
+For the bipartite $S_n$ property, both sides have at least $n$
+vertices and every $n$ vertices of either side admit a vertex of the
+other side beating them all, called a common predecessor. The property
+extends to shorter lists with repetitions by padding. This is the case $k=l=n$ of
+the bipartite property in~\cite{bgh}, with size conditions made explicit.
+The ordinary problem~\cite{erdos,jeffries} is treated in
+Theorem~\ref{ordinary}.
+
+\begin{theorem}\label{main}
+Let $n,K$ be positive integers. Assume the bipartite $S_n$ property. Put $D=\max_i d_i$.
+Suppose that every point of $\F^{d_i}$ is an odd sum of at most
+$K$ points of $X_i$, for all $i$. Take integers $K\le q_t\le n$
+for $0\le t<n$, and put
+\[
+ L=\left\lceil\log_2 m+\log_2(2h)
+       \sum_{t=0}^{n-1}\frac{1}{\lfloor q_t/K\rfloor}\right\rceil.
+\]
+Then $D+L\ge n$ and
+\begin{equation}\label{sum}
+ m>\sum_{t=0}^{n-1}
+        \left\lfloor\frac{n-q_t}{D+L+1-t}\right\rfloor .
+\end{equation}
+For complete teams take $K=1$. If both sides have complete teams
+the conclusion applies in both directions.
+\end{theorem}
+
+\begin{corollary}\label{growth}
+In the bipartite $S_n$ model suppose $m,h\le n^{O(1)}$ and $D\le n+O(\log n)$. If $K=1$ then
+\[
+ m\ge n\ln n-n\ln\ln n-O(n).
+\]
+If $|X_i|\ge 2^{d_i}n^{-C}$ for every $i$ and some fixed $C$, then
+\[
+ m\ge n\ln n-2n\ln\ln n-O(n).
+\]
+In particular, if every $|X_i|\ge c2^n$ for a fixed $c>0$, then
+$|X|\ge (c-o(1))n(\ln n)2^n$.
+\end{corollary}
+
+\section{Choosing a target with extra tests}
+A test at a point $x$ requires the next target $y$ to beat $x$.
+This can be imposed even at a point outside $X_i$ by using at most
+$K$ actual tests. Indeed, if $x$ is an odd sum of points of $X_i$
+and $A(\cdot,y)$ vanishes on the summands, affinity implies
+$A(x,y)=0$.
+
+\begin{lemma}\label{tests}
+Let $\mu$ be any probability law on the disjoint union of the
+ambient spaces of the $X_i$. For any prescribed list $P$ of actual
+points of $X$ and any positive integer $b$ with $|P|+Kb\le n$,
+there exists a common predecessor $y\in Y$ of $P$ satisfying
+\begin{equation}\label{bias}
+ \E_{x\sim\mu}\big[2A(x,y)-1\big]\le\frac{\ln(2h)}{b}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Make $b$ independent additional tests with law $\mu$. For each $j$
+keep the set $V_j\subseteq Y_j$ of common predecessors of $P$ and
+all tests made so far. Here a test at $x$ imposes just $A(x,y)=0$
+on $V_j$. The sets are empty or affine since each constraint in $y$
+is affine. At the end at least one $V_j$ is nonempty by $S_n$, since
+the stronger tests at the actual summands use at most $Kb$ points.
+
+Suppose no common predecessor of $P$ satisfies~\eqref{bias}.
+Fix a nonempty $V_j$ at any stage before the last test. For each
+$x$, the average of $2A(x,y)-1$ over uniform $y\in V_j$ is $1$
+if $x$ beats every point of $V_j$, $-1$ if it loses to all, and
+$0$ otherwise, by affinity in $y$. Consequently
+\[
+ \Pr_{x\sim\mu}(x\text{ beats every point of }V_j)
+ \ge \E_{y\text{ uniform on }V_j}\E_{x\sim\mu}[2A(x,y)-1]
+ >\frac{\ln(2h)}{b}.
+\]
+Conditionally on the previous tests, the next test eliminates this
+$V_j$ with at least the displayed probability. If $\ln(2h)/b\ge1$
+this is already impossible. Otherwise the probability that a fixed
+$V_j$ is nonempty at the end is at most $1/(2h)$. A union bound over
+$h$ teams contradicts the existence of a common predecessor.
+\end{proof}
+
+\section{Elimination by affine bases}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose $n$ successive targets in $Y$. At time $t$ let $U_i(t)$ be
+the actual points of $X_i$ beating all $t$ targets chosen so far.
+Call an index active if $U_i(t)$ is nonempty, and write $F_i(t)$
+for its affine span. At least one index must be active by $S_n$.
+Assign each active index the weight
+\[
+ w_i(t)=2^{t+\dim F_i(t)-d_i},
+\]
+and let $W_t$ be their sum, with $W_0=m$. At a step where the target
+$y$ loses to all of $F_i(t)$ the weight doubles. If it beats the whole
+space, the index is removed. Otherwise $F_i(t+1)$, if defined, is
+contained in an affine hyperplane of $F_i(t)$, so the weight cannot
+increase. Therefore
+\[
+ W_{t+1}-W_t\le W_t\,\E_{x\sim\mu_t}[2A(x,y)-1],
+\]
+where $\mu_t$ mixes the uniform laws on $F_i(t)$ in proportions
+$w_i(t)/W_t$. Indeed, a nonconstant affine function on $F_i(t)$
+is balanced.
+
+At each step Lemma~\ref{tests} lets us prescribe any list of up to
+$n-q_t$ actual points of $X$ to be beaten by the next target, while
+ensuring
+\[
+ W_{t+1}\le\left(1+\frac{\ln(2h)}{\lfloor q_t/K\rfloor}\right) W_t.
+\]
+Using $1+u\le e^u$ gives $w_i(t)\le W_t\le 2^L$ throughout, whence
+$\dim F_i(t)\le D+L-t$. Applying this procedure with empty lists
+through time $n$ proves $D+L\ge n$.
+
+Now at each time $t<n$ select
+$\lfloor(n-q_t)/(D+L+1-t)\rfloor$ active spaces, or all if fewer
+remain. Prescribe an affine basis of each selected space consisting of
+actual points of $U_i(t)$. Each basis has size at most $D+L+1-t$,
+so the total fits the budget. The next target beats every point of
+each selected space by affinity in $x$. Selecting all remaining
+spaces would contradict $S_n$. Thus the full number of eliminations
+in each term of~\eqref{sum} is possible and at least one active space
+remains at the end. This proves~\eqref{sum}.
+\end{proof}
+
+\section{Density and the harmonic sum}
+We include the elementary diameter estimate used to handle subsets.
+
+\begin{lemma}\label{diam}
+If $Z\subseteq\F^d$ affinely spans the space, every point is an
+odd sum of at most $3(d-\log_2|Z|)+3$ points of $Z$.
+\end{lemma}
+\begin{proof}
+Translate one point to zero. The translated set spans linearly.
+While some vector needs $s\ge3$ summands from the current image,
+choose a shortest expression for such a vector. Its summands are
+independent. In every coset of their span two members of the current
+image differ in at most two of these coordinates, since otherwise
+the two members could replace more than two summands.
+
+A set of diameter at most two in $\F^s$ has at most $s+1$ points
+for $s\ge3$. Translate one member to zero. The supports of size
+two are pairwise intersecting, and each singleton belongs to every
+such pair. With no pairs the bound is immediate. One pair gives at
+most four members. Two or more pairs form a star or a triangle,
+both giving the bound.
+
+Quotient by the span of the $s$ summands, recording their lifts.
+The dimension drops by $s$ and the number of distinct images drops
+by a factor of at most $s+1$. Thus the dimension minus the binary
+logarithm of the cardinality decreases by at least
+$s-\log_2(s+1)\ge s/3$. In total at most $3(d-\log_2|Z|)$ lifts
+are recorded. Every point is the sum of at most two final lifts
+and a subset of the recorded ones, since the latter span the
+kernel of the composite quotient. Append zero if necessary to
+obtain odd length, then undo the translation.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{growth}]
+By Lemma~\ref{diam} we can take $K=O(\ln n)$ under the density
+hypothesis. Use $K=1$ for complete teams. For $r=n-t$ put
+$q_t=\lceil\sqrt{nr}\rceil$, which exceeds $K$ for large $n$. Then
+\[
+ \sum_{t=0}^{n-1}\frac1{\lfloor q_t/K\rfloor}
+ \le\frac{2K}{\sqrt n}\sum_{r=1}^n r^{-1/2}\le4K,\qquad
+ \sum_{t=0}^{n-1}\frac{q_t}{n-t}=O(n).
+\]
+Hence $a=D+L+1-n$ is between $1$ and $O(K\ln n)$. Discarding less
+than one per floor in~\eqref{sum} yields
+\[
+ m\ge n\sum_{r=1}^n\frac{1}{a+r}-O(n)
+ \ge n\ln\frac{a+n+1}{a+1}-O(n).
+\]
+This proves the two bounds for $m$. If every $|X_i|\ge c2^n$,
+the density hypothesis follows from $D\le n+O(\log n)$, so summing
+the team sizes gives the last bound.
+\end{proof}
+
+\section{Ordinary tournaments with arbitrary internal games}
+
+We now have just one collection of teams $T_i=\F^{d_i}$,
+$1\le i\le m$, all complete. The games within the teams are arbitrary
+tournaments. Between distinct teams $A(x,y)$ still has the displayed
+bi-affine form, with reverse comparisons complementary.
+Assume there are at least $n$ vertices in total and every $n$ vertices
+have a common predecessor. Write $D=\max_i d_i$.
+
+\begin{theorem}\label{ordinary}
+For fixed $0<\delta<1$, if $D\le n+(1-\delta)\log_2 n$, then
+\[
+ m\ge n\ln n-n\ln\ln n-O_\delta(n).
+\]
+In particular, if every team has dimension $n$, the total number of
+vertices is at least $(1-o(1)) n(\ln n)2^n$.
+\end{theorem}
+
+A list of targets blocks a team if no member beats the whole list.
+All blockers below are external to the team they block.
+
+\begin{lemma}\label{block}
+In the setting of Theorem~\ref{ordinary}, assume $m\le n\ln n$.
+All but at most one team can be blocked with at most two targets each.
+For all sufficiently large $n$ the possible exception can be blocked
+with at most $p=\lceil 16n/(\delta\log_2 n)\rceil$ targets.
+\end{lemma}
+
+\begin{proof}
+Fix distinct teams $T_i,T_j$. For $x\in T_j$ the equations
+$A(x,y)=1$ over all $y\in T_i$ either have a simultaneous solution
+or some at most two of them are inconsistent. Indeed, in the inconsistent
+case some sum of the equations is $0=1$, by linear elimination.
+The coefficient vectors including the right side form an affine
+space as $y$ varies. An odd sum is again a member, and an even sum
+is a sum of two members. Thus either a point of $T_j$ blocks $T_i$
+or at most two points of $T_i$ block $T_j$. This proves the first claim.
+
+For the second, suppose there is a team $T_j$ with no external blocking
+list of length at most $p$. Collect whole outside teams, starting
+with none. At each step add any team whose equations on $x\in T_j$
+increase the rank of the linear parts by at least
+$k=\lceil\delta(\log_2 n)/4\rceil$. There are at most $D/k$ additions.
+To check consistency here, any contradictory
+sum would compress to at most two original equations per added team.
+Since $2D/k+1\le p$ for large $n$, even adding a single further
+outside equation preserves consistency.
+
+At termination the solution set $F$ of the collected teams is a
+nonempty affine subspace of $T_j$. On $F$ the linear parts from each
+remaining team have rank less than $k$, by restriction to the common
+kernel of the collected linear parts. Thus each remaining team has at
+most $2^k$ distinct affine equations on $F$, counting both constants.
+Every one is satisfied by at least half the points of $F$, by the
+consistency just proved. Take $l=\lceil\delta(\log_2 n)/2\rceil$
+independent uniform points of $F$. The expected number of equations
+satisfied by none of them, counting distinct restrictions within each
+team, is at most
+\[
+ m2^{k-l}\le 2n^{1-\delta/4}\ln n=o(p).
+\]
+Fix a choice with at most this many missed equations. Append one more
+point of $F$ satisfying all the missed equations, using one original
+representative of each. This is possible since $2D/k+o(p)\le p$,
+by compressing only the part of a potential contradiction coming
+from the collected teams.
+
+Every outsider now loses to some one of the $l+1$ points. By the classical argument of Szekeres and Szekeres~\cite{ss},
+in an $S_n$ tournament the number of common predecessors of any list
+of $a\le n-1$ vertices is at least $(n+1)2^{n-1-a}$.
+For $a=n-1$, if there are at most $n$ such predecessors append
+a vertex beating all of them, a contradiction. For shorter lists
+iterate the choice of a target of maximum outdegree among the
+current predecessors, retaining at most half at each step.
+Padding permits repetitions. At $a=l+1$ the lower bound is larger
+than $2^{n+(1-\delta)\log_2 n}$ for large $n$. These predecessors
+cannot all belong to $T_j$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ordinary}]
+Assume $m\le n\ln n$, since otherwise the result holds.
+We keep affine spaces of possible predecessors, allowing extra
+points by ignoring all within-team games. Initially $U_i=T_i$.
+Whenever a target is taken in $T_j$, retain $U_j$ unchanged and
+intersect each other $U_i$ with the condition of beating that target.
+Every genuine predecessor remains in the union, so there is always
+an active team. At time $t$ use the same weights
+$w_i=2^{t+\dim U_i-d_i}$ on active teams, their sum $W_t$, and
+the corresponding mixture $\mu_t$ of uniform laws on $U_i$.
+
+Write $r=n-t$, $q=\lceil\sqrt{nr}\rceil$, $N=n-p$ and $b=\lfloor\min(q,N)/3\rfloor$,
+with $p$ as in Lemma~\ref{block}. Take a selection of
+active teams, prescribing their affine bases. Charge each selected
+team $\dim U_i+3$ places, permitting two additional blockers.
+The sum of these charges may be up to $(N-q)_+=\max(N-q,0)$.
+Declare the following teams ineligible as sources of the next target:
+the possible exceptional team, all selected teams, and all teams
+of weight greater than $W_t/b$. There are fewer than $b$ heavy teams.
+Prescribe blockers for each ineligible team. The blockers of the possible exceptional team
+cost at most $p$ places. Its basis, if selected, is charged separately. At most
+\[
+ p+(N-q)_+ + 2b+b\le n
+\]
+places are used, including $b$ extra random tests, since
+$3b\le\min(q,N)$.
+
+Use the value $B(x,y)=2A(x,y)-1$ between teams and $B(x,y)=0$
+within a team. There is a target $y$ from an eligible team,
+beating every selected basis, with
+\[
+ \E_{\mu_t} B(x,y)\le \ln(2m)/b.
+\]
+Indeed, for each eligible team $T_j$ track only its solutions to
+the basis constraints and the extra tests outside $T_j$.
+Ignore all blocker constraints in this tracking and all tests from
+$T_j$ itself. The actual common predecessor guaranteed by $S_n$
+for the full list belongs to some tracked set, because the blockers
+exclude every ineligible source. Each tracked set is affine or empty.
+If every eligible solution to the bases had larger average, the
+calculation of Lemma~\ref{tests} with independent draws from $\mu_t$
+would remove each nonempty tracked set with conditional probability
+greater than $\ln(2m)/b$ at each test. The omitted same-team tests
+contribute zero to the average and cannot remove that set.
+The union bound again gives a contradiction.
+
+The chosen target removes all selected teams and satisfies
+\[
+ W_{t+1}\le W_t\big(1+(1+\ln(2m))/b\big).
+\]
+Indeed the source team, if active, doubles its weight at a cost of
+at most $W_t/b$, and the other changes are as in the bipartite proof.
+For large $n$, $N\ge n/2$ and $b\ge q/12$.
+Since $\sum_{t<n}1/b\le24$, there is an integer $L=O(\ln n)$
+with $W_t\le2^L$ throughout, independent of the selections.
+For example take the ceiling of
+$\log_2 m+(1+\ln(2m))\sum_{t<n}(1/b)/\ln2$.
+Hence $\dim U_i\le D+L-t$ when active. Using empty selections through
+time $n$ proves $D+L\ge n$.
+
+Select as many active teams as guaranteed by the dimension bound,
+or all if fewer remain. As before all cannot be removed, giving
+\[
+ m>\sum_{r=1}^n
+ \left\lfloor\frac{(n-p-\lceil\sqrt{nr}\rceil)_+}
+ {D+L+3-n+r}\right\rfloor.
+\]
+Here $D+L+3-n=O(\ln n)$ is positive. Since $p=O_\delta(n/\ln n)$,
+the loss due to $p$ in the sum is $O_\delta(n)$. The ceiling and
+floors also cost $O(n)$ in total, as does the square root term.
+The harmonic estimate proves the claim.
+\end{proof}
+
+\section{Existence within the model}
+
+For comparison, complete teams of dimension $n$ suffice with
+$m=\lceil n^2+5n\log_2 n\rceil$ teams for all sufficiently large
+$n$, both in the ordinary problem and on each side in the bipartite
+problem. Take all coefficients of each cross rule independently
+uniformly, once per unordered pair, and complement the reverse rule.
+The internal tournaments in the ordinary problem may be arbitrary.
+
+Fix an $n$-set of targets. Within each team met take an affine basis
+of its targets' span, drawn from the targets. For a fresh candidate
+team the requirement of beating those bases imposes $s\le n$
+independently sampled uniform affine equations on its points.
+Indeed the augmented vectors of the basis in a given team are
+linearly independent, so multiplying by the random augmented matrix
+gives independent uniform coefficient vectors. Different team pairs
+are independent. If $Z$ counts solutions then $\E Z=2^{n-s}\ge1$.
+At two distinct candidate points the evaluations are independent
+by linear independence of their augmented vectors, so
+$\E Z^2\le(\E Z)^2+\E Z$. Thus $\Pr(Z>0)\ge1/2$ and a solution
+beats all the targets by affinity. The trials for at least $m-n$
+fresh teams are independent. The probability of any failure is at most
+$2(m2^n)^n 2^{-(m-n)}=o(1)$.
+
+\paragraph{Scope.}
+The lower bounds here use the affine comparison rules between teams.
+They do not control the order of unrestricted tournaments, for which
+the gap in Erd\H{o}s problem 902 remains open.
+
+OpenAI Codex (GPT-6) developed and drafted this argument under the
+submitter's direction. No independent human verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{bgh} M. Borowiecki, J. Grytczuk, M. Ha{\l}uszczak and Z. Tuza,
+\href{https://doi.org/10.1017/S0963548303005674}{Sch\"utte's Tournament
+Problem and Intersecting Families of Sets}, Combin. Probab. Comput.
+12 (2003), 359--364.
+\bibitem{erdos} P. Erd\H{o}s, \emph{On a problem in graph theory}
+(1963). For a discussion of Sch\"utte's property and bounds see also
+\href{https://arxiv.org/abs/2604.08790}{J. Jeffries (2026)}.
+\bibitem{ss} E. Szekeres and G. Szekeres,
+\href{https://doi.org/10.2307/3612854}{On a problem of Sch\"utte and Erd\H{o}s},
+Math. Gaz. 49 (1965), 290--293.
+\bibitem{jeffries} J. Jeffries, \emph{Schutte's property for sets of
+tournaments and an application to dice games},
+\href{https://arxiv.org/abs/2604.08790}{arXiv:2604.08790}.
+\end{thebibliography}
+\end{document}

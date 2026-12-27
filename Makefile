@@ -1,5 +1,5 @@
 .PHONY: all check audit examples paper
-all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf
+all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf
 
 check:
 	@mkdir -p tmp
@@ -64,6 +64,21 @@ structure:
 structure-pdf:
 	@mkdir -p tmp/pdfs output/pdf
 	@set -e; for name in equilibrium rank strategy; do \
+		for pass in 1 2 3; do \
+			pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs $$name.tex > tmp/$$name-$$pass.txt; \
+		done; \
+		cp tmp/pdfs/$$name.pdf output/pdf/$$name.pdf; \
+	done
+
+.PHONY: search search-pdf
+search:
+	@mkdir -p tmp
+	python3 search.py > tmp/search.txt
+	diff -u search.txt tmp/search.txt
+
+search-pdf:
+	@mkdir -p tmp/pdfs output/pdf
+	@set -e; for name in stars teams; do \
 		for pass in 1 2 3; do \
 			pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs $$name.tex > tmp/$$name-$$pass.txt; \
 		done; \

@@ -1,0 +1,339 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{How many vertices must be inspected to find a dominating set in a random tournament?}
+\author{Tony Montero Canete}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A query names a vertex of a fair random tournament and reveals all
+its incident edges. With $M=dn2^n$ vertices, $d\to\infty$ and $d=O(n)$,
+we determine the exponential rate of the number of queries needed
+to find $n$ vertices with few common predecessors. Even adaptive
+choices have the same first-order threshold as exhaustive search
+among a fixed set of queried vertices. The proof counts prefixes
+in which many of the remaining predecessors have already been exposed.
+This is a search obstruction for a random instance of Erd\H{o}s problem
+902. It does not settle the extremal problem.
+\end{abstract}
+
+\section{Statement}
+
+For a set $S$ of vertices of a tournament let $D(S)$ consist of the vertices
+beating its every member. Thus $D(S)=\varnothing$ means that $S$ dominates.
+The tournament has property $S_n$ if every $n$-set has a common predecessor.
+The problem asks for the growth of the least possible order of such a
+tournament on at least $n$ vertices \cite{erdos,jeffries}. Here we ask
+how hard it is to exhibit a violation in a random tournament.
+All logs are natural and $L=\log 2$.
+
+Let the $M$ vertices be labelled and orient each pair independently and
+fairly. Each query exposes a vertex by revealing all edges incident to it.
+The next choice may depend on all answers and on independent random bits.
+Local computation is free. We may assume that all $Q$ queries are distinct
+and pad a shorter strategy. Put
+\[
+ \mu=M2^{-n}=dn,\qquad d\longrightarrow\infty,\quad d=O(n),
+ \qquad n\le Q\le M,\qquad \frac{\log(Q/n)}d\to a>0.
+\]
+Define $I(c)=1-c+c\log c$ for $0<c\le1$ and $I(0)=1$.
+
+\begin{theorem}\label{main}
+Fix $0\le c<1$. If $a<I(c)$, uniformly over strategies, with probability
+tending to one every $n$-set $S$ of exposed vertices satisfies $|D(S)|>c\mu$.
+If $a>I(c)$, for any predetermined list of $Q$ distinct vertices,
+with probability tending to one some $n$-set in the list has $|D(S)|\le c\mu$.
+\end{theorem}
+
+For example, when $d=o(n)$ the threshold for finding a dominating
+$n$-set is $\log(Q/n)\sim d$ in the sense of the two strict
+inequalities. The failure bound also holds if the algorithm can
+name a single final set containing unexposed vertices. Simply expose
+them in at most $n$ additional queries, which does not change $a$.
+For $a<1$, the minimum of $|D(S)|/\mu$ over $n$-sets in a fixed query list converges
+in probability to the unique $c\in(0,1)$ with $I(c)=a$.
+For each $\varepsilon>0$, the probability of a normalized minimum
+below $c-\varepsilon$ tends to zero uniformly over adaptive strategies. Theorem~\ref{main} makes no claim at the exact threshold for domination.
+
+\section{Deferred decisions}
+
+We prove the first assertion. Condition on the random seed. At every
+time the edges between still unexposed vertices are independent fair
+coins conditional on the transcript. A schedule is a list of $n$
+increasing query times. Its prefix $S$ consists of the scheduled
+vertices exposed so far. Write $r=n-|S|$ and track the number $Z$ of
+unexposed members of $D(S)$, initially $M$.
+Immediately before any query remove the named vertex from this count
+if present. Call this a loss. If the time is scheduled, the remaining
+count is then thinned by independent fair coins. Otherwise it is unchanged.
+At a fixed $r$ the epoch includes the removal for the next scheduled query,
+before its thinning.
+
+We record the following estimate, also valid when starting at a stopping time
+with the remaining schedule fixed. With $r$ steps remaining and current
+count $z$, let $Z'$ be the count when $s<r$ steps remain, just after
+a scheduled thinning. For $0<x<1$ put $g_j=-\log(1-x2^{s-j})$ for $j\ge s$.
+Then for any $b,A$,
+\begin{equation}\label{mgf}
+ \PP\{Z'\le b,\ \textstyle\sum_{j>s}g_j l_j\le A\}
+ \le \exp\{g_s b + A-g_r z\},
+\end{equation}
+where $l_j$ counts losses on the intervening portion at level $j$.
+Indeed $e^{-g_j Z}$ multiplied by the exponential of minus the
+accumulated weighted losses is a martingale, since a removal is
+compensated exactly and $(1+e^{-g_{j-1}})/2=e^{-g_j}$.
+Throughout,
+\[
+ x2^{s-j}\le g_j\le g_s 2^{s-j}.
+\]
+
+Fix a small $\eta>0$. Choose $0<\delta<1/10$ and $0<x<1$ so that
+\begin{equation}\label{margin}
+ x(1-3\delta)+c\log(1-x)>a+4\eta .
+\end{equation}
+This is possible since the supremum at $\delta=0$ is $I(c)$.
+Put $r_0=\lceil\sqrt d\rceil$ and for $r\ge r_0$ put
+\[
+ B_r=\left\lceil\frac{\gamma\mu 2^r}{(r+1)^2}\right\rceil
+\]
+with $\gamma>0$ sufficiently small in terms of $\delta$.
+Call reaching $B_r$ losses in such an epoch an early stop.
+For a schedule impose this test down to and including $r_0$.
+
+With probability $1-o(1)$, for every schedule and $s\ge r_0$ reached
+without an earlier stop, the count at the beginning of epoch $s$ is at
+least $(1-\delta)\mu2^s$. To see this use \eqref{mgf} with a separate
+small parameter $x'$, chosen so that
+$x'+(1-\delta)\log(1-x')>0$. On the paths in question the weighted loss is
+at most
+\[
+ -\log(1-x')\,2^s\sum_{j>s}2^{-j}B_j
+ =o(\mu2^s)
+\]
+uniformly. Hence the exceptional probability is $\exp(-\Omega_\delta(\mu2^s))$.
+There are at most $n\binom Qn\le\exp((a+o(1))\mu)$ tests
+up to a harmless extra endpoint. The case $s=n$ is deterministic.
+Consequently, at a first early stop at $r$ the count even after the
+removals is at least $(1-2\delta)\mu2^r$ for large $n$.
+If the threshold is attained by the vertex about to be scheduled,
+record the stop \emph{before} revealing its edges. The query's name
+is already known. In bounding completions we can use the entire
+unexposed count just before this query.
+
+\section{Counting prefixes with many losses}
+
+Take $h=\lceil(1+\xi)ad/L\rceil$, with $\xi>0$ so small that $\xi a<\eta$.
+There is a constant $K$ such that with high probability the following
+holds for every $h$-set $H$ of vertices. Before the first exposure of a
+member of $H$, at most $Kn$ queried vertices are beaten by all of $H$.
+Indeed for fixed $H$ each qualifying test uses fresh independent edges,
+so for $k=\lceil Kn\rceil$ the union bound is at most
+\[
+ \binom Mh\binom Qk 2^{-hk}
+ \le \exp\{(1+\xi)a\mu-(K\xi a+o(1))\mu+o(\mu)\}=o(1)
+\]
+for large $K$. We increase $K$ by one for rounding. A process stopped
+at the first query in $H$ can equivalently be padded with failures.
+
+At a first early stop there are at least $B_r-1$ already exposed
+vertices of $D(S)$ queried after the prefix $S$ was completed. If the
+stop is recorded before a query, use only these earlier losses.
+At any one transcript time the number of distinct such prefixes is
+at most
+\begin{equation}\label{count}
+ 2^{Kn}\binom Qh\bigg/\binom{B_r-1}{h}.
+\end{equation}
+Indeed, for each prefix mark any $h$ of the later losses.
+Given their query indices, all members of the prefix belong to the
+at most $Kn$ earlier vertices just counted. Here $B_r-1\gg h$.
+It suffices to enforce the bound on earlier vertices only for already
+exposed sets $H$, a test measurable at this time. Thus the counting
+argument never conditions future edges on a high probability event.
+
+For each counted prefix try all at most $M^r$ choices of distinct
+future vertices among the unexposed ones. Conditional on the transcript,
+for a fixed choice at least $(1-3\delta)\mu2^r$ unexposed predecessors
+are available after excluding those vertices, and each survives
+independently with probability $2^{-r}$. On transcripts with this
+many available, the probability of at most $c\mu$ survivors is at most
+\[
+ \exp\{[-x(1-3\delta)-c\log(1-x)]\mu\}<e^{-(a+4\eta)\mu}
+\]
+by the generating function with parameter $1-x$.
+If there are fewer available, the earlier high probability estimate
+already accounts for such a first stop. The test only uses the current
+count. Every continuation of the actual schedule is included among
+these choices, even if it reacts to the rest of the edges.
+
+To sum these bounds, a possible stop has $B_r\le Q+1$, hence
+$r=O(d)$ and $u=rL/d\le a+o(1)$ by the formula for $B_r$.
+The log of \eqref{count} times $M^r$, divided by $\mu$, is at most
+\[
+ \frac{KnL+h\log(eQ/(B_r-1))+r\log M}{\mu}
+ \le u+(h/n)(a-u)+o(1)\le a+\eta+o(1).
+\]
+Here $\log M=nL+O(\log n)$, $h/n\le1+\xi+o(1)$ by $Q\le M$,
+and $\log(Q/(B_r-1))=(a-u+o(1))d$ uniformly.
+There are only $n(Q+1)=\exp(o(\mu))$ choices of level and time.
+This excludes success with an early stop.
+
+\section{The last few scheduled vertices}
+
+Use the prefix $S_0$ when $r_0$ steps remain as an anchor. We need
+only treat schedules with no early stop before this anchor.
+After the anchor, count \emph{all} queries in $D(S_0)$,
+even those no longer in the current predecessor set.
+If fewer than $h$ occur up to and including the last scheduled time,
+then all losses together, weighted at $s=0$, cost at most
+\[
+ g_0\left(\sum_{j>r_0}2^{-j}B_j+h\right)=o(\mu).
+\]
+Equation \eqref{mgf} with the $x$ of \eqref{margin} and the union
+bound over $\binom Qn$ schedules exclude success on these paths.
+
+Otherwise encode the entire set $H$ of
+the first $h$ such vertex \emph{labels}. For fixed $H$ the anchor
+is identified by $n-r_0$ ordinal positions among the vertices queried
+before the first member of $H$ that are beaten by all of $H$.
+On the high probability event above there are at most $Kn$ positions.
+Crucially, having fixed the labels and positions in advance, the
+anchor completion time is a stopping time. The edges to $H$ are
+observed at every preceding query. If the requested positions are
+not reached before a member of $H$, abandon this encoding. We do
+not condition on $H$ being the correct guess.
+
+For each encoding, at the completion of its anchor require the
+count to be at least $(1-\delta)\mu2^{r_0}$. Try every one of at
+most $M^{r_0}$ choices of the remaining vertices among those still
+unexposed. After excluding each proposed completion, at least
+$(1-2\delta)\mu2^{r_0}$ candidates remain. Exactly as in the early
+stop estimate, conditional on the transcript at this stopping time,
+the probability that a fixed completion leaves at most $c\mu$
+predecessors is at most $\exp(-(a+4\eta)\mu)$. The choice of an
+anchor using future losses only matters for the existence of a
+successful encoding. For each fixed guess all tests up to the
+anchor use just the past and present.
+
+The number of encodings times the number of completions is at most
+\[
+ M^h 2^{Kn} M^{r_0}\le \exp\{((1+\xi)a+o(1))\mu\},
+\]
+since $r_0=o(d)$. This and \eqref{margin} complete the lower bound.
+The two ways of specifying $H$ play different roles. Query indices
+give savings from the large number of choices in \eqref{count}.
+Actual labels allow conditional estimates starting at the anchor
+even though the identifying queries have yet to occur.
+
+\section{A fixed list suffices}
+
+Suppose $d\to\infty$, $d=O(n)$, $M=dn2^n$, $\mu=dn$ and
+$\log(Q/n)/d\to a>0$ with $Q\le M$. Fix $0\le c<1$ with $I(c)<a$.
+We show that any prescribed list of $Q$ distinct vertices contains,
+with probability tending to one, an $n$-set $S$ with $|D(S)|\le c\mu$.
+This includes $D(S)=\varnothing$ when $c=0$.
+
+Choose $a'$ with $I(c)<a'<a$ and keep just the first
+$Q'=\lfloor n\exp(a'd)\rfloor$ vertices, forming a set $W$.
+Since $\log(Q/n)\le n\log 2+\log d$, we have
+$ad\le n\log 2+o(n)$. Thus $Q'2^{-n}=\exp(-\Omega(n))$,
+even when the full list includes every vertex.
+
+Put $N=M-Q'$, $p=2^{-n}$ and $Y_S=|D(S)\setminus W|$
+for each $n$-set $S\subseteq W$.
+Then $Y_S\sim\operatorname{Bin}(N,p)$ and $Np=\mu-o(1)$.
+For $m=\lfloor c\mu\rfloor$,
+\[
+ P:=\mathbb P(Y_S\le m)=\exp(-(I(c)+o(1))\mu).
+\]
+The upper estimate follows by the binomial tail bound and the
+lower by using the mass at $m$ and Stirling's formula. At $c=0$
+use $(1-p)^N$ directly. Count the sets $S$ with $Y_S\le m$.
+For two independent uniform $n$-sets $S,T$ of $W$ write $s=|S\cap T|$.
+The second moment of the count divided by the square of its mean
+is the average over the two sets of
+$\mathbb P(Y_S\le m,Y_T\le m)/P^2$.
+
+Choose $0<\delta<1$ with $(1-\delta)a'>I(c)$. For
+$s\le(1-\delta)n$, condition on the indicators of membership in
+$D(S)$ outside $W$, with at most $m$ ones. Among the vertices with
+indicator zero, each independently beats $T$ with probability
+$p'=(p-2^s p^2)/(1-p)$. Consequently $Y_T$ stochastically dominates
+$\operatorname{Bin}(N-m,p')$. For every $0\le j\le m$ the probability
+of $j$ under this latter binomial divided by its probability under
+$\operatorname{Bin}(N,p)$ is at most
+\[
+ (1-p)^{-m}\left(\frac{1-p'}{1-p}\right)^N
+ \le \exp\big(O(mp+N2^s p^2)\big)=1+o(1).
+\]
+Indeed the ratio of binomial coefficients and $(p'/p)^j$ are at
+most one. Thus the joint probability ratio is at most
+$1+o(1)$ uniformly in this range. For larger $s$ use $1/P$ and
+\[
+ \mathbb P(s>(1-\delta)n)
+ \le 2^n(n/Q')^{(1-\delta)n}
+ =\exp(-[(1-\delta)a'+o(1)]\mu).
+\]
+The second moment ratio is at most $1+o(1)$, so with probability
+tending to one a desired $S$ exists. Choose the first in a fixed
+ordering using only the edges across the cut between $W$ and
+its complement. Conditional on these edges the probability of
+any additional predecessor in $W$ is at most $Q'p=o(1)$.
+This proves the claim without any sparsity assumption on $Q$.
+
+\section{Searching for witnesses}
+
+\begin{corollary}\label{queries}
+Allow at most $q\ge1$ queries. Each query may expose one vertex or
+specify a set $U$ of at most $n$ targets and ask for a common
+predecessor, its entire star, and all failed candidate tests in any
+search order. If there is no predecessor this can be reported.
+The search uses only the incident edges of the targets, previous
+answers and independent randomness to determine its full order, all failed tests and the predecessor.
+If $0\le c<1$ and $\limsup(\log q)/d<I(c)$, the probability of
+outputting an $n$-set $S$ with $|D(S)|\le c\mu$ tends to zero
+uniformly over these strategies.
+\end{corollary}
+\begin{proof}
+Expose the members of $U$. These stars determine the entire set
+$D(U)$, including its emptiness, and permit returning a uniformly
+random member if desired. Expose that member when needed.
+After exposing the output as well, at most
+$Q=\min\{M,(n+1)q+n\}$ exposures suffice. We have
+$\log(Q/n)\le \log q+O(1)$. On any subsequence take a further one
+where $\log(Q/n)/d$ converges to $b<I(c)$. For $b>0$ the lower
+bound applies directly. For $b=0$ pad the exposures to
+$\lfloor n\exp(\varepsilon d)\rfloor$ with
+$0<\varepsilon<\min\{I(c),L/C\}$, where $d\le Cn$. This is feasible
+for all large $n$ and the theorem applies again.
+\end{proof}
+
+If $d/\log n\to\infty$, the fixed-list upper bound applies at the
+same exponent for $q$ single-vertex queries when $(\log q)/d$
+has a positive finite limit and $q\le M$. For general $d\to\infty$
+the simulation can cost a factor of order $n$ in the number of
+queries. If a batch query returns the full stars of all the
+targets, one can expose $nq$ fixed vertices in $q$ queries
+whenever $nq\le M$, eliminating this gap for the richer model.
+
+\paragraph{Scope and disclosure.}
+The result quantifies a limitation of searching for counterexamples
+by revealing vertices in a random tournament. There is no corresponding
+lower bound here for the least order of a deterministic tournament with
+property $S_n$. OpenAI Codex (GPT-6) developed and drafted this work
+under the submitter's direction.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P. Erd\H{o}s, \emph{On a problem in graph theory} (1963).
+\bibitem{jeffries} J. Jeffries,
+\href{https://arxiv.org/abs/2604.08790}{\emph{Sch\"utte's property for sets of
+tournaments and an application to dice games}} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,12 @@
+M n Q | best adaptive | fixed list
+6 2 2 | 227/512 | 81/256
+6 2 3 | 3501/4096 | 629/1024
+6 2 4 | 16211/16384 | 1705/2048
+  enumerated transcripts = 16384 prefixes = 13312
+7 2 3 | 24683/32768 | 4085/8192
+8 2 3 | 168813/262144 | 26129/65536
+8 3 3 | 205213/262144 | 16807/32768
+7 3 4 | 259541/262144 | 843/1024
+affine flats = 51 affine restrictions = 816
+teams: no / one / two external blockers = [211, 211, 90]
+team / target tests for moments = 5120

@@ -4,6 +4,13 @@ Tony Montero Canete · 27 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. The [unrestricted lower bound](output/pdf/cascade.pdf) on this page is still $(0.7755-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
 
+## Binary affine teams and adaptive queries
+
+* [The harmonic lower bound](output/pdf/teams.pdf) · [Source](teams.tex). In an ordinary tournament split into teams of $2^n$ players labelled by all binary vectors of length $n$, suppose each pair of teams uses its own rule affine over $\mathbb F_2$ in each label separately. Internal matches are unrestricted. Property $S_n$ requires at least $n\ln n-n\ln\ln n-O(n)$ teams. The paper includes unequal dimensions, bipartite variants and a construction with $(1+o(1))n^2$ teams. The proof blocks a possible exceptional team by reducing the rank of the remaining equations. A second argument uses extra tests to keep the surviving dimensions small.
+* [Search in a random tournament](output/pdf/stars.pdf) · [Source](stars.tex). A query reveals all the edges incident to a vertex. For $M=dn2^n$ with $d\to\infty$ and $d=O(n)$, let $\ln(Q/n)/d\to a>0$ with $Q\le M$. For any fixed $0\le c<1$, the threshold for finding $n$ vertices with at most $cdn$ common predecessors is $a=1-c+c\ln c$, with value $1$ at $c=0$. Below it even adaptive searches fail with high probability. Above it a fixed list suffices with high probability. The endpoints at equality are left open. This describes search under the fair random law.
+
+Run `make search` to compare [the exact finite examples](search.py) with [their saved output](search.txt), and `make search-pdf` to rebuild both notes. Adaptive and fixed lists can have very different finite probabilities. The program also checks all 512 binary affine games on a pair of planes. The asymptotic arguments do not depend on these computations.
+
 ## Structural results for deterministic tournaments
 
 The following three notes concern the deterministic problem and its bipartite variant. Their proofs do not use numerical estimates from a program.
