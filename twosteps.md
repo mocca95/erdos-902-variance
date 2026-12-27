@@ -28,7 +28,7 @@ A proposed general covariance analogue of bit wringing via weak observations has
 
 ## A conditional obstacle to a two-step theorem
 
-Here is a sufficient condition for a counterexample to the **abstract set-family** version with two steps. The existence of the auxiliary family in this condition is unresolved here.
+Here is a sufficient condition for a counterexample to the **abstract set-family** version with two steps. The [subsequent diameter bound](positive.md) proves that the auxiliary family required by this particular construction cannot exist.
 
 Suppose along a sequence $n\to\infty$ there are integers $m=(a+o(1))n$ and families $\mathcal F\subseteq\binom{[m]}n$ with
 
