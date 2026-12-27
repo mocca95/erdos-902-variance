@@ -17,7 +17,9 @@ A distance of order $M^2$ at some $M\sim c n^2 2^n$, with $c>0$ fixed, would imp
 
 ## Consequences for all tournaments
 
-The [spectral estimates](channels.md) give a single probability distribution controlling the sign matrix and concentrations of rows. If $M\le An2^n$ with $A$ fixed, every $S_n$ tournament has an induced subtournament on at least $c_A M$ vertices with largest singular value of the sign matrix at most $C_A M/\sqrt n$. At record lows of $f(n)/(n^u2^n)$ with fixed $u>2$, [stratified sampling](strata.md) gives a largest singular value $O_u(M\sqrt{(\ln\ln n)/n})$ for the full sign matrix. This uses a simultaneous bound on all mean signs between two partitions whose smallest relative sizes have product at least $1/n$. Run `make strata` for the [checks](strata.txt).
+The [spectral estimates](channels.md) give a single probability distribution controlling the sign matrix and concentrations of rows. If $M\le An2^n$ with $A$ fixed, every $S_n$ tournament has an induced subtournament on at least $c_A M$ vertices with largest singular value of the sign matrix at most $C_A M/\sqrt n$. At record lows of $f(n)/(n^u2^n)$ with fixed $u>2$, the [rectangular spectral inequality](phase.md) gives a largest singular value $O_u(M/\sqrt n)$ for the full sign matrix. The order of this bound is sharp under the stated multiplicity hypotheses. The inequality also applies to the columns indexed by the common predecessors of a minimizing list, even if they are a very small part of the tournament. Run `make phase` for the [rational checks](phase.txt).
+
+[Stratified sampling](strata.md) gives a simultaneous bound on all mean signs between two partitions whose smallest relative sizes have product at least $1/n$. Run `make strata` for the [checks](strata.txt).
 
 The [successive intersection bound](splits.md) extends the [affine team argument](teams.tex) to certain nonbinary comparisons. It rules out $O(n)$ teams when every nontrivial restriction of a sufficiently large surviving team leaves between $1/2-o(1)$ and $1-\kappa$ of its players, under the size and blocking hypotheses in the note.
 

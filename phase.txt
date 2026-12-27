@@ -1,0 +1,5 @@
+weighted triangular identities 2187
+complex product identities 480
+including checks of (3) with td <= 1 240
+of which the subtracted lower bound is positive 72
+final constant before rounding 25600000/3199
