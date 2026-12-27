@@ -4,6 +4,18 @@ Tony Montero Canete · 27 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted lower bound is $(0.7766-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
 
+## Transitions between nearly minimal predecessor sets
+
+[Three-step theorem](escape.md) · [Two-block construction](mixed.md) · [Many prefixes](prefixes.md) · [Nonlinear comparison rules](masks.md)
+
+Write $a=2.5621833827\ldots$. Fix $n-3$ targets in a tournament of order $2^{n+o(n)}$ with $S_n$. The common predecessors after adding one target form a column. Call the column small if it has size at most $(a+\delta)n$. Start at any small column, draw a uniform $n$-subset of it, and choose a new column disjoint from the sample. Repeat with fresh samples. For some absolute $\delta>0$ the chance of keeping all three responses small is at most $3e^{-\delta n}$, even with full knowledge of the family and adaptive responses. A dimension argument using Gaussian correlations proves this assertion for general set families with the indicated size and intersection bounds.
+
+The constructions explain the remaining limitation. A single small column can occur with every other extension much larger. Even $\Theta(n2^n)$ different sets of $n-2$ targets can share exactly the same nearly minimal predecessor set. The largest size of a block in which **all** $(n-2)$-subsets do this is determined up to an additive constant in the stated regime.
+
+The separate [nonlinear team bound](masks.md) extends the earlier affine obstruction to a bilinear rule with an additional function of each label. The theorem requires a lower bound on each positive distance to the affine functions and a condition on teams whose incoming functions are all affine. It covers, for example, bounded-degree functions with both directions of each pair affine or both nonaffine.
+
+Run `make transitions` to check the [rational inequalities and finite examples](transitions.py) against [their output](transitions.txt). The growth problem remains open.
+
 ## Conditional divergence tests and a sharp local threshold
 
 [Lower bound](output/pdf/tilt.pdf) · [LaTeX](tilt.tex) · [Rational certificate](tilt.py) · [Integer tables](tiltdata.py) · [Independent numerical check](checktilt.py)

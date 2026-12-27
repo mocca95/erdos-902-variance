@@ -1,5 +1,5 @@
 .PHONY: all check audit examples paper
-all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf
+all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions
 
 check:
 	@mkdir -p tmp
@@ -104,3 +104,9 @@ tilt-pdf:
 		done; \
 		cp tmp/pdfs/$$name.pdf output/pdf/$$name.pdf; \
 	done
+
+.PHONY: transitions
+transitions:
+	@mkdir -p tmp
+	python3 transitions.py > tmp/transitions.txt
+	diff -u transitions.txt tmp/transitions.txt

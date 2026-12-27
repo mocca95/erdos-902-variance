@@ -1,0 +1,14 @@
+Root intervals verified
+Comparison 1 margin floor in 1e-8 units 9694
+Comparison 2 margin floor in 1e-8 units 99410817
+Comparison 3 margin floor in 1e-8 units 299814
+Comparison 4 margin floor in 1e-8 units 28213
+Comparison 5 margin floor in 1e-8 units 35127
+Comparison 6 margin floor in 1e-8 units 16388
+Comparison 7 margin floor in 1e-8 units 37370563
+Comparison 8 margin floor in 1e-8 units 655845
+n 64 block 82 bit length of K 64
+n 128 block 165 bit length of K 129
+n 256 block 332 bit length of K 259
+n 512 block 664 bit length of K 516
+n 1024 block 1327 bit length of K 1029
