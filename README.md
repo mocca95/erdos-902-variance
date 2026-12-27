@@ -4,6 +4,16 @@ Tony Montero Canete · 27 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted lower bound is $(0.7766-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
 
+## Private sets, deletion and actual tournament responses
+
+[Poisson law](deletion.md) · [Single-deletion criticality](critical.md) · [Paths with private witnesses, in Spanish](shells.md)
+
+An $n$-set is private at a player if that player is its only common predecessor. In a fair random tournament, let $\mu$ be the expected number of private $n$-sets at one player. For $M2^{-n}\sim (\ln2)n^2$ and $\mu-\ln M\to x$ finite, the number of players without a private set converges to a Poisson variable of mean $e^{-x}$. The property $S_n$ fails with high probability in this window. For every $0<\gamma<\log_2(4/3)$ and all sufficiently large $n$, at **every** order $M\ge n$ the probability of $S_n$ together with its destruction by each single deletion is at most $\exp(-2^{\gamma n})$. A least-order tournament must satisfy both conditions. This bound concerns probability and does not imply nonexistence.
+
+A separate note requires each response to come from a real tournament column. It considers a particular certificate for a sequence of $n$ targets with no common predecessor. Each target must be uniquely forced by a private $n$-set among the rows that are still active, and that set must have no internal winner. In the fair model the transition for this certificate is at $(\sqrt2\ln2+o(1))n^{3/2}2^n$ in the range $M\ge c_0 n2^n$ for fixed $c_0>0$. The unrestricted search may use other certificates, and the threshold for $S_n$ in fair tournaments is larger.
+
+Run `make deletion` for [small exact examples and numerical diagnostics](deletion.py) and compare the [output](deletion.txt). None of these experiments enters the proofs.
+
 ## Local multiplicities on all subsets in a fair random tournament
 
 [Extremal averages](restricted.md) · [Threshold for the adaptive game](localgame.md)

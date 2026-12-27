@@ -1,0 +1,12 @@
+M n arrays S_n all-private critical 3 1 8 2 2 2
+M n arrays S_n all-private critical 4 2 64 0 0 0
+M n arrays S_n all-private critical 5 2 1024 0 24 0
+M n arrays S_n all-private critical 6 2 32768 0 1680 0
+M n arrays S_n all-private critical 6 3 32768 0 0 0
+Pair replacements and positive jumps 98304 1050
+Block overlap and exponential comparisons 52
+n crossing M and residual 8 14953 -2.109515
+n crossing M and residual 16 14359811 -1.739209
+n crossing M and residual 32 3510155465092 -1.505382
+n crossing M and residual 64 57187701586289694941864 -1.329607
+n crossing M and residual 128 4072749739102941406697984210923863424992099 -1.211011
