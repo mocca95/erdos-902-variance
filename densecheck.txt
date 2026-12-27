@@ -1,0 +1,2 @@
+Fourier identities checked by two exact recurrences: 27
+Weighted tensor inequalities checked on integer arrays: 64

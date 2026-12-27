@@ -1,0 +1,3 @@
+4096 sign rows, unequal densities, exact slot identities and quadratic bounds
+48 triangular matrices, all crossing sums and total masses
+2500 varied instances with a zero diagonal, including truncation

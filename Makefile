@@ -1,5 +1,5 @@
 .PHONY: all check audit examples paper
-all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions profiles subsets deletion branches antidiagonal last repair simultaneous merge lines support distance
+all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions profiles subsets deletion branches antidiagonal last repair simultaneous merge lines support distance dense strata
 
 check:
 	@mkdir -p tmp
@@ -190,3 +190,14 @@ distance:
 	@mkdir -p tmp
 	python3 distance.py > tmp/distance.txt
 	diff -u distance.txt tmp/distance.txt
+
+.PHONY: dense strata
+dense:
+	@mkdir -p tmp
+	python3 densecheck.py > tmp/densecheck.txt
+	diff -u densecheck.txt tmp/densecheck.txt
+
+strata:
+	@mkdir -p tmp
+	python3 strata.py > tmp/strata.txt
+	diff -u strata.txt tmp/strata.txt

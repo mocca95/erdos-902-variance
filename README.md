@@ -6,18 +6,18 @@ A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predeces
 
 ## How many games must change?
 
-[Global distance](distance.md) · [Avoidance lemma](avoidance.md) · [Disjoint tests](packing.md) · [Exact small checks](distance.txt)
+[Distance after deletion](dense.md) · [Initial distance bound](distance.md) · [Avoidance lemma](avoidance.md) · [Disjoint tests](packing.md)
 
 Start from a fair random tournament. With probability tending to one the following bounds hold against **all** choices of changes, even when every player may participate. Write $z=M/(n2^n)$.
 
 * For any fixed $A>0$ and $z\le A$, obtaining $S_n$ requires at least $c_A M^2$ reversals, with $c_A>0$.
-* For $1/2\le z\le 10^{-22}n$ the lower bound is $10^{-22} M^2/(z^2\ln n)$. With every final indegree at least $(1-u/n)M/2$, for fixed $u>0$, there is also a bound $10^{-22}e^{-2u} M^2/(z(z+\ln n))$.
+* For $1/2\le z\le 10^{-22}n$ the lower bound is $10^{-22}n^2 4^n$, even if changes involving any $10^{-3}n2^n$ players are free. The changed games contain a matching of size at least $5\cdot10^{-4}n2^n$.
 
-A distance of order $M^2$ at some $M\sim c n^2 2^n$, with $c>0$ fixed, would imply the lower bound of order $n^2 2^n$ by planting a minimum tournament whose players beat everyone outside it. The bounds above still decay as a fraction of $M^2$ in this range. Run `make distance` for the row moments, product integrals and seven-player distance distribution.
+A distance of order $M^2$ at some $M\sim c n^2 2^n$, with $c>0$ fixed, would imply the lower bound of order $n^2 2^n$ by planting a minimum tournament whose players beat everyone outside it. The bounds above still decay as a fraction of $M^2$ in this range. Run `make distance dense` for the [row moments, product integrals and seven-player distance distribution](distance.txt) and the [tensor checks](densecheck.txt).
 
 ## Consequences for all tournaments
 
-The [spectral estimates](channels.md) give a single probability distribution controlling the sign matrix and concentrations of rows. If $M\le An2^n$ with $A$ fixed, every $S_n$ tournament has an induced subtournament on at least $c_A M$ vertices with largest singular value of the sign matrix at most $C_A M/\sqrt n$. At record lows of $f(n)/(n^u2^n)$ with fixed $u>2$ the full sign matrix has largest singular value $O_u(M\ln(n)/\sqrt n)$.
+The [spectral estimates](channels.md) give a single probability distribution controlling the sign matrix and concentrations of rows. If $M\le An2^n$ with $A$ fixed, every $S_n$ tournament has an induced subtournament on at least $c_A M$ vertices with largest singular value of the sign matrix at most $C_A M/\sqrt n$. At record lows of $f(n)/(n^u2^n)$ with fixed $u>2$, [stratified sampling](strata.md) gives a largest singular value $O_u(M\sqrt{(\ln\ln n)/n})$ for the full sign matrix. This uses a simultaneous bound on all mean signs between two partitions whose smallest relative sizes have product at least $1/n$. Run `make strata` for the [checks](strata.txt).
 
 The [successive intersection bound](splits.md) extends the [affine team argument](teams.tex) to certain nonbinary comparisons. It rules out $O(n)$ teams when every nontrivial restriction of a sufficiently large surviving team leaves between $1/2-o(1)$ and $1-\kappa$ of its players, under the size and blocking hypotheses in the note.
 
