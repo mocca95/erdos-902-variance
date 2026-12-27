@@ -1,0 +1,277 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\wt}{\operatorname{wt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A binary rank bound for bipartite tournaments with property $S_n$}
+\author{Tony Montero Canete}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that the binary rank of the incidence matrix in the bipartite version of Sch\"utte's problem is at least $(5/2-o(1))n$ when both parts have size at most $2^{n+o(n)}$. The proof uses a change of coordinates obtained from squared Fourier coefficients and a deterministic cover of the surviving columns by low-dimensional affine spans.
+\end{abstract}
+All logarithms are to base two. A binary matrix has property $S_n$ if every
+set of at most $n$ columns has a common row of ones and every set of at
+most $n$ rows has a common column of zeros. A row hits a column if the
+entry is one. The second condition says that no $n$ or fewer rows hit all columns.
+
+\begin{theorem}\label{main}
+Suppose binary matrices with property $S_n$ have at most $2^{n+o(n)}$
+rows and at most $2^{n+o(n)}$ columns. Their ranks $d$ over $\F$ satisfy
+\[
+ \liminf_{n\to\infty} d/n\ge 5/2.
+\]
+\end{theorem}
+
+The earlier argument in \cite{prev} obtained $2n+\log n-O_K(1)$ with part sizes at most $Kn2^n$. We keep the short-relation encoding, related to the odd-circuit argument in \cite{geelen}. A Fourier distribution on linear forms replaces exact alignment of large fibers. The new sparsity lemma applies even when the average fiber size is close to one. For the ordinary problem see \cite{jeffries}.
+
+\section{Sparsity after a linear change of coordinates}
+For a bit vector $z$, let $\wt(z)$ count its nonzero coordinates.
+We use a consequence of the following condition on a family $\mathcal Y$
+of pairs $(t,z)\in T\times\F^g$, where $T$ is a binary vector space of
+dimension $q$. For every integer $l\ge1$ and every list of $l$ pairs, allowing repetitions, suppose
+\begin{equation}\label{condition}
+  \sum_i t_i=0 \quad\Longrightarrow\quad \wt\Big(\sum_i z_i\Big)\le l.
+\end{equation}
+Let $U$ be the nonempty set of first coordinates and assume that $U$ spans $T$.
+Write $B=q-\log |U|$.
+
+\begin{lemma}\label{sparse}
+For every $\epsilon>0$ there is a constant $C=C(\epsilon)$ and a linear
+map $F_0:T\to\F^g$ such that, after discarding at most
+$(1+\epsilon)B+C$ fixed coordinates of $\F^g$, all the vectors
+$z+F_0(t)$ for $(t,z)\in\mathcal Y$ have weight at most $C$ on the
+remaining coordinates.
+\end{lemma}
+
+\begin{proof}
+Fix an integer $k\ge3$, to be chosen large. First reserve a list of
+pairs whose first coordinates form an independent list $H$ such that,
+modulo $\spn H$, each vector of $T$ is a sum of at most $k$ members of
+the image of $U$. We can arrange that $h=|H|$ satisfies
+\begin{equation}\label{h}
+ h\le B/(1-\theta_k), \qquad
+ \theta_k=\sup_{a>k}\log(a+1)/a\longrightarrow 0.
+\end{equation}
+Indeed, start with the empty list and work in the quotient by the
+currently reserved first coordinates. If some vector has shortest
+expression of length $a>k$ in the image of $U$, its $a$ summands are
+independent. Within each coset of their span two members of that image
+differ in at most two of these coordinates. Otherwise the two members
+could replace more than two summands in the shortest expression.
+A subset of $\F^a$ of diameter at most two has at most $a+1$ elements
+for $a\ge3$. To see this, translate a point to zero. The two-element
+supports form a pairwise intersecting family, and each singleton lies
+in every two-element support. With zero or one pair the bound follows
+directly. With two or more pairs they lie in a star or form a triangle,
+which gives the bound as well. Choose original pairs lifting the $a$
+summands, add them to the reserved list and pass to the new quotient.
+The dimension drops by $a$ and the logarithm of the image size drops
+by at most $\log(a+1)$. Summing the decrease in dimension minus
+logarithmic size gives \eqref{h}.
+
+For each coset of $\spn H$ choose a fixed list of at most $k$ original
+pairs whose first coordinates sum to a representative of that coset.
+For $x\in T$ take this list and append the unique subset of the reserved
+pairs needed to make its first-coordinate sum equal to $x$.
+Write $c(x)\in\F^h$ for the indicator of this subset and $f(x)\in\F^g$
+for the second-coordinate sum of the entire list. If the reserved
+pairs are $(u_i,v_i)$ then
+\begin{equation}\label{shift}
+ f(x+u_i)=f(x)+v_i.
+\end{equation}
+
+\paragraph{A distribution on linear forms.}
+For each coordinate $j$ let $p_j(x)=(-1)^{f_j(x)}$. Choose a linear form
+$F_j\in T^*$ with probabilities
+\[
+ \Pr(F_j=\lambda)=\widehat p_j(\lambda)^2,\qquad
+ \widehat p_j(\lambda)=\E_{x\in T}p_j(x)(-1)^{\lambda(x)}.
+\]
+All averages on finite vector spaces are uniform. The characters form an
+orthonormal basis, so the probabilities sum to one. Expanding in this
+basis gives
+\[
+ \E_{F_j}(-1)^{F_j(t)}
+   =\E_{x\in T}p_j(x)p_j(x+t).
+\]
+By \eqref{shift}, every form of positive probability satisfies
+$F_j(u_i)=(v_i)_j$ for all reserved pairs. Take the coordinate choices
+independently to obtain a random linear map $F$.
+
+For a list of $s$ original pairs let $(t,z)$ denote their sum. Then
+\begin{align*}
+ \E_F\wt(z+F(t))
+   &=\E_x\wt(z+f(x)+f(x+t))\\
+   &\le s+2k+\E_x\wt(c(x)+c(x+t)).
+\end{align*}
+The equality follows coordinatewise from the character identity.
+For the inequality combine the original list and the two lists for
+$x,x+t$. Their first coordinates sum to zero. Cancel the reserved
+pairs common to the latter two lists before applying \eqref{condition}.
+
+Fix any list $A$ of $l$ original pairs and apply this inequality to a
+random sublist, retaining positions independently with probability $1/2$.
+Conditional on $F$, each coordinate of the error sum is one with
+probability $1/2$ if some listed pair has a nonzero error there,
+and otherwise it is zero. The first-coordinate sum $t$ is uniform
+on the span of the listed first coordinates, independently of $x$.
+Conditioned on the coset of this span containing $x$, the points
+$x,x+t$ are independent and uniform on the coset. Thus each coordinate
+of $c(x),c(x+t)$ differs with probability at most $1/2$. Doubling
+the averaged inequality gives
+\begin{equation}\label{union}
+ P(A):=\sum_{j=1}^g \Pr_{F_j}\big(\exists (t,z)\in A:
+                              F_j(t)\ne z_j\big)\le l+4k+h .
+\end{equation}
+
+\paragraph{Conditioning and fixing the forms.}
+Fix $L>1$ and $0<\delta<1$. Starting with the empty list, append
+a pair whenever it increases $P(A)$ by more than $L$. This stops,
+and by \eqref{union} the final list has length at most
+$(4k+h)/(L-1)$. Discard the coordinates for which the probability
+of success on the entire final list is less than $\delta$. There are
+at most
+\begin{equation}\label{dropped}
+ \frac{(4k+h)L}{(L-1)(1-\delta)}
+\end{equation}
+such coordinates. On each retained coordinate condition its form on
+success on the final list, and write $G$ for the resulting random map
+on the retained coordinates. In the rest of the proof of the lemma,
+restrict all second coordinates and $f$ to these coordinates.
+Every original pair satisfies
+\[
+ \E_G\wt(z+G(t))\le L/\delta=:A_0.
+\]
+Indeed, before conditioning the sum of probabilities of success on
+the list and failure on that pair is exactly the increment in $P$
+from appending it. All reserved pairs still have error zero. Hence
+$\E_G\wt(f(x)+G(x))\le kA_0$ for every $x$ by its chosen expression.
+Fix a realization $F_0$ with
+$\E_x\wt(f(x)+F_0(x))\le kA_0$. For any original pair $(t,z)$,
+linearity and the triangle inequality give
+\begin{align*}
+ \wt(z+F_0(t))&\le\E_G\wt(z+G(t))
+              +2\E_{G,x}\wt(G(x)+F_0(x))\\
+              &\le (4k+1)A_0.
+\end{align*}
+The factor two in the first inequality uses the points $x,x+t$
+with $x$ uniform. Extend $F_0$ by zeros on discarded coordinates.
+Taking $k,L$ sufficiently large and $\delta$ sufficiently small makes
+$L/((1-\theta_k)(L-1)(1-\delta))\le1+\epsilon$.
+Equations \eqref{h} and \eqref{dropped} prove the lemma.
+\end{proof}
+
+\section{From short relations to a cover by rows}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose on a subsequence that $d\le(5/2-\eta)n$ for some fixed
+$0<\eta<1/2$. Write $b=d-2n$. Remove duplicate rows and columns.
+Each side still has size at least $2^{n-o(n)}$. Indeed if $R,C$
+are the two sizes and $v$ is the value of the matrix game with
+the row player maximizing, then $Rv^n\ge1$ and $C(1-v)^n\ge1$.
+For the first inequality sample $n$ independent columns from a
+minimizing strategy. Each row hits all draws with probability at
+most $v^n$, and some row must hit them all. For the other inequality
+use a maximizing row strategy and common zeros. Thus $RC\ge4^n$,
+which gives the assertion.
+
+Factor the matrix as $x\cdot y$ with row and column labels spanning
+$\F^d$ on both sides. No odd number of at most $n$ column labels sums
+to zero, by applying a row hitting all of them.
+
+\paragraph{Encoding one side of the matrix.}
+If the column labels have an odd dependence, take one of minimum
+odd length $g>n$. Its labels form a circuit, since any proper
+nonempty even dependence could be removed. Let $T$ be a complement
+of their span. Encode each column by its projection $t\in T$ and the
+unique odd subset $z\in\F^g$ of the circuit representing its remaining
+component. Indeed the circuit has rank $g-1$ and the two representing
+subsets are complementary. Condition \eqref{condition} holds.
+When the $t_i$ sum to zero, the complement of the support of $\sum z_i$
+represents the sum of the listed columns. Together with the list
+this gives an odd dependence of length $l+g-\wt(\sum z_i)$ before
+cancelling repeated terms in pairs. Its length is at least $g$.
+
+If there is no odd dependence, some vector evaluates to one on all
+column labels, since assigning one to every label respects all
+dependencies. Write this vector as a shortest sum of $g$ row labels.
+Then $g>n$, since these rows hit all columns, and the summands are
+independent. Let $T$ be a complement to their span. Encode the row
+labels by the direct sum coordinates $(t,z)$, using these $g$ summands
+as the second basis. Now \eqref{condition} follows because a violation
+would permit replacing more than $l$ summands by the $l$ listed labels.
+In this case transpose and complement the matrix, preserving $S_n$ and
+putting the encoded part on the column side.
+
+In either case $q=\dim T$ satisfies $q+g\le d+1$ and $q\le n+b$.
+The encoded columns decode linearly into the original label space,
+and their first coordinate is recovered by projection onto $T$.
+In particular $U$ spans $T$. Each fiber of columns over $t$ has
+diameter at most two by \eqref{condition}, so it has at most
+$g+1=O(n)$ members by the diameter argument in Lemma~\ref{sparse}.
+Thus $\log|U|\ge n-o(n)$, $q\ge n-o(n)$ and
+$0\le B\le b+o(n)$.
+
+\paragraph{Covering the remaining columns by affine spans.}
+Apply Lemma~\ref{sparse} with $\epsilon=\eta/2$. Make the invertible
+linear change $(t,z)\mapsto(t,z+F_0(t))$, writing $z$ again for
+the new second coordinates. There is a set $J$ of at least
+$g-(1+\epsilon)B-O_\eta(1)$ coordinates on which every $z$ has
+weight at most a fixed integer $W\ge1$. Since $g>n$ and
+$b\le(1/2-\eta)n$, for all large $n$ we have
+\[
+ |J|\ge b+\eta n .
+\]
+Every row is still an affine function $c+x\cdot t+w\cdot z$.
+The coefficients $x$ span $T^*$ because the original forms spanned
+the dual of the original label space and the map decoding $(t,0)$
+after the change is injective, by projection onto $T$.
+
+Set $r=\max(\lceil\sqrt n\rceil,n-q)$, so $r=o(n)$ and
+$0\le n-r\le q$ for all large $n$. Select $n-r$ rows with independent
+first coefficients. Any unhit column satisfies $n-r$ affine equations
+whose coefficients on $t$ are independent. Set $a=b+r+2$.
+This is positive since $q\le n+b$ and $r\ge n-q$.
+Partition $J$ into groups of size at most $\lfloor\eta n/(2W)\rfloor$
+using a bounded number of groups, possible since $g=O(n)$. For every
+choice of at most $W$ groups, their complement in $J$ has at least
+$b+\eta n/2\ge a$ coordinates. Choose a block of $a$ coordinates
+in that complement. There are a bounded number of such blocks,
+at most $r$ for all sufficiently large $n$. Each column vanishes
+on at least one block, by taking the groups meeting its support on $J$.
+
+For each block, the unhit columns vanishing on that block lie in an
+affine space of dimension at most
+\[
+ q+g-(n-r)-a\le d+1-n+r-a=n-1 .
+\]
+Indeed the $a$ equations on second coordinates are independent of
+the earlier equations by their first coefficients. In each nonempty
+group of such columns choose an affine basis of at most $n$ actual
+columns. The $S_n$ property supplies one row hitting this basis and
+hence the entire group, since each row is affine. At most $n-r+r=n$
+rows now hit every column, a contradiction.
+\end{proof}
+
+\paragraph{Scope.}
+The argument concerns the binary rank of bipartite tournaments.
+It does not determine the asymptotic minimum order in the ordinary
+tournament problem.
+Indeed the zero-diagonal adjacency matrix of an ordinary tournament of order $M$ already has rank at least $(M-1)/2$ over $\F$ by adding its transpose.
+
+\paragraph{Disclosure.}
+OpenAI Codex (GPT-6) developed and wrote this argument under the submitter's direction. No independent human verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{prev} T. Montero Canete, \href{https://github.com/mocca95/erdos-902-variance/blob/3ef05242db5d83e10c4690912787c7809faa2af1/output/pdf/obstructions.pdf}{\emph{Obstructions to affine and cyclic constructions for Sch\"utte's tournament problem}}, Section 2 (2026).
+\bibitem{geelen} J. Geelen, \href{https://arxiv.org/abs/1401.5769}{\emph{A geometric version of the Andr\'asfai--Erd\H{o}s--S\'os theorem}} (2014).
+\bibitem{jeffries} J. Jeffries, \href{https://arxiv.org/abs/2604.08790}{\emph{Sch\"utte's property for sets of tournaments and an application to dice games}} (2026).
+\end{thebibliography}
+\end{document}

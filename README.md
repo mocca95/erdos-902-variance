@@ -1,8 +1,18 @@
 # Bounds and construction limits for Schütte’s tournament problem
 
-Tony Montero Canete · 26 December 2026 · **Partial results for [Erdős problem 902](https://erdosproblemaday.com/problem/902)**
+Tony Montero Canete · 27 December 2026 · **Partial results for [Erdős problem 902](https://erdosproblemaday.com/problem/902)**
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. The [unrestricted lower bound](output/pdf/cascade.pdf) on this page is still $(0.7755-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
+
+## Structural results for deterministic tournaments
+
+The following three notes concern the deterministic problem and its bipartite variant. Their proofs do not use numerical estimates from a program.
+
+* [A binary rank bound](output/pdf/rank.pdf) · [Source](rank.tex). In the bipartite problem, if both parts have at most $2^{n+o(n)}$ vertices then the incidence matrix has binary rank at least $(5/2-o(1))n$. This strengthens the rank estimate in the earlier [note on constructions](output/pdf/obstructions.pdf). The proof finds a linear change of coordinates using squared Fourier coefficients. It then covers the remaining columns by a small number of affine spans. The adjacency matrix of an ordinary tournament already has rank at least $(M-1)/2$.
+* [A distribution for every partition](output/pdf/equilibrium.pdf) · [Source](equilibrium.tex). Each partition into $m$ teams with $\ln(mM/2^n)=o(n)$ admits a distribution of high entropy whose conditional distributions on the teams have small mean squared bias against the same target law. As an application suppose each pair of teams uses its own total order to decide cross-team matches, with at most $d$ exceptions per vertex. If $m$ and $M/2^n$ are polynomial and $d\le 2^{(1-\gamma)n}$ for fixed $\gamma>0$, one team has size at least $(1-o(1))2^t f(n-t)$ for some $t=O(\log n)$. The paper gives the more general hypotheses.
+* [Sampling targets and common predecessors](output/pdf/strategy.pdf) · [Source](strategy.tex). If every $t$ targets have at least $m$ common predecessors, put $B=\ln(M/(m2^t))$. There is a target law with entropy deficit at most $B$ against which every vertex wins with probability at most $(1+B/t)/2$. The paper also bounds how frequently a target can leave almost all current predecessors in place, and gives expansion bounds for rare families of tuples. The two sampling laws in this note have different guarantees.
+
+Run `make structure` with Python 3.10+ for the [finite tests](structure.py) and compare the [output](structure.txt). These include three Paley tournaments, a twin-vertex variation, 3,418 interleavings of two teams with rational weights, and tests of the Fourier identities and union estimate. Only the entropy and logarithmic drift checks use floating point. Use `make structure-pdf` to rebuild these three PDFs.
 
 ## How much independent noise can a Schütte tournament tolerate?
 

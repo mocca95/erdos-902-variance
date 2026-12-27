@@ -1,0 +1,380 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Sampling targets and common predecessors\\in Sch\"utte's tournament problem}
+\author{Tony Montero Canete}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose every $t$ vertices of a tournament of order $M$ have at least
+$m$ common predecessors. Write $B=\log(M/(m2^t))$. We give a sampling
+law whose entropy deficit from uniform is at most $B$ and against
+which every vertex wins with probability at most $(1+B/t)/2$.
+Along one independent sample from this law we bound the total
+mean square deviation of successive predecessor ratios and the
+probability of a large set of targets beaten by nearly every remaining
+predecessor. A second law, invariant under uniform selection of a common
+predecessor, gives expansion bounds for families of tuples of arbitrarily
+small probability. The results are necessary conditions and leave open
+the order of growth in Erd\H{o}s problem 902.
+\end{abstract}
+
+\section{Setting}
+
+A vertex $y$ beats the members of its outneighbourhood $O_y$.
+Write $D(s)$ for the vertices beating every entry of a tuple $s$,
+with $D(\varnothing)=V$. Assume $M=|V|\ge t\ge1$ and
+$|D(s)|\ge m\ge1$ for every $t$-set. Padding allows repetitions
+and shorter tuples. In fact
+\begin{equation}\label{greedy}
+ |D(s)|\ge m2^{t-k}\qquad (|s|=k\le t).
+\end{equation}
+One can append a vertex of largest outdegree in the current predecessor
+set and retain at most half of that set. Iterate this operation.
+In particular $B=\log(M/(m2^t))\ge0$. Logs are natural.
+
+For Sch\"utte's problem \cite{erdos,jeffries}, the order is at least $n$ and every $n$ vertices
+have a common predecessor. For $n\ge2$ take $t=n-1$ and $m=n+1$.
+Indeed, if at most $n$ vertices beat an $(n-1)$-set, append a vertex
+beating all of those predecessors. The enlarged set has none.
+Thus $B=O(1)$ at order $O(n2^n)$ and $B=O(\log n)$ at order
+$O(n^2 2^n)$.
+
+Write $u$ for the uniform law on $V$, $\HH$ for entropy and $\KL$
+for relative entropy. Given a law $p$, sample $X_1,\ldots,X_t$
+independently from $p$. Set $S_k=(X_1,\ldots,X_k)$, $R_k=D(S_k)$,
+and $a_y=p(O_y)$. We use two choices of $p$. The first controls
+every $a_y$ and the second makes the law of a uniformly chosen
+predecessor equal to the sampling law.
+
+\section{Entropy and the tournament game}
+
+\begin{theorem}\label{minimax}
+There is a full support law $p$ on $V$ satisfying
+\begin{equation}\label{payoff}
+ \KL(p\Vert u)+2t\left(\max_y(a_y+p_y/2)-1/2\right)\le B .
+\end{equation}
+Both terms on the left are nonnegative.
+\end{theorem}
+\begin{proof}
+Let $A_{yx}=\ind_{y\to x}+\ind_{y=x}/2$. Antisymmetry gives
+$p^TAp=1/2$ for every $p$. For any law $\mu$ let
+$f_\mu(x)=(\mu^TA)_x$. Then $1-f_\mu(x)=\mu(O_x)+\mu_x/2$.
+Using $z\le e^{z-1}$ for $z\ge0$ and counting the expected number
+of common predecessors of $t$ independent samples from $\mu$ gives
+\[
+ \E_u e^{-2t(f_\mu-1/2)}
+ \ge \E_u [2(1-f_\mu)]^t\ge m2^t/M=e^{-B}.
+\]
+The negative logarithm of the left side equals
+\[
+ \min_p \big\{\KL(p\Vert u)+2t(\mu^TAp-1/2)\big\}.
+\]
+Indeed, subtracting this negative logarithm from the objective gives
+the divergence to the law proportional to $u_x e^{-2t f_\mu(x)}$.
+The objective is continuous, convex in $p$ and affine in $\mu$
+on finite simplexes. The minimax theorem exchanges the minimum
+and maximum. At a saddle point $p$ has full support by the displayed
+Gibbs formula for a best reply to the maximizing $\mu$.
+\end{proof}
+
+Set $b=B-\KL(p\Vert u)$, $c=1+b/t$ for the law of
+Theorem~\ref{minimax}. Then $0\le b\le B$ and $a_y\le c/2$.
+Paying half for a tie was only used in that theorem. From now on
+all wins are strict.
+
+\begin{corollary}\label{path}
+Put $U_k=2|R_{k+1}|/(c|R_k|)$ and $\phi(v)=v-1-\log v$. Then
+\[
+ \frac18\sum_{k=0}^{t-1}\E(U_k-1)^2
+ \le\sum_{k=0}^{t-1}\E\phi(U_k)
+ \le B+t\log c\le B+b .
+\]
+In particular, for any $h>1$ the expected number of indices $k$
+with $U_k\ge h$ is at most $(B+b)/\phi(h)$. The same bound holds
+for $U_k\le h$ when $0<h<1$.
+\end{corollary}
+\begin{proof}
+Each member of $R_k$ survives the next draw with probability at most
+$c/2$, so $\E(U_k\mid S_k)\le1$. The sum of $-\log U_k$ telescopes to
+$\log(M/|R_t|)+t\log(c/2)\le B+t\log c$. Finally
+$0<U_k\le2$, so $\phi''(v)=1/v^2\ge1/4$ on the relevant interval.
+\end{proof}
+
+\section{Targets beaten by almost all remaining predecessors}
+
+For a tuple $s$ of length $k$ put $d=t-k$ and define
+\[
+ Z_s=\sum_{y\in D(s)} a_y^d,\qquad
+ C_\delta(s)=\{x:|D(s)\setminus D(x)|\le\delta m\}
+ \quad(0\le\delta<1),
+\]
+with $a_y^0=1$ even at zero. In particular $C_0(s)$ consists of
+targets one can append without changing $D(s)$. The tolerance in
+$C_\delta(s)$ is a fraction of $m$, which may be much smaller than
+$|D(s)|$.
+
+\begin{theorem}\label{closure}
+For any sampling law $p$ and any $k<t$,
+\begin{equation}\label{moment}
+ Z_s\ge m\big[1+(1-\delta)p(C_\delta(s))\big]^d.
+\end{equation}
+For $p$ from Theorem~\ref{minimax} and $L>0$ this gives
+\[
+ \Pr\!\left\{\exists\,0\le k<t:\quad
+ (t-k)\log\big[1+(1-\delta)p(C_\delta(S_k))\big]\ge L\right\}
+ \le e^{B+b-L}.
+\]
+Thus when $B=o(t)$ a set $C_\delta(S_k)$ of fixed positive
+$p$-mass is exponentially unlikely anywhere up to level
+$(1-\varepsilon)t$, for fixed $\delta<1$ and $\varepsilon>0$.
+\end{theorem}
+
+A direct strengthening of the first assertion is
+\[
+ Z_s\ge m\big[(1+z)^d-\delta dz\big],\qquad z=p(C_\delta(s)).
+\]
+Indeed, if $j$ suffix draws lie in $C_\delta(s)$, omit them to leave at least $m2^j$ predecessors by \eqref{greedy}. Reinserting them loses at most $j\delta m$ by a union bound. Average over $j\sim\mathrm{Bin}(d,z)$. Comparing the binomial coefficients in the two polynomials in $z$ implies \eqref{moment}. We also give a balancing argument which will extend to losses proportional to the current size.
+
+\begin{lemma}\label{balance}
+For $R=D(s)$ and $d=t-k\ge1$ there is a law $\nu$ on $R$ such that
+$g(x)=\nu(D(x))$ satisfies, for every sampling law $p$,
+\[
+ (m/|R|)^{1/d}\le \ell:=\min_x g(x)\le 1/2,\qquad
+ \E_p g\le\ell(Z_s/m)^{1/d},\qquad
+ \max_y\nu_y\le 1/(2m).
+\]
+\end{lemma}
+\begin{proof}
+Minimize $F(\pi)=\sum_{y\in R}\pi(O_y)^d$ over laws $\pi$ on $V$.
+Sampling $d$ times gives $F(\pi)\ge m$. At a minimizer put
+$w_y=\pi(O_y)$, $H=\sum_{y\in R}w_y^{d-1}$ and
+$\nu_y=w_y^{d-1}/H$ on $R$. Directional derivatives toward each point
+mass give $g(x)\ge F(\pi)/H=\E_\pi g$, hence $\ell=F(\pi)/H$.
+Averaging over $x$ with law $\nu$ gives $\ell\le1/2$ by antisymmetry.
+Thus $H\ge2m$ and the atom bound follows. H\"older gives
+\[
+ H\le |R|^{1/d} F(\pi)^{1-1/d},\qquad
+ \sum_{y\in R}a_y w_y^{d-1}\le Z_s^{1/d}F(\pi)^{1-1/d}.
+\]
+For $d=1$ these are direct equalities. Dividing by $H$ and using
+$F(\pi)\ge m$ proves the other claims.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{closure}]
+On $C_\delta(s)$ the atom bound gives $g(x)\ge1-\delta/2$, so
+$g(x)-\ell\ge(1-\delta)\ell$. Integrating and using
+Lemma~\ref{balance} proves \eqref{moment}.
+Next $Z_{S_k}=\E(|R_t|\mid S_k)$ is a nonnegative martingale.
+At the law from Theorem~\ref{minimax},
+$Z_\varnothing\le M(c/2)^t\le m e^{B+b}$.
+The event in the theorem requires $Z_{S_k}\ge m e^L$ at some level.
+Stopping at the first such level, or at $t$ if none occurs, gives
+the claimed bound.
+\end{proof}
+
+\subsection{Allowing a fraction of the current predecessor set}
+
+For $R=D(s)$ and $d=t-|s|\ge1$, put
+\[
+ B_s=\log\frac{|R|}{m2^d},\qquad
+ C^*_\theta(s)=\{x:|R\setminus D(x)|\le\theta|R|\}.
+\]
+Write $h(v)=-v\log v-(1-v)\log(1-v)$ for binary entropy.
+The tolerance in the following bound depends on the local ratio
+$e^{B_s}$.
+
+\begin{corollary}\label{fraction}
+Fix $0<\tau<1/2$. For any sampling law $p$, if
+\[
+ 0<\theta\le \exp[-(B_s+h(\tau))/\tau],
+\]
+then
+\begin{equation}\label{fractionmoment}
+ Z_s\ge m\big[1+(1-2\tau)p(C^*_\theta(s))\big]^d.
+\end{equation}
+For instance, $\tau=1/3$ permits $\theta=(4/27)e^{-3B_s}$
+and gives coefficient $1/3$ inside the brackets.
+\end{corollary}
+\begin{proof}
+Use the law $\nu$ from the proof of Lemma~\ref{balance} and let $u_R$
+be uniform on $R$. When $d>1$ all $w_y$ on the support of $\nu$
+are positive. In the notation of that proof Jensen's inequality gives
+\[
+ \HH(\nu)=\log H-(d-1)\E_\nu\log w_y
+ \ge \log H-(d-1)\log\ell
+ =\log F(\pi)-d\log\ell .
+\]
+Here $\E_\nu w_y=\ell$. For $d=1$ the bound
+$\HH(\nu)\ge\log F(\pi)-d\log\ell$ is an equality since
+$\nu$ is uniform and $F(\pi)=|R|\ell$. Hence
+\[
+ \KL(\nu\Vert u_R)+\log(F(\pi)/m)-d\log(2\ell)\le B_s.
+\]
+The last two terms on the left are nonnegative.
+
+For $x\in C^*_\theta(s)$ let $E=R\setminus D(x)$, $v=\nu(E)$ and
+$z=u_R(E)\le\theta$. If $z=0$ then $v=0$. Otherwise data processing
+on membership in $E$ gives
+\[
+ B_s\ge\KL(\nu\Vert u_R)\ge
+ D_{\rm Ber}(v\Vert z)
+ =-h(v)-v\log z-(1-v)\log(1-z).
+\]
+We have $\theta<\tau$ since $h(\tau)>-\tau\log\tau$.
+For $v>\tau$ and $0<z\le\theta$ the binary divergence is strictly
+larger than $D_{\rm Ber}(\tau\Vert\theta)$, by monotonicity in
+both arguments on this range. But
+$D_{\rm Ber}(\tau\Vert\theta)\ge-h(\tau)-\tau\log\theta\ge B_s$.
+Thus $v\le\tau$. We get $g(x)\ge1-\tau$, so
+$g(x)-\ell\ge(1-2\tau)\ell$ throughout $C^*_\theta(s)$.
+Integrating and applying Lemma~\ref{balance} gives
+\eqref{fractionmoment}.
+\end{proof}
+
+The corollary can be used simultaneously at every level. For the law
+of Theorem~\ref{minimax}, choose $A,L>0$ and fix
+$\theta=\exp[-(A+h(\tau))/\tau]$. Then
+\[
+ \Pr\!\left\{\exists\,0\le k<t:\quad
+ (t-k)\log\big[1+(1-2\tau)p(C^*_\theta(S_k))\big]\ge L\right\}
+ \le e^{B+b-A}+e^{B+b-L}.
+\]
+Indeed $e^{B_{S_k}}/c^k$ is a nonnegative supermartingale starting
+at $e^B$, since the conditional expected value of $|R_{k+1}|$ is
+at most $c|R_k|/2$. As $c^k\le e^b$, the probability that any
+$B_{S_k}$ exceeds $A$ is at most $e^{B+b-A}$ by stopping at the first
+such level. Otherwise \eqref{fractionmoment} applies at every level,
+and the remaining event requires $Z_{S_k}\ge me^L$ for some $k$.
+The martingale bound of Theorem~\ref{closure} applies. In particular,
+if $B$ stays bounded, a fixed positive fraction of $|R_k|$ can be
+allowed at all levels outside an event of any prescribed constant
+probability by taking $A$ and $L$ large enough.
+
+\section{Uniform selection of a predecessor}
+
+Given the full tuple $X=S_t$, choose $Y$ uniformly in $D(X)$.
+Let $q$ denote its law. For $q_y>0$ let $p^{(y)}=p(\cdot\mid O_y)$,
+which is well defined since $a_y>0$ in this case.
+
+\begin{theorem}\label{identity}
+For any $p$,
+\begin{align*}
+ &\KL(q\Vert u)+\E\log(|R_t|/m)\\
+ &\qquad+\sum_{y:q_y>0}q_y
+ \KL\big(\Law(X\mid Y=y)\Vert (p^{(y)})^{\otimes t}\big)
+ =B+t\E_q\log(2a_Y).
+\end{align*}
+The right side is at most $B+b$ for $p$ from
+Theorem~\ref{minimax}. There also exists a law $p=q$, possibly with
+smaller support, for which it is at most $B$.
+\end{theorem}
+\begin{proof}
+On the support of $\Law(X\mid Y=y)$ its density relative to the product
+in the formula is $a_y^t/(q_y|R_t|)$. Taking logarithms and averaging
+gives the identity. For the first law use $2a_y\le c$. For the second,
+the map $p\mapsto q$ is continuous on the simplex, as is seen by summing
+over the finitely many tuples. Take a Brouwer fixed point. Then
+$2\E_q a_Y=1-\sum_y p_y^2\le1$ by antisymmetry, and Jensen's
+inequality applies.
+\end{proof}
+
+For example, at the fixed point the average divergence in the last
+term with $X$ replaced by its first $j$ entries and the product
+shortened accordingly is at most $jB/t$. Indeed, given $Y$ the
+coordinates are exchangeable. By the entropy chain rule their entropy
+per coordinate is nonincreasing with the length of the initial segment,
+whereas the mean log reference probability per coordinate is constant.
+
+\section{Families of rare tuples}
+
+Fix a prefix $s$ of length $k<t$ with positive probability, set
+$d=t-k$, and write $\rho_s=\Law(Y\mid S_k=s)$.
+For $1\le j\le d$ let $P_{s,j}$ be the channel sending $y$ to the
+law of the next $j$ entries given $S_k=s$ and $Y=y$.
+It suffices to define it on the support of $\rho_s$.
+
+\begin{theorem}\label{channel}
+For every law $\mu$ supported on the support of $\rho_s$,
+\[
+ \KL(\mu P_{s,j}\Vert p^{\otimes j})\le (j/d)\KL(\mu\Vert\rho_s).
+\]
+In particular, for $T\subseteq V$,
+\begin{equation}\label{forward}
+ p^{\otimes j}\left(\bigcup_{y\in T}O_y^j\right)
+ \ge \rho_s(T)^{j/d}.
+\end{equation}
+Conversely let $\mathcal A\subseteq V^j$ be any family of ordered
+tuples, $z=p^{\otimes j}(\mathcal A)$ and
+$D(\mathcal A)=\bigcup_{a\in\mathcal A}D(a)$. Then
+\begin{equation}\label{reverse}
+ \rho_s(D(\mathcal A))\ge1-(1-z)^{d/j}.
+\end{equation}
+At the fixed point of Theorem~\ref{identity}, $\rho_\varnothing=p$.
+For the law of Theorem~\ref{minimax}, every prefix satisfies
+\begin{equation}\label{card}
+ \frac{|D(s)\cap D(\mathcal A)|}{M}
+ \ge e^{-B}2^{-k} c^{-d}\big[1-(1-z)^{d/j}\big].
+\end{equation}
+\end{theorem}
+\begin{proof}
+Data processing gives the divergence bound at $j=d$ since
+$\rho_s P_{s,d}=p^{\otimes d}$. The suffix is exchangeable even when
+the input law is changed to $\mu$, so the entropy argument following
+Theorem~\ref{identity} gives the factor $j/d$.
+Condition $\rho_s$ on $T$ when $\rho_s(T)>0$. The output is supported
+on the union in \eqref{forward}. The divergence to a reference measure
+is at least minus the log of its mass on any set supporting the first
+law. This proves \eqref{forward}.
+
+For the converse apply \eqref{forward} to $T=V\setminus D(\mathcal A)$. The union in that inequality is disjoint from $\mathcal A$, giving
+$(1-\rho_s(D(\mathcal A)))^{j/d}\le1-z$.
+
+Finally, $\rho_s$ is supported on $D(s)$ and
+$\rho_s(y)\le a_y^d/m$ since all suffix draws must be beaten and
+the uniform choice assigns mass at most $1/m$. For the first sampling
+law this is at most $(c/2)^d/m$, which proves \eqref{card}.
+\end{proof}
+
+If $dz/j\to0$ and $z>0$, the bracket in \eqref{card} is asymptotic
+to $dz/j$, even for exponentially small $z$. A larger factor can
+hold for families with few overlapping occurrences. Suppose
+$\mathcal A$ is invariant under permutations of its coordinates.
+Put $N=\binom dj$, and let $z_i$ be the probability that two
+$j$-subtuples sharing $i$ positions both belong to $\mathcal A$.
+Put $b_i=\binom ji\binom{d-j}{j-i}$ and omit terms with $b_i=0$.
+Then for $z>0$,
+\[
+ \rho_s(D(\mathcal A))\ge \frac{N z^2}{\sum_{i=0}^j b_i z_i}.
+\]
+Indeed the count of occurrences has first moment $Nz$ and second
+moment $N\sum_i b_i z_i$, so Cauchy--Schwarz applies.
+If $\sum_{i<j} b_i z_i=o(z)$ this gives $(1-o(1))Nz$.
+
+\paragraph{Scope.}
+The family estimates constrain tuples whose possible predecessors
+are all confined to the same small set. They do not show that such
+a family must occur. The estimates along a random path also allow
+near-halving at most levels with a bounded total loss. These arguments
+do not establish that $M/(n2^n)$ must diverge in Sch\"utte's problem.
+OpenAI Codex (GPT-6) developed and drafted this argument under the
+submitter's direction.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P. Erd\H{o}s, \emph{On a problem in graph theory} (1963).
+\bibitem{jeffries} J. Jeffries,
+\href{https://arxiv.org/abs/2604.08790}{\emph{Sch\"utte's property for sets of
+tournaments and an application to dice games}} (2026).
+\end{thebibliography}
+\end{document}

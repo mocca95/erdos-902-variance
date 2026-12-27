@@ -1,0 +1,13 @@
+Paley 7: minima [3, 1], 7 paths, drift 0.0112935, log size gain 0.0000000, conditional KL 0.0000000
+Paley 19: minima [9, 4, 1], 361 paths, drift 0.0239066, log size gain 0.0426805, conditional KL 0.0210353
+Paley 67: minima [33, 16, 6, 1], 300763 paths, drift 0.0244132, log size gain 0.2643023, conditional KL 0.0240757
+Paley 67 with twin, prefix (67,): closure sizes [1, 2, 2], moment 17/2
+Cross-team orders: 3418 exact nonuniform paths and the 1/8 margin
+Unit labels: 120 non-vacuous union tests, greedy length 1, expected union 21/8
+Binary circuit q=3: 16 subfamilies, 0 reserved, 8 error masks
+Binary circuit q=4: 32 subfamilies, 0 reserved, 16 error masks
+Binary circuit q=5: 64 subfamilies, 0 reserved, 22 error masks
+Binary circuit q=6: 128 subfamilies, 0 reserved, 64 error masks
+Binary circuit q=7: 256 subfamilies, 4 reserved, 8 error masks
+Binary circuit q=8: 512 subfamilies, 4 reserved, 16 error masks
+Binary circuit q=9: 1024 subfamilies, 4 reserved, 22 error masks

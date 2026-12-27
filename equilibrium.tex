@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\D}{\mathsf D}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A distribution for every partition of a Sch\"utte tournament}
+\author{Tony Montero Canete}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $f(n)$ denote the least order $M\ge n$ of a tournament in which every $n$ targets have a common predecessor. Given a partition into $m$ teams with $b=\ln(mM/2^n)=o(n)$, we construct a mixed strategy of entropy at least $\ln M-O(b)$ for which the conditional strategies on the teams have mean squared bias $O(b/n)$ against a common random target. As an application suppose the cross-team results follow a separate total order for each pair of teams, with at most $d$ exceptional edges incident to each vertex. If $b=o(n)$, $H=\ln(M/(d+1))\to\infty$ and $H\ge512b$, one team has at least $(1-o(1))2^t f(n-t)$ players and itself has the required property at $n-t$, for some $t=O(\ln(mn)+n/H)=o(n)$. This allows exponentially many exceptions per player. Internal tournaments are arbitrary.
+\end{abstract}
+
+A tournament of order at least $n$ has property $S_n$ if every $n$ targets have a common predecessor, a player who beats them all. Erd\H{o}s problem 902 asks for the growth of $f(n)$ \cite{erdos,jeffries}. Smaller target sets can be padded to size $n$. After any list of $r<n$ targets, allowing repeats, the common predecessors induce an $S_{n-r}$ tournament. Indeed, one may append any $n-r$ more targets to the list. If there were fewer than $n-r$ predecessors, appending all of them would give a contradiction. Taking $r=1$ and a vertex of in-degree at most $(M-1)/2$ shows $f(s)\ge 2f(s-1)+1$ for $s\ge2$. Hence $f(s)\ge2^{s+1}-1$ for $s\ge1$.
+
+\section{An equilibrium for an arbitrary partition}
+Let $T_1,\ldots,T_m$ be any partition of the $M$ vertices into nonempty teams, $M_i=|T_i|$, and let $A(x,y)$ be the indicator that $x$ beats $y$, with $A(x,x)=0$. Write $p=\sum_i w_i q_i$ for a probability distribution with team weights $w_i$ and probability distributions $q_i$ supported on $T_i$. Specify $q_i$ even when $w_i=0$. Let $u$ be uniform on all vertices and $u_i$ uniform on $T_i$. All logarithms are natural. Define
+\[
+ U_i(y)=\sum_{x\in T_i} q_i(x)A(x,y),\quad
+ \mu_i=\E_p U_i,\quad D_i=\E_p\frac{U_i}{1+U_i},\quad
+ R_x=\E_{y\sim p}\frac{A(x,y)}{1+U_i(y)}\quad(x\in T_i).
+\]
+In particular $D_i=\sum_x q_i(x)R_x$. Set $s=8n$. Fix any numbers $0\le c_i\le \ln(M/M_i)$, used to penalize small teams. Put
+\[
+ v_i=\left(\frac1{M_i}\sum_{x\in T_i}R_x^s\right)^{1/s},\qquad
+ L_i=e^{-c_i/s}(1+\mu_i)v_i,\qquad L=\max_i L_i .
+\]
+
+\begin{theorem}\label{main}
+Suppose the tournament has $S_n$, $n\ge2$. There are $w$ and $q_i$ as above such that, writing $\delta=1/2-L$,
+\begin{align}
+ 0\le 2\delta\le\ln(1/(2L))&\le\frac{1}{r}\ln\frac{m^{1+r/s}M}{2^r f(n-r)}\qquad(1\le r<n),\label{delta}\\
+ \sum_i w_i\E_p(U_i-1/2)^2&\le 6\delta,\qquad
+ \sum_i w_i[\D(q_i\Vert u_i)+c_i]\le s\ln(1/(2L)),\label{deficits}\\
+ \E_{y\sim p} A(x,y)&\le (2/3)M^{1/s}\qquad(x\text{ arbitrary}).\label{win}
+\end{align}
+For the probability law $p^{(i)}(y)=p(y)/[(1+U_i(y))(1-D_i)]$, the expected number of common predecessors in $T_i$ of $t$ independent targets sampled from $p^{(i)}$ is at most $M_i2^{-t}\exp(tc_i/s)$ for each $1\le t\le s$.
+\end{theorem}
+
+\begin{proof}
+On the product of the probability simplices of $w$ and all $q_i$, form the following correspondence. Given the present point, compute the quantities above. Allow any new $w$ supported on indices attaining $L$. For each new $q_i$ take the distribution proportional to $R_x^s$ in $T_i$, allowing any law there if all these numbers vanish. The sets of allowed outputs are nonempty, compact and convex. The graph is closed by continuity, including at a vanishing denominator. Kakutani's fixed point theorem gives a fixed point. At this point $L>0$, since every vertex has a predecessor. For $v_i>0$, Jensen's inequality gives
+\[
+ \D(q_i\Vert u_i)=s\sum_{q_i(x)>0} q_i(x)\ln(R_x/v_i)
+ \le s\ln(D_i/v_i).
+\]
+In particular $v_i\le D_i$, also true in the zero case. We have
+\[
+ a_i:=\mu_i-L_i
+ =\E_p\frac{(U_i-\mu_i)^2}{(1+\mu_i)(1+U_i)}
+ +(1+\mu_i)(D_i-e^{-c_i/s}v_i).
+\]
+This follows by subtracting $(\mu_i-U_i)/(1+\mu_i)$ from $(\mu_i-U_i)/(1+U_i)$ inside the expectation. Thus $a_i\ge\operatorname{Var}_p(U_i)/4$. Antisymmetry yields
+\[
+ L=\sum_i w_i(\mu_i-a_i)=\frac{1-\|p\|_2^2}{2}-\sum_i w_i a_i.
+\]
+For active teams $\mu_i-1/2=a_i-\delta$ with $0\le a_i\le1$. This gives the squared bias bound by summing $4a_i+(a_i-\delta)^2\le5a_i+\delta^2$. For the entropy bound, Jensen's inequality and $\sum w_i\mu_i\le1/2$ give
+\[
+ \sum_i w_i\big[\D(q_i\Vert u_i)+c_i\big]
+ \le s\sum_{w_i>0} w_i\ln\frac{(1+\mu_i)D_i}{L}
+ \le s\ln\frac{1/2}{L}.
+\]
+For every team, active or otherwise,
+\[
+ e^{-c_i/s}v_i\le\frac{\min(\mu_i,1/2)}{1+\mu_i}\le\frac13
+\]
+since $(1+\mu_i)D_i\le\mu_i$. Thus $\E_p A(x,y)\le 2R_x\le 2M_i^{1/s}v_i\le (2/3)M^{1/s}$ for $x\in T_i$. Also $1-D_i=\E_p[1/(1+U_i)]\ge1/(1+\mu_i)$ by Jensen. The expected count for the tilted law is
+\[
+ \sum_{x\in T_i}\left(\frac{R_x}{1-D_i}\right)^t
+ \le M_i\left(\frac{v_i}{1-D_i}\right)^t
+ \le M_i (e^{c_i/s}L_i)^t,
+\]
+by the power mean inequality.
+
+Finally draw $r$ independent targets $Y_1,\ldots,Y_r$ from $p$. Let $N_i$ count their common predecessors in $T_i$, and set $Z_i=\prod_{j=1}^r(1+U_i(Y_j))$. We have
+\[
+ \E(N_i/Z_i)=\sum_{x\in T_i}R_x^r\le M_i v_i^r,
+ \qquad \E Z_i=(1+\mu_i)^r.
+\]
+By Cauchy--Schwarz, $\E\sqrt{N_i}\le\sqrt{M_i}\,(e^{c_i/s}L)^{r/2}$. Every list leaves at least $f(n-r)$ predecessors, so
+\[
+ \sqrt{f(n-r)}\le \sum_i\E\sqrt{N_i}
+ \le L^{r/2} M^{r/(2s)}\sum_i M_i^{(1-r/s)/2}
+ \le L^{r/2} M^{1/2} m^{(1+r/s)/2}
+\]
+by concavity. This proves \eqref{delta}.
+\end{proof}
+
+Taking $c_i=\ln(M/M_i)$ for all $i$ and $r=n-1$ gives the assertion about entropy in the abstract. Indeed,
+\[
+ \D(p\Vert u)=\sum_{w_i>0}w_i[\D(q_i\Vert u_i)+c_i+\ln w_i]\le s\ln(1/(2L)).
+\]
+As usual $\D$ denotes relative entropy, with zero summands omitted. In particular $\D(p\Vert u)$ is the deficit from entropy $\ln M$.
+
+\section{Orders with exceptions}
+Suppose for each unordered pair of distinct teams there is a total order on their union. In the prescribed comparison, the earlier player wins. The orders for different pairs need not agree. For example, each player could make a real bid against each other team, with a fixed ordering to break ties. Call a cross-team edge exceptional if its actual outcome differs from the prescribed one. Assume every vertex is incident with at most $d$ exceptional edges in total, $0\le d<M$. Write $A_0$ for the prescribed comparisons, retaining the actual internal outcomes.
+\begin{lemma}\label{chain}
+For any $p=\sum w_iq_i$, write $U_i^0(y)=\sum_{x\in T_i}q_i(x)A_0(x,y)$ and let $\rho$ be the probability of an exceptional edge between two independent $p$ draws. Then
+\[
+ \frac{1-\sum_i w_i^2}{12}
+ \le \sum_i w_i\E_p(U_i^0-1/2)^2
+ \le \sum_i w_i\E_p(U_i-1/2)^2+\rho .
+\]
+\end{lemma}
+\begin{proof}
+In the order of $T_i\cup T_j$, let $u,v$ be the running masses of $q_i,q_j$. They trace a horizontal and vertical path from $(0,0)$ to $(1,1)$, with each step of length the corresponding vertex mass. The contributions in the two directions before multiplying by $w_iw_j$ are
+\[
+ \begin{aligned}
+ &\E_{q_j}(U_i^0-1/2)^2+\E_{q_i}(U_j^0-1/2)^2\\
+ &\qquad=\int (u-1/2)^2\,dv+(v-1/2)^2\,du
+ =\frac16+\frac12\int(u-v)^2\,d(u+v).
+ \end{aligned}
+\]
+For the last equality subtract the integral with $du,dv$ interchanged and integrate $-(u+v-1)\,d((u-v)^2)/2$ by parts. Summing over unordered pairs gives the lower bound. For the upper bound use that $(z-1/2)^2$ is $1$-Lipschitz on $[0,1]$. The change is at most the probability $\rho$ of an exceptional edge between two independent $p$ draws.
+\end{proof}
+
+\begin{theorem}\label{bid}
+Assume $S_n$ and the preceding orders with at most $d$ exceptions per vertex. Let
+\[
+ b=\ln(mM/2^n),\qquad H=\ln(M/(d+1)).
+\]
+If $b=o(n)$, $H\to\infty$ and $H\ge 512b$ eventually, put $t=\lceil256(\ln(mn)+n/H)\rceil=o(n)$. Then for all sufficiently large $n$ one team $T_i$ induces an $S_{n-t}$ tournament and satisfies $M_i\ge(1-o(1))2^t f(n-t)$.
+\end{theorem}
+
+\begin{proof}
+Call a team small if $M_j<M e^{-H/3}$. Apply Theorem~\ref{main} with $c_j=\ln(M/M_j)$ for small teams and $c_j=0$ otherwise. Taking $r=n-1$ in \eqref{delta} and using \eqref{deficits} gives $\delta=O(b/n)=o(1)$ and, for large $n$,
+\[
+ \sum_j w_j[\D(q_j\Vert u_j)+c_j]\le 9nb/(n-1)\le 10b.
+\]
+Let $B$ be the union of the small teams and the vertices $x$ of other teams for which $q_j(x)>e^{H/3}/M_j$. Write $\alpha=p(B)$. For a team that is not small, $u_j(B)\le e^{-H/3}$, so relative entropy applied to $B,B^c$ gives
+$\D(q_j\Vert u_j)\ge q_j(B) H/3-\ln 2$.
+For small teams $c_j>H/3$. Consequently
+\[
+ \alpha\le 3(10b+\ln 2)/H\le36b/H\le9/128 ,
+\]
+where $\ln2\le2b$ by the elementary bound on $M$. Outside $B$ we have $p(x)\le e^{2H/3}/M$. For any fixed vertex the total $p$-mass of its exceptional neighbors outside $B$ is at most $d e^{2H/3}/M\le e^{-H/3}$. Hence $\rho\le\alpha^2+2e^{-H/3}$, by separating the case of two endpoints in $B$. Choose $i$ attaining the largest weight. By Lemma~\ref{chain},
+\[
+ w_i\ge \sum_j w_j^2\ge 1-12\alpha^2-o(1).
+\]
+In particular $T_i$ is not small, so $c_i=0$.
+
+For each $j\ne i$ let $x_j$ be the first member of $T_j$ in the order for $T_i\cup T_j$. Let $G_j$ consist of the vertices of $T_i\setminus B$ preceding $x_j$ in that order. Each would beat every member of $T_j$ in the prescribed comparisons. Since $\ln M=n\ln 2+o(n)$, \eqref{win} gives
+\[
+ p(G_j)\ge w_i-\alpha-(2/3)M^{1/(8n)}-e^{-H/3}\ge 1/8
+\]
+eventually, using $1-12(9/128)^2-9/128-(2/3)2^{1/8}>1/8$. The law $p^{(i)}$ is between $p/2$ and $2p$ pointwise. Under this law each $G_j$ has mass at least $1/16$, and each vertex of $T_j$ beats at most mass $2e^{-H/3}$ within $G_j$.
+
+Take $t$ independent targets from $p^{(i)}$. The probability that some $G_j$ occurs fewer than $t/32$ times is at most $m e^{-t/128}=o(1)$ by Chernoff's inequality. The probability that some exterior vertex beats all targets while its $G_j$ occurs at least that often is at most
+\[
+ M 2^t(2e^{-H/3})^{\lceil t/32\rceil}=o(1)
+\]
+by choosing the positions of those hits and using independence. Indeed $tH\ge256n$ and $t=o(n)$. Hence with probability $1-o(1)$ the common predecessors form an $S_{n-t}$ subtournament of $T_i$. Any tournament containing such a subtournament need not itself have the property. Here any extra $n-t$ targets anywhere in $T_i$ can be appended to the sampled list, and a predecessor of the extended list must still lie in $T_i$. Thus $T_i$ has $S_{n-t}$. The expected number of common predecessors in $T_i$ is at least $(1-o(1))f(n-t)$ and at most $M_i2^{-t}$ by Theorem~\ref{main}. This proves the assertion.
+\end{proof}
+
+For instance, take $m$ and $M/2^n$ at most polynomial and $d\le 2^{(1-\gamma)n}$ for fixed $\gamma>0$. Any lower bound $f(k)\ge(c-o(1))k2^k$ then gives $\max_i M_i\ge(c-o(1))n2^n$. For example $c=1/2$ follows by noting that any $k-1$ targets have at least $k+1$ predecessors, as otherwise one extra target beating all the predecessors would eliminate them. One can halve the current number at every step by targeting a vertex of maximum outdegree among the predecessors. Thus such comparisons cannot work with $O(2^n)$ players on each of polynomially many teams. The general growth problem remains open.
+
+\paragraph{Disclosure.}
+OpenAI Codex (GPT-6) developed and wrote this argument under the submitter's direction. No independent human verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P. Erd\H{o}s, \emph{On a problem in graph theory}, Math. Gaz. 47 (1963), 220--223.
+\bibitem{jeffries} J. Jeffries, \href{https://arxiv.org/abs/2604.08790}{\emph{Sch\"utte's property for sets of tournaments and an application to dice games}} (2026).
+\end{thebibliography}
+\end{document}
