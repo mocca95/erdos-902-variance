@@ -33,6 +33,8 @@ For bipartite tournaments with both parts of size $2^{n+o(n)}$ and the property 
 
 [Higher powers on common predecessors](powers.md) gives a conditional route to a lower bound of order $n^2 2^n$. It would suffice to approximate certain products of the winning indicators in mean square at each of a range of lengths. The approximation step remains open. Run `make powers` for [the Gram matrix and Paley checks](powers.txt).
 
+A [nested construction](chain.md) has unique, nested minimizing sets of $n-r$ targets over a long interval of lengths. Their numbers of common predecessors are asymptotic to $(\ln 2)nr2^r$ as $r$ grows there. Both main approximation errors above can stay near one. With a shorter interval one may also prescribe [many private sets](chainprivate.md), up to $\lfloor 2^{n/2}/n^{20}\rfloor$ at each player. Every single deletion then destroys the property, even though the order exceeds the minimum. Run `make chain` for the [finite checks](chain.txt).
+
 ## Reversing one edge per uncovered set
 
 [The local lemma bound](simultaneous.md) · [Repair using short lists](repair.md) · [A limit of both rules](preservation.md) · [Private sets on individual arcs](arclimit.md)
@@ -54,7 +56,15 @@ Use `make repair simultaneous` for the two finite tests. [The second program](si
 
 ## Restrictions at minimum order
 
-[Simultaneous compression](compression.md) gives a stronger count at many cutoffs. Let $B_r$ be the number of $n$-sets with at most $r$ common predecessors. In any minimum tournament of order $M$, for any $h$ tending to infinity with at most polynomial growth,
+For a set of indices $n$ of natural density one, every minimum tournament satisfies the following [bound from thinning](thinning.md) on the number $B_k$ of $n$-sets with at most $k$ common predecessors.
+
+$$
+ \ln B_{\lfloor n^2/\ln n\rfloor}\ge n^{2-\ln 2-o(1)}.
+$$
+
+Almost every player is a common predecessor of at least $\exp(n^{2-\ln 2-o(1)})$ such sets. The proof removes players independently from a common predecessor set and restores one member of each missed set. It uses the minimum orders at shorter lengths. Run `make thinning` for the [enumeration](thinning.txt).
+
+[Simultaneous compression](compression.md) gives a bound for all sufficiently large indices. Let $B_r$ be the number of $n$-sets with at most $r$ common predecessors. In any minimum tournament of order $M$, for any $h$ tending to infinity with at most polynomial growth,
 
 $$
  B_{hn}\ge 2^{-24}Mh\frac{2^{\sqrt{\log_2 h}}}{\sqrt{\log_2 h}}.

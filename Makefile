@@ -1,5 +1,5 @@
 .PHONY: all check audit examples paper
-all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions profiles subsets deletion branches antidiagonal last repair simultaneous merge lines support distance dense strata order parallel powers phase
+all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions profiles subsets deletion branches antidiagonal last repair simultaneous merge lines support distance dense strata order parallel powers phase chain thinning
 
 check:
 	@mkdir -p tmp
@@ -223,3 +223,14 @@ phase:
 	@mkdir -p tmp
 	python3 phase.py > tmp/phase.txt
 	diff -u phase.txt tmp/phase.txt
+
+.PHONY: chain thinning
+chain:
+	@mkdir -p tmp
+	python3 chain.py > tmp/chain.txt
+	diff -u chain.txt tmp/chain.txt
+
+thinning:
+	@mkdir -p tmp
+	python3 thinning.py > tmp/thinning.txt
+	diff -u thinning.txt tmp/thinning.txt

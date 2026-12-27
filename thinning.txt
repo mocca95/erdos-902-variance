@@ -1,0 +1,3 @@
+M n s 7 2 1 split tests 21 retained subsets 56 hitting sets 7 checks each of (4) and (6) 63 maximal unions 21
+M n s 19 3 1 split tests 684 retained subsets 9728 hitting sets 19 checks each of (4) and (6) 513 maximal unions 171
+M n s 19 3 2 split tests 684 retained subsets 2736 hitting sets 513 checks each of (4) and (6) 2052 maximal unions 1197

@@ -1,0 +1,9 @@
+template 4 3 18 vertices, tests by case 3213 16 2 695 121 total 4047
+template 5 3 24 vertices, tests by case 53636 21 2 1560 211 total 55430
+template 5 4 26 vertices, tests by case 68405 23 3 11154 4096 total 83681
+profile linear n 64 b 40 plateaus 0 ordered levels 741
+profile staircase n 64 b 40 plateaus 12 ordered levels 741
+profile linear n 256 b 224 plateaus 0 ordered levels 24753
+profile staircase n 256 b 224 plateaus 106 ordered levels 24753
+profile linear n 1024 b 984 plateaus 0 ordered levels 482653
+profile staircase n 1024 b 984 plateaus 600 ordered levels 482653
