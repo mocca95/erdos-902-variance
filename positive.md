@@ -2,7 +2,7 @@
 
 Tony Montero Canete · 27 December 2026 · [Erdős problem 902](https://erdosproblemaday.com/problem/902)
 
-This rules out the sufficient condition at the end of [the two-step analysis](twosteps.md). The general two-step question and the order of growth of Schütte tournaments remain open.
+This rules out the sufficient condition at the end of [the two-step analysis](twosteps.md). The [subsequent two-step theorem](two.md) uses the channel comparison below. The order of growth of Schütte tournaments remains open.
 
 ## Statement
 

@@ -2,6 +2,8 @@
 
 Tony Montero Canete · 27 December 2026 · [Erdős problem 902](https://erdosproblemaday.com/problem/902)
 
+**Update.** The [two-step theorem](two.md) strengthens the three-step result and uses this note as a lemma.
+
 The [two-target theorem](output/pdf/depthtwo.pdf) realizes an extremal set of common predecessors in an ordinary tournament. We ask whether responses to queries inside such sets can keep producing sets of the same size when there are three targets left.
 
 Let $L=\ln 2$, $F(x)=x\ln x-(x-1)\ln(x-1)$ for $x\ge1$ with $0\ln 0=0$, and let $a$ be the unique solution in $(2,2.6)$ of

@@ -114,3 +114,5 @@ transitions:
 	diff -u twotest.txt tmp/twotest.txt
 	python3 positive.py > tmp/positive.txt
 	diff -u positive.txt tmp/positive.txt
+	python3 two.py > tmp/two.txt
+	diff -u two.txt tmp/two.txt

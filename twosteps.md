@@ -2,6 +2,8 @@
 
 Tony Montero Canete · 27 December 2026 · [Erdős problem 902](https://erdosproblemaday.com/problem/902)
 
+**Update.** The [two-step theorem](two.md) strengthens the three-step result and uses this note as a lemma.
+
 Use the notation of the [three-step note](escape.md), but assume only a two-step path $A\to B\to C$, with $A$ fixed, queries $U\subseteq A$ and $V\subseteq B$ and deterministic responses as in the note. On a hypothetical diagonal sequence $|A|,|B|=(a+o(1))n$, $|C|\le(a+o(1))n$, and $I(B;C)=o(n)$. The second query is drawn afresh given $B$, so the joint law of $U,V$ given $B,C$ factors as the law of $U$ given $B$ times the law of $V$ given $B,C$. All conditional error bounds below are in expectation over the conditioning variables. Here $d=1/a$, $b=1/(a-1)$ and $d=b(1-d)$.
 
 ## A property of the second output on the first input

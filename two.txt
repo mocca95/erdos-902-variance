@@ -1,0 +1,14 @@
+r 0 margin floor in millionths 0
+r 1 margin floor in millionths 518
+r 2 margin floor in millionths 254155
+r 3 margin floor in millionths 166652
+r 4 margin floor in millionths 161156
+r 5 margin floor in millionths 103778
+r 6 margin floor in millionths 27811
+r 7 margin floor in millionths 52796
+r 8 margin floor in millionths 4089
+r 9 margin floor in millionths 156667
+r 10 margin floor in millionths 330145
+Inequality (9) checked also at 11 and by increments thereafter
+Final upper bound in millionths, rounded up 994502
+Ground set 29n bound in millionths, rounded up 998418
