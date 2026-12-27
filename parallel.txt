@@ -1,0 +1,7 @@
+Linearity functions: 276
+h = 2 maps = 64 restricted fourth sum = 709/256 original = 89/64
+h = 3 maps = 512 restricted fourth sum = 9003/4096 original = 89/64
+h = 4 maps = 4096 restricted fourth sum = 59753/32768 original = 89/64
+h = 2 maps = 64 restricted fourth sum = 147/32 original = 209/64
+h = 3 maps = 512 restricted fourth sum = 18109/4096 original = 209/64
+h = 4 maps = 4096 restricted fourth sum = 130515/32768 original = 209/64

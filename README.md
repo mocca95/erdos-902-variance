@@ -21,6 +21,16 @@ The [spectral estimates](channels.md) give a single probability distribution con
 
 The [successive intersection bound](splits.md) extends the [affine team argument](teams.tex) to certain nonbinary comparisons. It rules out $O(n)$ teams when every nontrivial restriction of a sufficiently large surviving team leaves between $1/2-o(1)$ and $1-\kappa$ of its players, under the size and blocking hypotheses in the note.
 
+## Binary rank of changes from a total order
+
+[Order and rank](order.md) · [Strict gap](strict.md) · [Parallel translates](parallel.md) · [Skew lifts](singer.md)
+
+Start with any total order. Record a symmetric one for each game that must be reversed to obtain the tournament. The binary rank of that matrix, with **any** diagonal, is at least $(3/2+\epsilon)n$ for every $S_n$ tournament and all sufficiently large $n$, for an absolute $\epsilon>0$. No effective value for the gap is claimed. The proof uses the polynomial Freiman–Ruzsa theorem and a joint bound on the number of columns needed to express a list of linear combinations. The rank can be much larger than $n$ in a general tournament.
+
+For bipartite tournaments with both parts of size $2^{n+o(n)}$ and the property in both directions, covering the columns by translates of a common binary subspace of dimension at most $n+o(n)$ takes exponentially many translates. The note also gives an order bound for ordinary tournaments under a common linear coefficient condition between teams. Run `make order parallel` for the [order tests](order.txt) and the [Fourier checks](parallel.txt).
+
+[Higher powers on common predecessors](powers.md) gives a conditional route to a lower bound of order $n^2 2^n$. It would suffice to approximate certain products of the winning indicators in mean square at each of a range of lengths. The approximation step remains open. Run `make powers` for [the Gram matrix and Paley checks](powers.txt).
+
 ## Reversing one edge per uncovered set
 
 [The local lemma bound](simultaneous.md) · [Repair using short lists](repair.md) · [A limit of both rules](preservation.md) · [Private sets on individual arcs](arclimit.md)

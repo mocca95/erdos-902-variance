@@ -1,0 +1,3 @@
+affine spaces checked 29210 tight linear lists 40
+joint span and fibre checks 540
+ordered symmetric matrices 33864 witnesses requiring external tests 807

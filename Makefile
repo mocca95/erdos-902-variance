@@ -1,5 +1,5 @@
 .PHONY: all check audit examples paper
-all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions profiles subsets deletion branches antidiagonal last repair simultaneous merge lines support distance dense strata
+all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions profiles subsets deletion branches antidiagonal last repair simultaneous merge lines support distance dense strata order parallel powers
 
 check:
 	@mkdir -p tmp
@@ -201,3 +201,19 @@ strata:
 	@mkdir -p tmp
 	python3 strata.py > tmp/strata.txt
 	diff -u strata.txt tmp/strata.txt
+
+.PHONY: order parallel powers
+order:
+	@mkdir -p tmp
+	python3 order.py > tmp/order.txt
+	diff -u order.txt tmp/order.txt
+
+parallel:
+	@mkdir -p tmp
+	python3 parallel.py > tmp/parallel.txt
+	diff -u parallel.txt tmp/parallel.txt
+
+powers:
+	@mkdir -p tmp
+	python3 powers.py > tmp/powers.txt
+	diff -u powers.txt tmp/powers.txt

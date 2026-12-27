@@ -1,0 +1,5 @@
+28 conditional Gram matrices checked over the rationals
+Paley 7 t 2 j 2 all row anchors in both tests
+Paley 19 t 3 j 2 all row anchors in both tests
+Paley 19 t 3 j 3 all row anchors in both tests
+Paley 67 t 4 j 2 all row anchors in both tests
