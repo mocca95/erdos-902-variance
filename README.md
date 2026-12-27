@@ -4,6 +4,22 @@ Tony Montero Canete · 27 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted lower bound is $(0.7766-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
 
+## The last step and tournaments in which every deletion matters
+
+[Prescribed multiplicity](last.md) · [One private set for each player](protected.md) · [Finite checks](last.py) · [Recorded output](last.txt)
+
+Let $\nu_i$ be the minimum number of common predecessors over all $i$-sets, and take $M=\lceil(\ln 2+n^{-1/4})n^2 2^n\rceil$. At order $M$ and with $\nu_n\ge k$, where $1\le k\le Kn$ for fixed $K$, the smallest possible $\nu_{n-1}$ is within $O_K(1)$ of the **least integer** $m\ge n+k$ satisfying
+
+$$
+ M\binom{m-k}{n}\ge k\binom mn.
+$$
+
+For $k\le n/10$ the value is exactly $n+k$. The proof gives the logarithmic correction for linearly growing $k$ above the transition in the note.
+
+At the same order there also exist tournaments with $S_n$ in which deleting any player destroys $S_n$, each player has just one private $n$-set and a unique $(n-1)$-set minimizes the number of common predecessors. This minimizing set has $n+2$ predecessors and **no private completion**. The proof uses a conditional form of the local lemma. The examples can be made smaller by a deletion combined with a single edge reversal. They do not determine the minimum order.
+
+Run `make last` to check the finite extension and threshold calculations, the conditional probability bound and the Paley examples. The asymptotic proofs use no numerical experiments.
+
 ## Additive orders and nonlinear comparisons between teams
 
 [Proof](antidiagonal.md) · [Code](antidiagonal.py) · [Checks](antidiagonal.txt)

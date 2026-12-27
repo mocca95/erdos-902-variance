@@ -1,5 +1,5 @@
 .PHONY: all check audit examples paper
-all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions profiles subsets deletion branches antidiagonal
+all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions profiles subsets deletion branches antidiagonal last
 
 check:
 	@mkdir -p tmp
@@ -148,3 +148,9 @@ antidiagonal:
 	@mkdir -p tmp
 	python3 antidiagonal.py > tmp/antidiagonal.txt
 	diff -u antidiagonal.txt tmp/antidiagonal.txt
+
+.PHONY: last
+last:
+	@mkdir -p tmp
+	python3 last.py > tmp/last.txt
+	diff -u last.txt tmp/last.txt
