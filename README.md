@@ -37,6 +37,10 @@ A minimum tournament of order $M=f(n)$ has at least $(\ln 2-o(1))nM/\ln n$ sets 
 
 At infinitely many indices $n$, every minimum tournament also realizes a prescribed pattern of $r$ wins and $\ell$ losses against a positive fraction of ordered lists with the expected scale of multiplicity, when $r+\ell/(2\ln 2-1)\le (1-\epsilon)n$ for fixed $\epsilon>0$. The [comparison with erasures](reverse.md) explains the sampling law and gives a stronger frequency statement for sublinear list lengths.
 
+## Homogeneous binary equations
+
+[The line count](lines.md) gives a quantitative obstruction. Label a group by all nonzero binary vectors of dimension $n+1$. For each outside player try making the group members who beat it exactly the nonzero solutions of a homogeneous linear equation. This covers all $n$-sets of outsiders. On a set of indices $n$ of natural density one, every minimum tournament requires changes from predicted wins to actual losses on at least a fraction $1/16-o(1)$ of the cross games, even allowing arbitrary internal tournaments. Use `make lines` for small examples.
+
 ## The last step and tournaments in which every deletion matters
 
 [Prescribed multiplicity](last.md) · [One private set for each player](protected.md) · [Finite checks](last.py) · [Recorded output](last.txt)
