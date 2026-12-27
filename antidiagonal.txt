@@ -1,0 +1,6 @@
+Direct local search, all parameters 65536
+Subsets of a nine-point interval 512
+Rank-three necessary conditions, tested and retained 32768 4
+theta xor d1 1 no saving, w, w+h 0 2816 1280
+theta xor d1 0 no saving, w, w+h 256 2816 1024
+All shifts, m=21..64, regular indices and blocks 51040 935462

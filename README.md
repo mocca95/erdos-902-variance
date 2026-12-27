@@ -4,6 +4,12 @@ Tony Montero Canete · 27 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted lower bound is $(0.7766-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
 
+## Additive orders and nonlinear comparisons between teams
+
+[Proof](antidiagonal.md) · [Code](antidiagonal.py) · [Checks](antidiagonal.txt)
+
+Consider $m$ teams of all binary words of length $m-1$. Order the opponents of team $i$ by $i+j+a$ modulo $m$, skipping the team itself. Each comparison uses the two corresponding bits and an arbitrary function of the two preceding prefixes, subject to the mixed monomial condition in the note at equal positions $d\ge4$. For this family a list of $7m/8+O(1)$ targets always suffices to leave no common predecessor. Thus $S_n$ requires $m\ge(8/7)n-O(1)$. A variant with restrictions only at seven positions still requires $m\ge(216/215)n-O(1)$. Neither assertion applies to all tournaments. Run `make antidiagonal` to reproduce the finite checks.
+
 ## What can be forced using actual tournament columns?
 
 [One exceptional set](real.md) · [Branching strategies](branches.md) · [Three terms of the threshold, in Spanish](window.md)
