@@ -4,6 +4,16 @@ Tony Montero Canete · 27 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted lower bound is $(0.7766-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
 
+## Prescribed probabilities against all opponents
+
+[Finite criterion](clocks.md) · [Entropy bound](entropy.md) · [Exact threshold using only individual probabilities](margins.md)
+
+Suppose every $t$ targets have at least $m$ common predecessors. One can ask for a different winning probability against each of the opponents, simultaneously, with no atom larger than $1/m$ in the strategy. A condition involving the sum of binary divergences and a correction for the $t$ largest requests suffices. For example, in a tournament of order $2^n n^{O(1)}$ with $S_n$, one strategy wins with probability at least $3/5$ against each member of any specified group of $n$ opponents and at least $2/5$ against every other opponent. The strategy can depend on the group. In the nearly balanced case we also bound the entropy deficit from uniform.
+
+How far can these guarantees go? In a game retaining only individual probabilities, even when the profiles can change after each round, the exact threshold satisfies a rounded version of the elementary counting recursion. Its leading constant is below $0.774375$, less than the proved bound $0.7766$ for tournaments. The game drops compatibility between the responses to different choices of targets.
+
+Run `make profiles` for the six integer comparisons and the finite checks of the clock densities, point probabilities and rounding laws. [Source](profiles.py) · [Recorded output](profiles.txt). Only the six comparisons are used to separate the two constants.
+
 ## Transitions between nearly minimal predecessor sets
 
 [Two-step theorem](two.md) · [Three-step proof](escape.md) · [Two-block construction](mixed.md) · [Many prefixes](prefixes.md) · [Nonlinear comparison rules](masks.md)

@@ -1,0 +1,7 @@
+Six integer comparisons, upper bound 0.774375
+Thresholds at n = 4 [5, 13, 29, 61]
+Thresholds at n = 5 [6, 15, 33, 69, 141]
+Thresholds at n = 6 [7, 18, 40, 84, 172, 348]
+Exact clock density ratios 594
+Newton comparisons for Bernoulli sums 4096
+Interval rounding laws 7776
