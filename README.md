@@ -2,7 +2,31 @@
 
 Tony Montero Canete · 27 December 2026 · **Partial results for [Erdős problem 902](https://erdosproblemaday.com/problem/902)**
 
-A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. The [unrestricted lower bound](output/pdf/cascade.pdf) on this page is still $(0.7755-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
+A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted lower bound is $(0.7766-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
+
+## Conditional divergence tests and a sharp local threshold
+
+[Lower bound](output/pdf/tilt.pdf) · [LaTeX](tilt.tex) · [Rational certificate](tilt.py) · [Integer tables](tiltdata.py) · [Independent numerical check](checktilt.py)
+
+Two exponential tests eliminate an unknown sample probability on the rows retained after one witness. A cubic bound for the gain from a noisy observation and ten comparisons through depth seven give
+
+$$
+\liminf_{n\to\infty}\frac{f(n)}{n2^n}\ge\frac{7766}{10000}.
+$$
+
+The same bound holds for the geometric mean of the part sizes of a bipartite tournament with the property on both sides. The previous bound in this repository was 0.7755.
+
+[Sharp residual for two remaining targets](output/pdf/depthtwo.pdf) · [LaTeX](depthtwo.tex)
+
+A separate construction attains the elementary counting bound for the number of common predecessors of a set of size $n-2$. In tournaments of order $2^n n^{O(1)}$ that number is at least $an-O(\ln n)$, where $a=2.5621833827\ldots$. There exist tournaments of order $(\ln 2+o(1))n^2 2^n$ with $S_n$ and some such set with $an+O(\ln n)$ predecessors. The paper also treats the exponential rate for a range of parameters in [Question 4.5 of Alon, Bucić, Christoph and Krivelevich](https://doi.org/10.1017/fms.2024.120).
+
+Three further notes examine what a solution would have to control.
+
+* [Small common predecessor sets](private.md) gives exponentially many disjoint extensions sharing the same small predecessor set under stated local size hypotheses. Contraction produces private sets at the expense of a lower guaranteed index.
+* [Adaptive tests](oracle.md) gives a distribution of fixed response lists that resists exponentially many adaptive queries. Knowing the list can expose a bad pair in two queries. This is a local information restriction.
+* [Triangular team rules](triangular.md) proves that a family of tournament constructions with $n+o(n)$ teams requires comparison ranks close in mean to an additive order modulo the number of teams. The exceptional orders remain possible under this test.
+
+Run `make tilt` with Python 3.10+ and no third-party packages. It checks [the exact certificate output](tilt.txt) and compares it with a separate 60-digit decimal calculation. It also checks [ten rational comparisons](private.py) and [finite identities and numerical examples](residual.py) against [recorded output](residual.txt). Run `make tilt-pdf` to rebuild both papers. The decimal calculation and the examples are diagnostics. Only the rational certificate is used for 0.7766.
 
 ## Binary affine teams and adaptive queries
 

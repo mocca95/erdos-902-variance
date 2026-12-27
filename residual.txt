@@ -1,0 +1,11 @@
+Approximate root and private-pair exponent 2.5621833827 0.2173116451
+List 3 0.5460 6.18590 0.000148969
+List 4 0.5191 13.78650 0.000161408
+List 5 0.5087 29.35987 0.000076468
+List 6 0.5041 60.93077 0.000107548
+Exact extension counts 5412
+Exact blocker expectations 40
+XOR order 4 triples reversed with probability 1/4 4
+XOR order 8 triples reversed with probability 1/4 56
+XOR order 16 triples reversed with probability 1/4 560
+XOR order 32 triples reversed with probability 1/4 4960

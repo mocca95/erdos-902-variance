@@ -1,0 +1,15 @@
+test 1 pieces 1552 367 72 92 margin floor in 1e-14 units 111778
+test 2 pieces 1453 592 71 92 margin floor in 1e-14 units 13063
+test 3 pieces 2329 490 16 345 margin floor in 1e-14 units 2580
+test 4 pieces 2329 490 16 293 margin floor in 1e-14 units 9575
+test 5 pieces 2392 307 15 279 margin floor in 1e-14 units 552
+test 6 pieces 2392 307 15 294 margin floor in 1e-14 units 552
+test 7 pieces 2551 298 14 264 margin floor in 1e-14 units 3895
+test 8 pieces 2551 298 14 242 margin floor in 1e-14 units 5320
+test 9 pieces 1606 208 13 296 margin floor in 1e-14 units 475
+test 10 pieces 1606 208 13 309 margin floor in 1e-14 units 421
+stage 3 corners 8 margin floor in 1e-10 units 134115
+stage 4 corners 16 margin floor in 1e-10 units 87289
+stage 5 corners 32 margin floor in 1e-10 units 70595
+stage 6 corners 64 margin floor in 1e-10 units 58235
+stage 7 corners 128 margin floor in 1e-10 units 81770

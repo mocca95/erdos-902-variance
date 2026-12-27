@@ -1,5 +1,5 @@
 .PHONY: all check audit examples paper
-all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf
+all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf
 
 check:
 	@mkdir -p tmp
@@ -79,6 +79,26 @@ search:
 search-pdf:
 	@mkdir -p tmp/pdfs output/pdf
 	@set -e; for name in stars teams; do \
+		for pass in 1 2 3; do \
+			pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs $$name.tex > tmp/$$name-$$pass.txt; \
+		done; \
+		cp tmp/pdfs/$$name.pdf output/pdf/$$name.pdf; \
+	done
+
+.PHONY: tilt tilt-pdf
+tilt:
+	@mkdir -p tmp
+	python3 tilt.py > tmp/tilt.txt
+	diff -u tilt.txt tmp/tilt.txt
+	python3 checktilt.py > tmp/checktilt.txt
+	diff -u tilt.txt tmp/checktilt.txt
+	python3 private.py
+	python3 residual.py > tmp/residual.txt
+	diff -u residual.txt tmp/residual.txt
+
+tilt-pdf:
+	@mkdir -p tmp/pdfs output/pdf
+	@set -e; for name in tilt depthtwo; do \
 		for pass in 1 2 3; do \
 			pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs $$name.tex > tmp/$$name-$$pass.txt; \
 		done; \

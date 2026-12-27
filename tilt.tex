@@ -1,0 +1,392 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\II}{\mathsf I}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\av}{\mathcal E}
+\newtheorem{theorem}{Theorem}
+\title{Conditional divergence tests for Sch\"utte's tournament problem}
+\author{Tony Montero Canete}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove $\liminf f(n)/(n2^n)\ge 0.7766$ for the least order
+$f(n)\ge n$ of a tournament in which every $n$ vertices have a common
+predecessor. The same estimate applies to the geometric mean of the
+part sizes in the bipartite problem. We keep the conditional divergence
+on coordinates at which a sample can occur, and combine two exponential
+tests so that an unknown sample probability cancels. A cubic lower bound
+for the gain from a binary channel and ten rational tests complete the
+argument. The order of growth in Erd\H{o}s problem 902 remains open.
+\end{abstract}
+
+\section{Framework}
+A predecessor beats every member of the specified set.
+\begin{theorem}
+In a bipartite tournament with parts of sizes $M_1,M_2\ge n$, suppose
+each $n$-subset of either part has a predecessor in the other. Then
+$\sqrt{M_1M_2}\ge(0.7766-o(1))n2^n$. In particular
+$f(n)\ge(0.7766-o(1))n2^n$.
+\end{theorem}
+This paper strengthens the successive witness bound $0.7755$ in
+\cite{cascade}. We use its chain and coupling, recalling the arguments
+below. The counting recursion comes from Mukunda \cite{m} and the use of
+successive witnesses follows Patel \cite{p}. For the classical upper
+bound $(\ln 2+o(1))n^2 2^n$ see \cite{j}.
+
+Copy a tournament onto two parts with $a_i\to b_j$ if $i=j$ or $i$
+beats $j$. For any $n$ indices, the original predecessor has a different
+index and works in either direction. Thus the bipartite claim suffices.
+
+Let $\nu_m$ be the least number of predecessors of an $m$-set on the
+first side, and $\nu'_m$ its counterpart. For $m<n$, both are at least
+$n+1$. Otherwise append to the set a vertex beating all its predecessors,
+obtained by padding the predecessors to size $n$. This leaves none.
+By minimax for the payoff indicating a win by side two, there is a
+distribution on side one against which every vertex of side two wins
+with probability at most the value $v$. Dually the corresponding
+probability on exchanging the sides is at most $1-v$. Extend a minimizing
+set by a random vertex from this distribution. Repeated vertices can
+be replaced without increasing the count. Hence
+\[
+ \nu_m\le v^m M_2,\qquad \nu'_m\le(1-v)^m M_1,\qquad
+ \nu_m\nu'_m\le 4^{-m}M_1M_2.
+\]
+We may restrict to sequences with $\sqrt{M_1M_2}\le n2^n$.
+Taking $m=n-1$ forces $4v(1-v)\to1$. The first two inequalities
+then give $\ln M_j=(L+o(1))n$ on both sides, where $L=\ln 2$.
+
+We prove the following lower bounds $b_i$ on both
+$\liminf\nu_{n-i}/n$ and $\liminf\nu'_{n-i}/n$.
+\[
+\begin{array}{c|rrrrrrr}
+i&1&2&3&4&5&6&7\\\hline
+b_i&1&2.562183&5.6851&11.9077&24.3407&49.1985&98.9048
+\end{array}
+\]
+For a fixed depth $N$ start with a minimizing $(n-N)$-set on side one
+and let $R_N$ be its predecessors. Take a subsequence on which $|R_N|/n$
+has finite limit, as suffices for a lower bound. For $i=N,\ldots,2$ draw
+a uniform $n$-subset $U_i$ of $R_i$ and take a deterministic predecessor
+$P_i=p(U_i)$. Append $P_i$ to the targets. The new predecessor set
+$R_{i-1}$ consists of the rows of $R_i$ beating $P_i$ and is disjoint
+from $U_i$. No appended vertex is repeated. The same proof applies in
+the other direction.
+
+Condition on a most probable full list of sizes of $R_i$, at cost
+$O_N(\ln n)$ in log probability since the sizes are $O_N(n)$ along the
+subsequence. Write $C_i=(P_N,\ldots,P_{i+1})$. Given $C_i$, the
+law of $U_i$ is independent of the preceding samples. Indeed, the
+factors in the path probability from this point on, including the
+remaining size restrictions, depend on the past only through $C_i$.
+Similarly the future given $(C_i,P_i)$ is independent of $U_i$.
+All paths on the chosen list have equal weight. Passing to further
+subsequences write $X_i=\lim |R_i|/n$, $W_i=X_i-X_{i-1}$, and
+$F(x)=x\ln x-(x-1)\ln(x-1)$ with $0\ln 0=0$.
+The path entropy divided by $n$ tends to $\sum_{i=2}^N F(X_i)$ by
+Stirling's formula. Each chain-rule term is separately at most its
+binomial bound. Hence $\HH(U_i\mid C_i)/n\to F(X_i)$. Since $P_i$
+is determined by $U_i$ and leaves at most $\binom{nW_i+o(n)}n$ choices,
+\begin{equation}\label{double}
+ F(X_i)-F(W_i)\le L,\qquad X_i\ge2X_{i-1}+1/2.
+\end{equation}
+For fixed $y\ge1$, the difference $F(x)-F(x-y)$ is decreasing in $x$.
+At $x=2y+1/2$ it is the integral over $[0,1]$ of the strictly convex
+function $\ln((x-t)/(x-y-t))$ with midpoint value $L$.
+At depth two the stronger table entry follows from
+$F(b_2)-F(b_2-1)>L$.
+
+Use reference sizes
+$(m_1,\ldots,m_7)=(1,2.577,5.695,11.917,24.345,49.200,98.910)$.
+Write $r_i=1/m_i$, $s_i=1/(m_i-m_{i-1})$, $i\ge2$, and define
+\[
+ B_0(p,x)=-\ln p-(x-1)\ln(1-p),\qquad
+ M(p,z)=\ln(1-p+pe^z)-pz.
+\]
+Take further subsequences throughout to obtain the limits of the
+finitely many normalized expectations used. Define
+\begin{align*}
+ D_i&=B_0(r_i,X_i)-F(X_i),\\
+ H_i&=B_0(s_i,W_i)-\lim \HH(U_i\mid C_i,P_i)/n,\\
+ K_i&=\lim \II(P_i;P_{i-1}\mid C_i)/n \quad (3\le i\le N),\qquad K_{N+1}=0 .
+\end{align*}
+The first two are normalized divergences from Bernoulli products
+on $R_i$ and $R_i\setminus R_{i-1}$ respectively. All three are
+nonnegative. The entropy of $P_i$ given $C_i$ equals the entropy
+drop of $U_i$ on observing $P_i$. For $i<N$,
+$\HH(P_i\mid C_i)+\II(P_i;P_{i+1}\mid C_{i+1})=\HH(P_i\mid C_{i+1})\le
+\ln M_1$. At the top use $\HH(P_N)\le\ln M_1$. Thus
+\begin{equation}\label{budget}
+ 0\le L+B_0(s_i,W_i)-F(X_i)-H_i-K_{i+1}.
+\end{equation}
+
+\section{The conditional tests}
+Fix $i\ge3$ and suppress conditioning on $C_i$, averaging over this
+history. Use the notation
+\[
+ (R,U,P,S,V,Q)=(R_i,U_i,P_i,R_{i-1},U_{i-1},P_{i-1}),
+ \qquad O=R\setminus S.
+\]
+Set $X=X_i$, $Y=X_{i-1}$, $T=X_{i-2}$, $W=X-Y$, $r=r_i$, $s=s_i$,
+$a=r_{i-1}$, $b=s_{i-1}$ and $d=1-a/b$.
+Write $J_j=\ind_{j\to Q}$ on $R$ and
+$\av_D f=\lim n^{-1}\E\sum_{j\in D}f_j$.
+Then $\av_S J=T$ and $Z=\av_R J\ge b_{i-1}$ by induction. Indeed $Q$
+beats $V\subseteq R$, so can itself be appended to the prefix before $P$.
+
+Take the parameters for one test from \texttt{tiltdata.py}. Given $Q$,
+generate independent signal bits on all of $R$ with
+\[
+ \Pr(G_j=1\mid Q)=s+\delta(J_j-1/2),\qquad
+ \delta=\sigma\lambda s(1-s),\quad g_0=s-\delta/2,\quad g_1=s+\delta/2 .
+\]
+In particular the channel does not consult $P$. Let
+$q_j=\Pr(J_j=1\mid P,G)$ and $p_j=\Pr(j\in U\mid P)$.
+Use $D(x\Vert y)$ for binary divergence. Write $g_d=g_0+d\delta$.
+The normalized information $\lim \II(V;G\mid P)/n$ is at most
+\begin{align*}
+ C={}&(Y-T)D(g_0\Vert g_d)+T D(g_1\Vert g_d)\\
+ &+(W-Z+T)D(g_0\Vert s)+(Z-T)D(g_1\Vert s).
+\end{align*}
+Indeed $Q$ is a function of $V$ and we may compare the law of $G$
+given $P,Q$ to any law given $P$ to bound the information from above.
+Use product means $g_d$ on $S$ and $s$ on $O$.
+
+\paragraph{Two tilts on $S$.}
+Here $V$ retains its original law given $P,Q$ independently of $G$.
+For $v_j=\Pr(j\in V\mid P,G)$, entropy subadditivity gives
+\[
+ \av_S D(v_j\Vert a)\le D_{i-1}+C,\qquad
+ \av_S (1-q_j)D\left(\frac{v_j}{1-q_j}\Big\Vert b\right)\le H_{i-1}.
+\]
+At $q_j=1$ the second summand is zero. For the second estimate, the
+divergence on $S\setminus R_{i-2}$ given $P,Q$ bounds the sum of its
+one-coordinate divergences. Average the coordinate probabilities
+given $P,G,J_j=0$ and use convexity. Since $j\in V$ requires $J_j=0$,
+this conditional mean is $v_j/(1-q_j)$.
+
+For $A,B>0$, set $t=\mu(q-d)$ and
+\[
+ \Phi(q)=A b\mu(q-d)^2-A M(a,-t)-B(1-q)M(b,A t/B).
+\]
+Applying $D(x\Vert y)\ge (x-y)z-M(y,z)$ to the two divergences with
+scores $-t$ and $At/B$ and weights $A,B$ cancels $v_j$ exactly.
+The remaining linear terms sum to $A t[a-b(1-q)]$. Thus
+\begin{equation}\label{inside}
+ \av_S\Phi(q_j)\le A(D_{i-1}+C)+B H_{i-1}.
+\end{equation}
+
+\paragraph{Two experiments on $R$.}
+In any experiment preserving the conditional law of $U$ given the history,
+for additional data $D$ and scores $t_j$ determined by the data and history,
+\begin{equation}\label{test}
+ \av_R[(\ind_{j\in U}-r)t_j-M(r,t_j)]
+ \le D_i+\lim \II(U;D)/n .
+\end{equation}
+This follows by the same divergence inequality and entropy subadditivity
+given $D$. We apply it in two different couplings, as in \cite{cascade}.
+
+For the first experiment define
+\[
+ \rho(q)=\tfrac12\lambda^2s(1-s)q(1-q)[e+f(q-1/2)].
+\]
+For a bit $J$ of mean $q$, generate the signal bit with probabilities
+$g_0,g_1$. Couple $I$ of prescribed mean $p$ increasingly to the signal
+by matching quantiles, independently of $J$ given the signal. Then
+\begin{equation}\label{gain}
+ \lambda\operatorname{Cov}(I,J)-\II(I;J)\ge \rho(q)-\gamma D(p\Vert s).
+\end{equation}
+The parameters satisfy $2e\ge3|f|$ so $\rho$ is concave.
+Section~\ref{verify} verifies \eqref{gain} on the full square.
+
+Draw $(P,Q)$ as originally and reveal $G$ in a fixed coordinate order determined by the history.
+Redraw each $U$ bit using the conditional quantile kernel just described
+with fresh private randomness. Here $p=p^*_j$ is the original probability
+of that bit given $P$ and earlier $U$ bits. The prediction $q$ of $J_j$
+is $\E[q_j\mid P,G_{<j}]$. The earlier redrawn bits add no information
+about $Q$ given these signals and $P$. Given both pasts and $P$, the
+mean of the redrawn bit is therefore $p^*_j$. This preserves the law
+of $(P,U)$, including $P=p(U)$, and leaves $(P,Q,G)$ unchanged.
+On $S$ the bit is identically zero.
+
+In \eqref{test} take data $Q$ and scores $\lambda(J_j-\theta)$.
+The information is $K_i+\lim\II(U;Q\mid P)/n$.
+The latter term is at most the normalized sum of the one-bit information
+costs in \eqref{gain} on $O$. Indeed expanding the two entropies by the
+chain rule, adding preceding signals leaves the first bit entropy
+given $P$ and the earlier bits unchanged and can only reduce the
+subtracted entropy given also $Q$. Given both pasts and $P$, the kernel
+depends on $Q$ only via $J_j$.
+Also $\av_O D(p^*_j\Vert s)=H_i$ by the chain rule.
+The mean of $p^*_j q$ equals that of $p^*_j q_j$ since the private
+randomness is independent of $Q$ given $P,G$. Concavity gives
+$\E\rho(q)\ge\E\rho(q_j)$, also conditional on $P$.
+Using \eqref{gain} and collecting terms yields
+\begin{align}
+ 0\le{}&K_i+D_i+\gamma H_i+Z M(r,\lambda(1-\theta))+
+ (X-Z)M(r,-\lambda\theta)-\lambda g \notag\\
+ &+\av_O[-\lambda(p^*_j-s)(q_j-\theta)-\rho(q_j)],\label{first}\\
+ g={}&(s-r)Z-sT+\theta(rX-sW).\notag
+\end{align}
+
+For the second experiment draw $U$ given $P$ independently of $G$
+and of $k$ copies of $Q$ sampled independently given $(P,G)$.
+The information between $U$ and these copies is at most
+$\II(P;G)+k\II(P;Q\mid G)\le k\II(P;Q)$ by the chain rule,
+conditional independence, subadditivity and $P\to Q\to G$.
+For $\mathcal B_j(q)=\binom{k}{j}q^j(1-q)^{k-j}$ write
+\[
+ z(q)=\sum_{j=0}^k\mathcal B_j(q)z_j,\qquad
+ m(q)=\sum_{j=0}^k\mathcal B_j(q)u M(r,z_j/u).
+\]
+Use score $z_j/u$ when the row beats $j$ copies, multiplying
+\eqref{test} by $u>0$. The count given $P,G$ is binomial. Thus
+\begin{align}
+ 0\le{}&kuK_i+uD_i+\av_S[m(q_j)+rz(q_j)]\notag\\
+ &+\av_O[m(q_j)-(s-r)z(q_j)-(p_j-s)z(q_j)].\label{second}
+\end{align}
+
+\section{Combining the tests}
+Use constants satisfying the following inequalities for $q,t\in[0,1]$,
+with $h>0$.
+\begin{align*}
+ m(q)+rz(q)+\alpha(q-d)-\Phi(q)&\le a_0,\\
+ E(q,t)={}&m(q)-(s-r)z(q)+\beta(q-1/2)-\rho(q)\\
+ &+hM\left(s,-[\lambda(q-\theta)-\eta+z(t)]/h\right),\\
+ [E(q,t)+E(t,q)]/2&\le b_0 .
+\end{align*}
+For the inside sum in \eqref{second} use \eqref{inside} and
+$\av_S q=T$. To combine the outside sums, draw in the first experiment
+a fresh signal independently from its marginal law given $P$ and history.
+Write $\tilde q_j$ for the corresponding posterior. Then
+$\av_O(p_j-s)z(q_j)=\av_O(p^*_j-s)z(\tilde q_j)$.
+This avoids assuming that $p^*_j$ is independent of the original signal.
+Apply the binary divergence inequality to $p^*_j$ with reference $s$
+and the argument of $M$ in $E(q_j,\tilde q_j)$ as score.
+Use $\av_O(p^*_j-s)=1-sW$ and exchangeability of the two signals given
+$P$. Adding \eqref{first} and \eqref{second} gives
+\begin{align}
+ 0\le{}&(1+ku)K_i+(h+\gamma)H_i+(1+u)D_i\notag\\
+ &+Z M(r,\lambda(1-\theta))+(X-Z)M(r,-\lambda\theta)-\lambda g\notag\\
+ &+Ya_0+Wb_0+A(C+D_{i-1})+BH_{i-1}\notag\\
+ &-\alpha(T-dY)-\beta(Z-T-W/2)-\eta(1-sW).\label{joint}
+\end{align}
+All tests at a given level use the same entropies. Each experiment
+individually preserves the requisite marginals.
+
+\section{Rational verification}\label{verify}
+Run \texttt{python3 tilt.py} with \texttt{tiltdata.py} and the indicated
+helpers from \cite{cascade}. All arithmetic is rational. The table
+\texttt{TESTS} uses units of $10^{-12}$, two rows per level from 3 to 7,
+with entries
+\[
+ (\lambda,\sigma,\gamma,e,f,\theta,h,\beta,\eta,\alpha,a_0,A,b_0,u,B,\mu,z_0,\ldots,z_k).
+\]
+The search for these parameters used floating point optimization.
+Verification uses only the integer table.
+
+\paragraph{Channel.}
+As in \cite{cascade} set $g'=s+\delta(q-1/2)$ and
+$c=\delta\min(p/g',(1-p)/(1-g'))$. Quantile matching gives
+$\E(I\mid J)=p+c(J-q)$, so the covariance is $cq(1-q)$.
+For $0<q<1$ the information divided by $q(1-q)$ equals $c^2$ times
+the second divided difference of $x\ln x+(1-x)\ln(1-x)$ at the nodes
+$p-cq,p,p+c(1-q)$. It is at most
+\[
+ \frac{c^2}6\sum_{x\text{ among the three nodes}}\frac1{x(1-x)} .
+\]
+Indeed the divided difference integrates the second derivative on the
+unit triangle at barycentric combinations of the nodes, by integrating
+twice. Convexity bounds the derivative by interpolation at the three
+nodes, each weight having integral $1/6$. At $c=0$ use the continuous
+value zero on the branches below. At $q=0,1$ the claim is immediate.
+
+Set $v=c/\delta$ and take the two branches $p=vg'$ and $p=1-v(1-g')$.
+All nodes and $c$ are separately affine in $v,q$. The bound is
+separately convex by convexity of $c^2/x$ and $c^2/(1-x)$ in $(c,x)$.
+The reward $\lambda c$ and required divided gain are separately affine.
+Thus on each dyadic rectangle it suffices to take the minimum margin at
+its corners and add
+$2\gamma\operatorname{dist}(s,[p_{\min},p_{\max}])^2/\max q(1-q)$
+by Pinsker's inequality. Subdivide until strictly positive.
+
+\paragraph{Curves.}
+Use degree $k$ Bernstein coefficients. For $q^j$ with $j\le3$ the
+coefficient at $l$ is $\binom lj/\binom kj$. Midpoint subdivision uses
+repeated averaging. Upper bound $M$ by applying it to the coefficients of
+its argument before combining, by convexity. For the inside term
+$(1-q)M(b,A\mu(q-d)/B)$, use the convex perspective
+$w M(b,t/w)$ on the coefficients of $w=1-q$ and $t=w A\mu(q-d)/B$.
+Coefficients with $w=0$ also have $t=0$ and contribute zero.
+For the outside test use products of Bernstein basis functions on
+rectangles and exchange the two coefficient indices for the reversed
+term. Subdivide until both upper bounds hold.
+
+For $|t|\le2$, upper bound $e^t$ by its polynomial through degree 22
+plus $8|t|^{23}/23!$. Round the argument of the logarithm upwards to
+units of $10^{-18}$. For logs use \texttt{certify.py}, taking reciprocals
+if necessary, reducing to $1\le x\le2$ and using 24 terms of
+$2\operatorname{arctanh}((x-1)/(x+1))$ with a geometric tail.
+The bound for $M$ is rounded up in units of $10^{-17}$.
+
+\paragraph{Contradiction.}
+Assume $X_N\le b_N$, with the earlier rows already proved. By
+\eqref{double}, for $1\le i\le N$ the upper endpoint is
+$(b_N+1/2)2^{i-N}-1/2$. The lower endpoints are $b_i$ for $i<N$
+and $2b_{N-1}+1/2$ for the last. The budget gives $0\le H_i,K_i\le1$
+as checked on this box. Replace the divergences in $C$ and both $M$
+terms in \eqref{joint} by upper bounds first, since their multipliers
+are actual nonnegative sizes. The resulting coefficient of $Z$ is
+negative, so substitute $b_{i-1}$ for $Z$ in that expression.
+
+Add \eqref{budget} in increasing order and then \eqref{joint} in table
+order through level $N$, with positive weights in row $N$ of
+\texttt{DUAL} in units of $10^{-12}$. The sum must be nonnegative.
+The coefficients of information variables are constant, so maximize at
+their respective endpoints. The size dependence is affine plus a
+nonnegative combination of convex functions $-F(X_i)$. Hence evaluate
+only the corners, bounding $F$ below there. The program finds these
+floors of the negative of the resulting maximum in units of $10^{-10}$.
+\[
+ \begin{array}{c|rrrrr}
+ N&3&4&5&6&7\\\hline
+ \text{corners}&8&16&32&64&128\\
+ \text{margin}&134115&87289&70595&58235&81770
+ \end{array}
+\]
+This proves the table. Continue at any fixed greater depth by
+$b_i=2b_{i-1}+1/2$ using \eqref{double}. The product estimate at $m=n-i$
+gives a lower coefficient of $b_i/2^i$, tending to
+$(98.9048+1/2)/128=0.7766$. This proves the theorem.
+
+\paragraph{Scope.}
+The tests still concern conditional marginals along a chain.
+They do not control arbitrary simultaneous intersections. In particular
+the independent-coordinate example in Section 7 of \cite{cascade}
+still passes these comparisons, which use only the two experiments,
+the budgets and expected sizes. In that example $P$ need not be a
+function of $U$. The upper bound
+$\II(U;Q)\le\II(P;Q)+\II(U;Q\mid P)$ suffices in the first experiment.
+Likewise $Q$ need not be determined by $V$, since
+$\II(V;G\mid P)\le\II(Q;G\mid P)$ by data processing.
+No matching construction is inferred.
+OpenAI Codex (GPT-6) developed and wrote the argument and certificate
+under the submitter's direction.
+
+\begin{thebibliography}{9}
+\bibitem{cascade} T. Montero Canete,
+\href{https://github.com/mocca95/erdos-902-variance/tree/a07f7e0cad4ce76fac1df70d758612716d7066bc}{Coupling successive witnesses in Sch\"utte's tournament problem},
+26 December 2026.
+\bibitem{m} V. Mukunda,
+\href{https://github.com/Vittal-Mukunda/erdos-902-schutte/tree/schutte-paper-v1}{Improved lower bounds for Sch\"utte's tournament problem}, Sections 2--5.
+\bibitem{p} Z. Patel,
+\href{https://gist.github.com/Kapersky1337/5dc6b7804f0a0fcea5db54c5724e9e57}{Two counts for Sch\"utte's tournament problem}, December 2026.
+\bibitem{j} J. Jeffries, \href{https://arxiv.org/abs/2604.08790}{Sch\"utte's property for sets of tournaments and an application to dice games} (2026).
+\end{thebibliography}
+\end{document}
