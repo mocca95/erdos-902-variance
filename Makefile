@@ -1,5 +1,5 @@
 .PHONY: all check audit examples paper
-all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions profiles subsets deletion branches antidiagonal last repair simultaneous merge lines support
+all: check audit examples paper signals signals-pdf frontier frontier-pdf structure structure-pdf search search-pdf tilt tilt-pdf transitions profiles subsets deletion branches antidiagonal last repair simultaneous merge lines support distance
 
 check:
 	@mkdir -p tmp
@@ -184,3 +184,9 @@ support:
 	@mkdir -p tmp
 	python3 support.py > tmp/support.txt
 	diff -u support.txt tmp/support.txt
+
+.PHONY: distance
+distance:
+	@mkdir -p tmp
+	python3 distance.py > tmp/distance.txt
+	diff -u distance.txt tmp/distance.txt

@@ -4,6 +4,23 @@ Tony Montero Canete · 27 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted lower bound is $(0.7766-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
 
+## How many games must change?
+
+[Global distance](distance.md) · [Avoidance lemma](avoidance.md) · [Disjoint tests](packing.md) · [Exact small checks](distance.txt)
+
+Start from a fair random tournament. With probability tending to one the following bounds hold against **all** choices of changes, even when every player may participate. Write $z=M/(n2^n)$.
+
+* For any fixed $A>0$ and $z\le A$, obtaining $S_n$ requires at least $c_A M^2$ reversals, with $c_A>0$.
+* For $1/2\le z\le 10^{-22}n$ the lower bound is $10^{-22} M^2/(z^2\ln n)$. With every final indegree at least $(1-u/n)M/2$, for fixed $u>0$, there is also a bound $10^{-22}e^{-2u} M^2/(z(z+\ln n))$.
+
+A distance of order $M^2$ at some $M\sim c n^2 2^n$, with $c>0$ fixed, would imply the lower bound of order $n^2 2^n$ by planting a minimum tournament whose players beat everyone outside it. The bounds above still decay as a fraction of $M^2$ in this range. Run `make distance` for the row moments, product integrals and seven-player distance distribution.
+
+## Consequences for all tournaments
+
+The [spectral estimates](channels.md) give a single probability distribution controlling the sign matrix and concentrations of rows. If $M\le An2^n$ with $A$ fixed, every $S_n$ tournament has an induced subtournament on at least $c_A M$ vertices with largest singular value of the sign matrix at most $C_A M/\sqrt n$. At record lows of $f(n)/(n^u2^n)$ with fixed $u>2$ the full sign matrix has largest singular value $O_u(M\ln(n)/\sqrt n)$.
+
+The [successive intersection bound](splits.md) extends the [affine team argument](teams.tex) to certain nonbinary comparisons. It rules out $O(n)$ teams when every nontrivial restriction of a sufficiently large surviving team leaves between $1/2-o(1)$ and $1-\kappa$ of its players, under the size and blocking hypotheses in the note.
+
 ## Reversing one edge per uncovered set
 
 [The local lemma bound](simultaneous.md) · [Repair using short lists](repair.md) · [A limit of both rules](preservation.md) · [Private sets on individual arcs](arclimit.md)

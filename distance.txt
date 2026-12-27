@@ -1,0 +1,5 @@
+single-row overlap identities 49
+weighted tensor integrals and support 12
+regular labelled tournaments 2640
+distance to S_2 by game reversals (distance, count) [(0, 240), (1, 5040), (2, 50400), (3, 274400), (4, 725760), (5, 751008), (6, 258384), (7, 31920)]
+all labelled tournaments 2097152
