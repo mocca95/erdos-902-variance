@@ -110,3 +110,5 @@ transitions:
 	@mkdir -p tmp
 	python3 transitions.py > tmp/transitions.txt
 	diff -u transitions.txt tmp/transitions.txt
+	python3 twotest.py > tmp/twotest.txt
+	diff -u twotest.txt tmp/twotest.txt
