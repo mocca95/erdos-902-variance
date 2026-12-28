@@ -1,0 +1,6 @@
+Block sizes, cutoff, rows (2, 2, 0, 3) assignments and support pairs (4096, 64)
+Block sizes, cutoff, rows (2, 3, 0, 3) assignments and support pairs (32768, 64)
+Block sizes, cutoff, rows (3, 3, 1, 2) assignments and support pairs (4096, 16)
+Block sizes, cutoff, rows (4, 4, 1, 2) assignments and support pairs (65536, 16)
+Successful row changes and missing positions checked 10449
+Representative comparisons 234256

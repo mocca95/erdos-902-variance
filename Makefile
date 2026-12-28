@@ -291,3 +291,9 @@ rates:
 	@mkdir -p tmp
 	python3 ratescheck.py > tmp/ratescheck.txt
 	diff -u ratescheck.txt tmp/ratescheck.txt
+
+.PHONY: fullstars
+fullstars:
+	@mkdir -p tmp
+	python3 fullstars.py > tmp/fullstars.txt
+	diff -u fullstars.txt tmp/fullstars.txt
