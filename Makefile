@@ -351,3 +351,14 @@ affinity:
 	@mkdir -p tmp
 	python3 -B affinity.py > tmp/affinity.txt
 	diff -u affinity.txt tmp/affinity.txt
+
+.PHONY: coding message
+coding:
+	@mkdir -p tmp
+	python3 -B coding.py > tmp/coding.txt
+	diff -u coding.txt tmp/coding.txt
+
+message:
+	@mkdir -p tmp
+	python3 -B message.py > tmp/message.txt
+	diff -u message.txt tmp/message.txt

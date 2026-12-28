@@ -21,6 +21,12 @@ Write $\tau_j$ for the least size of a set of players containing a common predec
 * For arbitrary tournaments, [exchanging players](exchange.md) forces many distinct sets of possible replacements after removing a fixed fraction of a minimum set at the orders and lengths specified there. A [sampling argument](external.md) also gives many tests outside the chosen set that have few common predecessors inside it, in the range specified there. Neither result proves the required growth of $\tau_j$.
 * In an $S_n$ tournament of order $M\le n^2 2^n$, for each minimum level-$j$ transversal $B$ at the indicated levels, a [weighted selection](weightedprobes.md) controls every player's probability of remaining, even when the final intersection must avoid $o(n2^k)$ prescribed players. It yields fractional packings of total weight $(1-o(1))2^k$ inside the starting transversal. The marginal bound holds up to $k=o(n/\ln n)$, and $k=o(n)$ for $M=O(n2^n)$, at all but $o(n)$ levels in the stated interval. Run `make weightedprobes` for the [examples](weightedprobes.txt).
 
+## How much information describes the games against a group?
+
+For $M=2^{n+o(n)}$ and $S_n$ there is a sampling law $p$ with the following property. Draw $n$ players independently. After seeing a [label for each player](coding.md) of entropy $o(n)$ each, predicting all their games against a group $J$ requires lists of at least $2^{(1-o(1))n\max(1,np(J))}$ possible matrices for appreciable success. This holds simultaneously as a bound for every fixed group inside a common set of mass $1-o(1)$ depending on the labelling. There are also bounds allowing errors and testing binary affine dimensions.
+
+With [a single message about the entire list](message.md) of entropy $o(n^2)$ one may even choose a partition from the message. Under the list size bounds there, the expected mass of groups where prediction succeeds tends to zero. A common predecessor may be among the exceptions. Run `make coding message` for the Paley examples with [individual labels](coding.txt) and [joint messages](message.txt).
+
 ## Random Cayley tournaments
 
 On a group of odd order $M$ choose one element of each nonidentity inverse pair independently and fairly, and let $a$ beat $b$ if $a^{-1}b$ was chosen.

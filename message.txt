@@ -1,0 +1,4 @@
+Stationary Paley 7, n = 2, tolerance 1e-10
+score messages 3 tests 762 loss 0.889222507 budget 1.184294922
+sum mod 7 messages 7 tests 1778 loss 1.111961331 budget 1.419711841
+winner messages 7 tests 1778 loss 1.064716277 budget 1.419711841

@@ -1,0 +1,39 @@
+Paley 7, n=2, uniform stationary law, 49 ordered input pairs
+Information in nats. Floating-point tolerance: 1e-10
+Ordered pairs covered out of 49 by two centers per label pair
+
+Labels constant, sum of charges 1.30685282
+(2) checked for 127 groups, 120 strict. (4) checked for 254 rules.
+Group size   exact min-max   one bit min-max
+         1           28-28             49-49
+         2            8- 8             34-34
+         3            2- 8             14-24
+         4            2- 2              6- 8
+         5            2- 2              4- 4
+         6            2- 2              2- 2
+         7            2- 2              2- 2
+Checked (5) and the transfer of each row rule for 254 lists.
+
+Labels beats zero, sum of charges 1.91182041
+(2) checked for 127 groups, 120 strict. (4) checked for 254 rules.
+Group size   exact min-max   one bit min-max
+         1           30-49             49-49
+         2            8-30             35-49
+         3            8-30             23-49
+         4            8- 8             16-24
+         5            8- 8              8-16
+         6            8- 8              8- 8
+         7            8- 8              8- 8
+Checked (5) and the transfer of each row rule for 254 lists.
+
+Labels residue mod 3, sum of charges 2.27605328
+(2) checked for 127 groups, 120 strict. (4) checked for 254 rules.
+Group size   exact min-max   one bit min-max
+         1           30-47             49-49
+         2           18-40             47-49
+         3           18-40             35-49
+         4           18-18             28-46
+         5           18-18             18-36
+         6           18-18             18-18
+         7           18-18             18-18
+Checked (5) and the transfer of each row rule for 254 lists.
