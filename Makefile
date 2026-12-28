@@ -362,3 +362,14 @@ message:
 	@mkdir -p tmp
 	python3 -B message.py > tmp/message.txt
 	diff -u message.txt tmp/message.txt
+
+.PHONY: hyperplanes symmetry
+hyperplanes:
+	@mkdir -p tmp
+	python3 -B hyperplanes.py > tmp/hyperplanes.txt
+	diff -u hyperplanes.txt tmp/hyperplanes.txt
+
+symmetry:
+	@mkdir -p tmp
+	python3 -B symmetry.py > tmp/symmetry.txt
+	diff -u symmetry.txt tmp/symmetry.txt

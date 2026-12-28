@@ -1,0 +1,11 @@
+Rational comparisons passed. Union bound threshold < 0.659958.
+Overlap and reserve estimates exceed 0.4075.
+q = 3 ordered orbit 81 one team 9 without transpose failures 54
+q = 3 tags 3 extra entries 2 second moment lower bound 15309/550000
+ main assignments 512 exact probability 1701/40000
+q = 3 tags 3 extra entries 3 second moment lower bound 189/8000
+ main assignments 512 exact probability 3591/128000
+q = 11 ordered orbit 14641 one team 121 without transpose failures 13310
+q = 11 tags 3 extra entries 2 second moment lower bound 205821/2650000
+q = 11 tags 3 extra entries 11 second moment lower bound 2079/10240000
+Reserve types 120 mean score with zero at origin 406992/859375

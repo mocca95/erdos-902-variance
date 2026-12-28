@@ -1,0 +1,12 @@
+Rational comparisons passed
+q = 5 sets 55 max active weight 2
+q = 7 sets 469 max active weight 5/2
+q = 11 sets 35442 max active weight 23/8
+q = 5 d = 2 ordered orbit 125
+q = 3 d = 3 ordered orbit 729
+  fair assignments 1024 success 451/1024 two-term bound 25/64
+q = 5 d = 1 targets 3 private bits per candidate 0 few active 1/4 many active 1/2
+  fair assignments 1024 success 451/1024 two-term bound 25/64
+q = 5 d = 1 targets 2 private bits per candidate 1 few active 1/4 many active 1/2
+q = 7 d = 2 targets 6 private bits per candidate 3 few active 5/16 many active 3/32
+q = 7 d = 3 targets 6 private bits per candidate 3 few active 45/32 many active 0
