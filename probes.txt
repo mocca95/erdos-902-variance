@@ -1,0 +1,9 @@
+Length 1 steps 1 histories 5 final distance 6/35 sum of step distances 6/35
+Length 1 steps 2 histories 20 final distance 146207/326830 sum of step distances 11223257/25002495
+Length 1 steps 3 histories 60 final distance 1119574483/1625162175 sum of step distances 10063255/14445886
+Length 1 steps 4 histories 120 final distance 4/5 sum of step distances 57/70
+Length 2 steps 1 histories 5 final distance 551/1260 sum of step distances 551/1260
+Length 2 steps 2 histories 20 final distance 731045943223/729372784140 sum of step distances 3593077/3448620
+Length 2 steps 3 histories 60 final distance 126740944576601/89145562506000 sum of step distances 5134141/3325140
+Length 3 steps 1 histories 5 final distance 11609/15120 sum of step distances 11609/15120
+Length 3 steps 2 histories 20 final distance 279127225400689105771/173727144510865545600 sum of step distances 2070076297/1200119760

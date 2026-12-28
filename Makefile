@@ -321,3 +321,9 @@ traces:
 	@mkdir -p tmp
 	python3 -B traces.py > tmp/traces.txt
 	diff -u traces.txt tmp/traces.txt
+
+.PHONY: probes
+probes:
+	@mkdir -p tmp
+	python3 probes.py > tmp/probes.txt
+	diff -u probes.txt tmp/probes.txt
