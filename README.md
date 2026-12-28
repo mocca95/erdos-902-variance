@@ -22,6 +22,8 @@ A star records all games of one player. At some order $M=O(n2^n)$ there are [pro
 
 A [stronger positivity theorem](fullstars.md) reaches $d=\lfloor(n-p)/2\rfloor$ for $p\le n/4$, with a larger choice of the constant in the order bound. This is the largest degree for which every product of two terms is automatically observable on at most $n$ stars including the fixed ones. Run `make fullstars` for the [finite tests](fullstars.txt).
 
+A [modified family](nonextension.md) still passes every preceding consistency and square test for the full degree construction, yet it **cannot** extend to a joint law. Fixing $n-4000$ stars in this family would force a negative even moment. The question of extension of the original laws is open here. Run `make nonextension` for the [small tests](nonextension.txt).
+
 These constructions do **not** give a joint distribution on all the games. The [first construction](localstars.md) gives consistency for nested observations and leads to [coverage tests after a long prefix](localrows.md). A [variant with private tests](localexchange.md) handles some linear inequalities expressing minimality. Run `make localstars` for the [small examples](localstars.txt) and [finite differences](coherent.txt).
 
 The [assignment argument](menus.md) examines a different strategy in an actual tournament. It asks each target to defeat a small list of opponents. Many individual substitutions can work, but requiring the same choices to work across many groups of positions can fail even with requests approaching length $n$ in the stated regime.

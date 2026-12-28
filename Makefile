@@ -297,3 +297,9 @@ fullstars:
 	@mkdir -p tmp
 	python3 fullstars.py > tmp/fullstars.txt
 	diff -u fullstars.txt tmp/fullstars.txt
+
+.PHONY: nonextension
+nonextension:
+	@mkdir -p tmp
+	python3 nonextension.py > tmp/nonextension.txt
+	diff -u nonextension.txt tmp/nonextension.txt

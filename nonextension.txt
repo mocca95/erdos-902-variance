@@ -1,0 +1,4 @@
+Conditional column sums equal to zero 18084
+Unique winning parts over all five-player tournaments and sizes 960
+Terms by number of odd multiplicities [(0, 736), (2, 21120), (4, 43680)]
+Implied fourth moment in the toy model -227/4096
