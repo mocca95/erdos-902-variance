@@ -1,0 +1,4 @@
+Dominating subsets of pred[0] containing -1, sizes 1 through 5: 0 0 0 0 3335
+Normalized sets of size 5: 667
+Bound 14, processed 667 seeds, found 0
+Nodes by remaining budget, from 9 down to 1: 667 4003 22140 119235 632104 3121515 13776387 52885373 175741110

@@ -1,0 +1,6 @@
+Nodes by chosen count from 1 to 11: 1 23 276 2300 14950 80730 376740 1560780 5852925 19303526 46817275
+11-subsets reaching each target at least 3 times: 16107983
+Branches with a possible second player: 14608
+Branches with a possible third player: 0
+14-sets reaching each target at least 6 times (with multiplicity): 0
+No transversal found.

@@ -251,3 +251,30 @@ interpolation:
 	@mkdir -p tmp
 	python3 transfercheck.py > tmp/transfercheck.txt
 	diff -u transfercheck.txt tmp/transfercheck.txt
+
+.PHONY: spherical paley67 typical
+spherical:
+	@mkdir -p tmp
+	python3 spherical.py > tmp/spherical.txt
+	diff -u spherical.txt tmp/spherical.txt
+
+typical:
+	@mkdir -p tmp
+	python3 typical.py > tmp/typical.txt
+	diff -u typical.txt tmp/typical.txt
+
+PALEY67_FLAGS := $(if $(wildcard /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/cstdint),-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1)
+paley67:
+	@mkdir -p tmp
+	$(CXX) $(PALEY67_FLAGS) -O3 -std=c++17 paley67/tau67.cpp -o tmp/tau67
+	$(CXX) $(PALEY67_FLAGS) -O3 -std=c++17 paley67/high67.cpp -o tmp/high67
+	tmp/tau67 > tmp/tau67.txt
+	diff -u paley67/tau67.txt tmp/tau67.txt
+	tmp/high67 > tmp/high67.txt
+	diff -u paley67/high67.txt tmp/high67.txt
+	python3 paley67/forced.py > tmp/forced.txt
+	diff -u paley67/forced.txt tmp/forced.txt
+	python3 paley67/exchange.py > tmp/exchange.txt
+	diff -u paley67/exchange.txt tmp/exchange.txt
+	python3 paley67/audit.py > tmp/audit.txt
+	diff -u paley67/audit.txt tmp/audit.txt

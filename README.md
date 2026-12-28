@@ -4,6 +4,18 @@ Tony Montero Canete · 28 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted lower bound is $(0.7766-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
 
+## How many players can serve as common predecessors?
+
+Write $\tau_j$ for the least size of a set of players containing a common predecessor of every $j$-set of targets, even if some targets belong to the chosen set. Use $\tau_j=\infty$ when impossible. Every tournament with $S_n$ satisfies $M+1\ge 2^{n-j}(\tau_j+1)$ for $1\le j\le n$. A universal lower bound of order $jn2^j$ for some $j$ proportional to $n$ would thus give a lower bound of order $n^2 2^n$ for $f(n)$.
+
+* In a [fair random tournament](typical.md), put $N=\lfloor\log_2 M\rfloor$. With probability tending to one, simultaneously for $1\le j\le N-14\log_2 N$, each $\tau_j$ is one of two explicit consecutive integers. For diverging $j$ the leading term is $(\ln 2+o(1))jN2^j$ whenever $\tau_j$ is finite, including the remaining lengths. Run `make typical` for the [finite checks](validation.md).
+* In the [Paley tournament on 67 players](paley67/README.md), $\tau_2=15$. The upper bound replaces two of the sixteen common predecessors of a fixed pair with one other player. The lower bound is an exhaustive search in two cases. Run `make paley67` with Python 3.10+ and a C++17 compiler supporting unsigned 128-bit integers.
+* For arbitrary tournaments, [exchanging players](exchange.md) forces many distinct sets of possible replacements after removing a fixed fraction of a minimum set at the orders and lengths specified there. A [sampling argument](external.md) also gives many tests outside the chosen set that have few common predecessors inside it, in the range specified there. Neither result proves the required growth of $\tau_j$.
+
+## Random geometric tournaments
+
+Give the players independent standard Gaussian labels in even dimension $d$ and determine each game by the sign of a fixed orthogonal skew-symmetric bilinear form. The [dimension threshold](spherical.md) shows that in every dimension this model fails with probability tending to one below $(\ln 2-\epsilon)n^2 2^n$ for fixed $\epsilon>0$. When $d\sim n^4$ the threshold coefficient is about $0.741898$. For $d/n^4\to\infty$ it is $\ln 2$. Exceptional configurations are possible in principle. Run `make spherical` for the [identity checks and examples](spherical.txt).
+
 ## Patterns of wins and losses
 
 [Sampling inequality](product.md) · [Sharp moment bounds](interpolation.md) · [Group examples](cores.md) · [Endpoint examples](endpoints.md)
