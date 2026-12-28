@@ -1,0 +1,35 @@
+Reverse inequality, square roots on {0,1,2} (binary cube on {0,1})
+  joint laws t=1: 58
+  joint laws t=2: 1
+  joint laws t=3: 1
+  (5): 141433
+  (6): 901
+  scalar boundary: 7
+  scalar identities: 566
+Extension at a=1/2, theta=3/5, p=1/64
+  derivative bound: 100489/102480
+  (5) with f^p: 8435, (6) with f^p: 23
+Systems with sharp density caps on the given data
+  equality: t=1, rows=2, theta=1/2, K1=1, K2=1, max integral/cap <= 10000/10000
+  weighted: t=3, rows=4, theta=2/5, K1=1728/383, K2=2337417/380702, max integral/cap <= 2730/10000
+  extension p=1/64: t=4, rows=4, theta=3/5, K1=10016/10005, K2=26593748032/2374031025, max integral/cap <= 9332/10000
+  restricted: 9 lists, m0=1, H=245/64, |G|=3/5
+  restricted: t=2, rows=3, theta=2/5, K1=75/41, K2=128/65, max integral/cap <= 5674/10000
+  Paley(3): 3 lists, m0=1, H=3/2, |G|=3/3
+  Paley(3): t=1, rows=3, theta=1/3, K1=1, K2=1, max integral/cap <= 10000/10000
+  Paley(7): 49 lists, m0=1, H=7/4, |G|=7/7
+  Paley(7): t=2, rows=7, theta=1/3, K1=9/7, K2=1, max integral/cap <= 7824/10000
+  Paley(11): 121 lists, m0=2, H=11/8, |G|=11/11
+  Paley(11): t=2, rows=11, theta=2/5, K1=25/22, K2=1, max integral/cap <= 8844/10000
+  Paley(19): 6859 lists, m0=1, H=19/8, |G|=19/19
+  Paley(19): t=3, rows=19, theta=2/5, K1=729/361, K2=1, max integral/cap <= 4994/10000
+Totals for systems (Walsh tested at each 1 <= h <= t)
+  (2) systems: 7 original + 1 extension
+  (3): 5 original + 2 extension
+  (7): 49 original + 4 extension
+  PSD: 16
+  Gram entries: 319
+  lists: 7823
+  Walsh words: 62060
+  Walsh moments: 80
+PASS. Finite instances only; no asymptotic conclusion or bound on f(n) is inferred.

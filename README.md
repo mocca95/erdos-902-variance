@@ -1,8 +1,31 @@
 # Bounds and construction limits for Schütte’s tournament problem
 
-Tony Montero Canete · 27 December 2026 · **Partial results for [Erdős problem 902](https://erdosproblemaday.com/problem/902)**
+Tony Montero Canete · 28 December 2026 · **Partial results for [Erdős problem 902](https://erdosproblemaday.com/problem/902)**
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted lower bound is $(0.7766-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
+
+## Patterns of wins and losses
+
+[Sampling inequality](product.md) · [Sharp moment bounds](interpolation.md) · [Group examples](cores.md) · [Endpoint examples](endpoints.md)
+
+Let $M\le n^2 2^n$ and assume $S_n$. There are a set $G$ of at least $(n+1)2^{n-2}$ players and a probability law on targets such that a list of $h$ independent targets has the following properties with probability tending to one.
+
+* For $h=o(\sqrt{n/\ln n})$, all $2^h$ win and loss patterns occur on $(1+o(1))|G|2^{-h}$ players in $G$ each.
+* For $h\le\gamma(n-1)$ and fixed $\gamma<(2\ln 2-1)/\ln 2=0.55730\ldots$, at least $2^h/n^{O_\gamma(1)}$ patterns occur on at least $|G|2^{-h}/2$ players in $G$ each.
+
+At record lows of $f(n)/(n^u2^n)$ for fixed $u>2$ one can use uniform targets at minimum order. In that case the first statement extends to $h=o(\sqrt n)$ with a retained set of any fixed fraction sufficiently close to one, and the second allows any fixed $\gamma$ in the indicated range with $|G|\gg_{u,\gamma} M$.
+
+The proof compares moments of pattern counts by changing one coordinate at a time. For balanced rows with bounded density constants in a general rectangular system, the critical fraction of the sampling length for the expected entropy deficit is $(2\ln 2-1)/\ln 2$. For the logarithm of the averaged second moment of normalized pattern counts it is $2\ln 2-1$. At either endpoint the corresponding quantity can grow as the cube root of the sampling length, and this rate is sharp. The matching examples are rectangular. Run `make product interpolation` for the [rational checks](product.txt) and [coordinate comparisons](transfercheck.txt).
+
+## Which players can complete a dominating set?
+
+At minimum order, [prescribing the extra players](fans.md) allows every pattern on a list $Q$ of $\lfloor d\log_2 n\rfloor$ random players for fixed $0<d<1$, for a set of indices $n$ of natural density one and also at the records above. With probability tending to one, for each $I\subseteq Q$ there is an $n$-set $T$ disjoint from $Q$ such that $T\cup J$ dominates precisely when $I\cap J\ne\varnothing$, simultaneously for every $J\subseteq Q$. There are many choices of $T$, with small, disjoint sets of common predecessors for a packing of these choices.
+
+At any order $M\le n^2 2^n$ with $S_n$, put $C=M/(n2^n)$. The [weighted sampling bound](spread.md) gives at least $\exp((\ln 2-o(1))n^2)$ sets of $n$ players with fewer than $Cn-n/(16\ln n)$ common predecessors. At a fixed limiting ratio $C$, the [one-step cutoff](onecut.md) saves more than $n/4$ relative to $M2^{-n}$, and one can [exclude prescribed players](avoidtargets.md) both from the sets and from their common predecessors. Run `make spread` for the [finite tests](spread.txt).
+
+## Independently relabelled teams
+
+The [team model](permutations.md) assigns a separate random bijection to each class of opponents in a binary affine construction. For polynomially many teams, at least linearly many in $n$, with team size $2^{n+O(\log n)}-1$ and the specified fixed games within teams, [the second moment bound](sharper.md) gives failure with probability tending to one below $(1-\epsilon)(\ln2)n^2 2^n$ for every fixed $0<\epsilon<1$ if each class has at most half the teams. Two balanced classes suffice. The conclusions concern these random models and allow exceptional relabellings.
 
 ## How many games must change?
 
