@@ -327,3 +327,21 @@ probes:
 	@mkdir -p tmp
 	python3 probes.py > tmp/probes.txt
 	diff -u probes.txt tmp/probes.txt
+
+.PHONY: subgroups
+subgroups:
+	@mkdir -p tmp
+	python3 -B subgroups.py > tmp/subgroups.txt
+	diff -u subgroups.txt tmp/subgroups.txt
+
+.PHONY: cayley
+cayley:
+	@mkdir -p tmp
+	python3 -B cayley.py > tmp/cayley.txt
+	diff -u cayley.txt tmp/cayley.txt
+
+.PHONY: weightedprobes
+weightedprobes:
+	@mkdir -p tmp
+	python3 -B weightedprobes.py > tmp/weightedprobes.txt
+	diff -u weightedprobes.txt tmp/weightedprobes.txt

@@ -1,0 +1,9 @@
+Order 21 subgroups [(1, 1), (3, 7), (7, 1), (21, 1)] coset unions 447
+Incidence bounds 27825 holes 7938 extras 7938
+Pairs of subgroup tests 21 changes (-,0,+) [62, 66, 82]
+Order 27 subgroups [(1, 1), (3, 13), (9, 13), (27, 1)] coset unions 1599
+Incidence bounds 196755 holes 58968 extras 151632
+Pairs of subgroup tests 78 changes (-,0,+) [78, 624, 312]
+Subspaces 3 dimensions 0 through 3 total 28
+Subspaces 8 dimensions 0 through 8 total 127902864
+Subspaces 15 dimensions 0 through 15 total 2078153254879878944892861184

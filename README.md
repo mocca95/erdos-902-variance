@@ -17,6 +17,16 @@ Write $\tau_j$ for the least size of a set of players containing a common predec
 * In a [fair random tournament](typical.md), put $N=\lfloor\log_2 M\rfloor$. With probability tending to one, simultaneously for $1\le j\le N-14\log_2 N$, each $\tau_j$ is one of two explicit consecutive integers. For diverging $j$ the leading term is $(\ln 2+o(1))jN2^j$ whenever $\tau_j$ is finite, including the remaining lengths. Run `make typical` for the [finite checks](validation.md).
 * In the [Paley tournament on 67 players](paley67/README.md), $\tau_2=15$. The upper bound replaces two of the sixteen common predecessors of a fixed pair with one other player. The lower bound is an exhaustive search in two cases. Run `make paley67` with Python 3.10+ and a C++17 compiler supporting unsigned 128-bit integers.
 * For arbitrary tournaments, [exchanging players](exchange.md) forces many distinct sets of possible replacements after removing a fixed fraction of a minimum set at the orders and lengths specified there. A [sampling argument](external.md) also gives many tests outside the chosen set that have few common predecessors inside it, in the range specified there. Neither result proves the required growth of $\tau_j$.
+* In an $S_n$ tournament of order $M\le n^2 2^n$, for each minimum level-$j$ transversal $B$ at the indicated levels, a [weighted selection](weightedprobes.md) controls every player's probability of remaining, even when the final intersection must avoid $o(n2^k)$ prescribed players. It yields fractional packings of total weight $(1-o(1))2^k$ inside the starting transversal. The marginal bound holds up to $k=o(n/\ln n)$, and $k=o(n)$ for $M=O(n2^n)$, at all but $o(n)$ levels in the stated interval. Run `make weightedprobes` for the [examples](weightedprobes.txt).
+
+## Random Cayley tournaments
+
+On a group of odd order $M$ choose one element of each nonidentity inverse pair independently and fairly, and let $a$ beat $b$ if $a^{-1}b$ was chosen.
+
+* The [leading threshold for every such group](subgroups.md) depends on the number of subgroups of each order up to $n$. The largest threshold along suitable sequences is $(\ln 2+o(1))n^2(\log_3 n)2^n$ players. At this scale the obstruction comes from subgroups of order $n$. Run `make subgroups` for the [coset and probability checks](subgroups.txt).
+* If every nonidentity element has order greater than $2n$, the [Poisson limit](cayley.md) for missing translation orbits gives a transition at $M2^{-n}=\ln(\binom{M}{n}/M)+O(1)$. For abelian groups under the same hypothesis the transition for realizing **all** win and loss patterns depends on the parity of $n$. Run `make cayley` for the [finite tests](cayley.txt).
+
+These are random models. The estimates leave open whether there are exceptional choices giving much smaller tournaments.
 
 ## Random geometric tournaments
 

@@ -1,0 +1,4 @@
+Weighted identities: 6734 paths, 20202 steps, 6734 steps without future mass
+Paley 67: 0 prescribed, 3375 lists, minimum 6 retained 44 maximum conditional cap 498960/304349 groups 256
+Paley 67: 1 prescribed, 3375 lists, minimum 1 retained 25 maximum conditional cap 223534080/42236741 groups 256
+Group tails: 128 tests, retained mass 9/10 discarded histories 1
