@@ -1,0 +1,4 @@
+Nonempty clutters: 166. Grouped coefficients: 2486. Maximum absolute value: 3.
+Interpolation identities: 821.
+Corrected two-star marginals: 192. Changed entries: 128.
+Fourier boundary checks: 2944.

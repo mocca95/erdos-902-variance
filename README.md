@@ -16,6 +16,14 @@ Write $\tau_j$ for the least size of a set of players containing a common predec
 
 Give the players independent standard Gaussian labels in even dimension $d$ and determine each game by the sign of a fixed orthogonal skew-symmetric bilinear form. The [dimension threshold](spherical.md) shows that in every dimension this model fails with probability tending to one below $(\ln 2-\epsilon)n^2 2^n$ for fixed $\epsilon>0$. When $d\sim n^4$ the threshold coefficient is about $0.741898$. For $d/n^4\to\infty$ it is $\ln 2$. Exceptional configurations are possible in principle. Run `make spherical` for the [identity checks and examples](spherical.txt).
 
+## Can local probability laws decide the order?
+
+A star records all games of one player. At some order $M=O(n2^n)$ there are [probability laws on up to $n$ stars](coherent.md) which agree on the joint distribution of all games shared by any two observations. Every observed set of $s\le n$ players has at least $c n2^{n-s}$ common predecessors, for some constant $c>0$, with probability one in its law. A disjoint $n$ by $n$ rectangle of games is exactly uniform. Even after fixing $p$ valid stars, the conditional moment matrices for functions using at most $d$ more stars per term are positive semidefinite if $p+2d+64\log_2 d\le n$ and $d\ge1$.
+
+This construction does **not** give a joint distribution on all the games. The [first construction](localstars.md) gives consistency for nested observations and leads to [coverage tests after a long prefix](localrows.md). A [variant with private tests](localexchange.md) handles some linear inequalities expressing minimality. Run `make localstars` for the [small examples](localstars.txt) and [finite differences](coherent.txt).
+
+The [assignment argument](menus.md) examines a different strategy in an actual tournament. It asks each target to defeat a small list of opponents. Many individual substitutions can work, but requiring the same choices to work across many groups of positions can fail even with requests approaching length $n$ in the stated regime.
+
 ## Patterns of wins and losses
 
 [Sampling inequality](product.md) · [Sharp moment bounds](interpolation.md) · [Group examples](cores.md) · [Endpoint examples](endpoints.md)
@@ -24,6 +32,8 @@ Let $M\le n^2 2^n$ and assume $S_n$. There are a set $G$ of at least $(n+1)2^{n-
 
 * For $h=o(\sqrt{n/\ln n})$, all $2^h$ win and loss patterns occur on $(1+o(1))|G|2^{-h}$ players in $G$ each.
 * For $h\le\gamma(n-1)$ and fixed $\gamma<(2\ln 2-1)/\ln 2=0.55730\ldots$, at least $2^h/n^{O_\gamma(1)}$ patterns occur on at least $|G|2^{-h}/2$ players in $G$ each.
+
+A [rate calculation](rates.md) also reaches lists of full length. There is a law on targets such that, with probability tending to one, an independent list of length $n$ realizes at least $\exp((0.60352748-o(1))n)$ distinct patterns of exactly $\lfloor n/2\rfloor$ losses, each on at least $n/16$ rows outside the list. The sampling permits repetitions. The note gives sharp exponential rates for all fixed finite moment orders $r\ge1$ in the rectangular model. Run `make rates` for the [checks](ratescheck.txt).
 
 At record lows of $f(n)/(n^u2^n)$ for fixed $u>2$ one can use uniform targets at minimum order. In that case the first statement extends to $h=o(\sqrt n)$ with a retained set of any fixed fraction sufficiently close to one, and the second allows any fixed $\gamma$ in the indicated range with $|G|\gg_{u,\gamma} M$.
 

@@ -1,0 +1,5 @@
+Certified 0.08961969527 < G < 0.08961969528
+Certified 0.60352748528 < ln 2 - G < 0.60352748529
+Central counts checked: 16
+Part-wise pattern calculations checked: 5088
+Floating point erasure tilts checked: 540

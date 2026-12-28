@@ -1,0 +1,6 @@
+Orders (2,) face support checks 2
+Orders (3, 4) face support checks 115
+Orders (2, 2, 2) face support checks 1242
+Orders (2, 3, 4) face support checks 2107
+Rectangle cancellations 63 control beyond degree range 9580416
+Nonzero grouped coefficients across 127 families 823

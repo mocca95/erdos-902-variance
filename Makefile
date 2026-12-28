@@ -278,3 +278,16 @@ paley67:
 	diff -u paley67/exchange.txt tmp/exchange.txt
 	python3 paley67/audit.py > tmp/audit.txt
 	diff -u paley67/audit.txt tmp/audit.txt
+
+.PHONY: localstars rates
+localstars:
+	@mkdir -p tmp
+	python3 localstars.py > tmp/localstars.txt
+	diff -u localstars.txt tmp/localstars.txt
+	python3 coherent.py > tmp/coherent.txt
+	diff -u coherent.txt tmp/coherent.txt
+
+rates:
+	@mkdir -p tmp
+	python3 ratescheck.py > tmp/ratescheck.txt
+	diff -u ratescheck.txt tmp/ratescheck.txt
