@@ -1,0 +1,10 @@
+Rational channel and posterior bounds passed for 0 <= r <= 1/198
+Depth 8 lower minus upper bound on XB > 1131/12437500
+Depth >= 9 lower minus upper bound on XB > 17/500000
+Limiting coefficient 97079/125000 = 0.776632
+Nonuniform coordinate means at v = 0, 1/3 and 1.372
+m = 4 r = 1/198 sign vectors 48 joint masses above tolerance 178
+m = 5 r = 1/5 sign vectors 96 joint masses above tolerance 518
+m = 6 r = 1/256 sign vectors 192 joint masses above tolerance 1522
+Two derivative calculations and both inequalities in (4) passed
+Decimal precision 78 absolute tolerance 1E-58

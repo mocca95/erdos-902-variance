@@ -2,9 +2,11 @@
 
 Tony Montero Canete · 28 December 2026 · **Partial results for [Erdős problem 902](https://erdosproblemaday.com/problem/902)**
 
-A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted lower bound is $(0.776623-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
+A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted lower bound is $(0.776632-o(1))n2^n$. The classical upper bound is $(\ln 2+o(1))n^2 2^n$.
 
-## A lower bound from opposite observations
+## A lower bound from coupled observations
+
+The [Hellinger affinity argument](affinity.md) gives $0.776632$ for tournaments and for the geometric mean of the two part sizes in the bipartite problem below. A comparison of square roots of likelihoods permits a stronger signal. We couple the resulting two biased observations through opposite uniform signs to control the average intersection of two responses. Run `make affinity` for the [rational comparisons and finite tests](affinity.txt).
 
 The [reverse divergence argument](opposite.md) compares a sparse random query with noisy signs. It then uses a sign vector and its negative as observations to draw two responses. Their intersection gives a constraint at every fixed depth from eight onwards, using the [earlier bounds](output/pdf/tilt.pdf) at depths six and seven. The coefficient $0.776623$ also applies to the geometric mean of the part sizes in the bipartite problem with the property on both sides. Run `make opposite tilt` for the [rational comparisons and finite tests](opposite.txt) and the [earlier certificate](tilt.txt).
 

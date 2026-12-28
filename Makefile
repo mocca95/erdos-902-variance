@@ -345,3 +345,9 @@ weightedprobes:
 	@mkdir -p tmp
 	python3 -B weightedprobes.py > tmp/weightedprobes.txt
 	diff -u weightedprobes.txt tmp/weightedprobes.txt
+
+.PHONY: affinity
+affinity:
+	@mkdir -p tmp
+	python3 -B affinity.py > tmp/affinity.txt
+	diff -u affinity.txt tmp/affinity.txt
