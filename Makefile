@@ -315,3 +315,9 @@ opposite:
 	@mkdir -p tmp
 	python3 opposite.py > tmp/opposite.txt
 	diff -u opposite.txt tmp/opposite.txt
+
+.PHONY: traces
+traces:
+	@mkdir -p tmp
+	python3 -B traces.py > tmp/traces.txt
+	diff -u traces.txt tmp/traces.txt

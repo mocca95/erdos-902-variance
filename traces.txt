@@ -1,0 +1,15 @@
+posterior 1 1 pairs 125 survival in parts per million 1000000
+posterior 1 2 pairs 625 survival in parts per million 1000000
+posterior 1 3 pairs 3125 survival in parts per million 1000000
+posterior 3/4 1 pairs 125 survival in parts per million 913333
+posterior 3/4 2 pairs 625 survival in parts per million 839758
+posterior 3/4 3 pairs 3125 survival in parts per million 776848
+Paley 67 adaptive traces 3 minimal subsets 3 conditional tests 9
+k 1 adaptive 1.000000000 noisy 0.404069292
+k 2 adaptive 0.707518750 noisy 0.387900889
+k 3 adaptive 0.535894192 noisy 0.386434847
+k 4 adaptive 0.425197995 noisy 0.386305655
+k 5 adaptive 0.349319134 noisy 0.386295218
+k 6 adaptive 0.294885958 noisy 0.386294424
+k 7 adaptive 0.254375866 noisy 0.386294366
+k 8 adaptive 0.223284703 noisy 0.386294361
