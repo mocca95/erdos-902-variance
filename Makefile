@@ -303,3 +303,9 @@ nonextension:
 	@mkdir -p tmp
 	python3 nonextension.py > tmp/nonextension.txt
 	diff -u nonextension.txt tmp/nonextension.txt
+
+.PHONY: original
+original:
+	@mkdir -p tmp
+	python3 original.py > tmp/original.txt
+	diff -u original.txt tmp/original.txt

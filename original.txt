@@ -1,0 +1,25 @@
+Rows, columns, selected rows (6, 2, 4) arrays 4096 signed sums by successful row count [9, -30, 31, -4, -9, 2, 1]
+Rows, columns, selected rows (5, 3, 3) arrays 32768 signed sums by successful row count [-49, 133, -106, 10, 11, 1]
+Rows, columns, selected rows (4, 4, 4) arrays 65536 signed sums by successful row count [1, -4, 6, -4, 1]
+Rows, columns, selected rows (8, 2, 4) arrays 65536 signed sums by successful row count [81, -216, 108, 120, -74, -40, 12, 8, 1]
+Initial row and change parameter pairs 5502
+Discrete first surviving integral, orders (2, 2) 8523/16384000
+Discrete first surviving integral, orders (3, 3) 741501/41943040000
+Discrete first surviving integral, orders (4, 4) 2901717/4194304000000
+Discrete first surviving integral, orders (5, 5) 6590020437/214748364800000000
+Distinct tuples 16 2 first minimizing minus count 8 minimum times N^(r/2) -16/15
+Distinct tuples 64 2 first minimizing minus count 32 minimum times N^(r/2) -64/63
+Distinct tuples 256 2 first minimizing minus count 128 minimum times N^(r/2) -256/255
+Distinct tuples 1024 2 first minimizing minus count 512 minimum times N^(r/2) -1024/1023
+Distinct tuples 16 4 first minimizing minus count 5 minimum times N^(r/2) -640/91
+Distinct tuples 64 4 first minimizing minus count 25 minimum times N^(r/2) -249344/39711
+Distinct tuples 256 4 first minimizing minus count 114 minimum times N^(r/2) -16564224/2731135
+Distinct tuples 1024 4 first minimizing minus count 484 minimum times N^(r/2) -13893632/2310523
+Distinct tuples 16 6 first minimizing minus count 3 minimum times N^(r/2) -1024/7
+Distinct tuples 64 6 first minimizing minus count 21 minimum times N^(r/2) -37240832/334707
+Distinct tuples 256 6 first minimizing minus count 105 minimum times N^(r/2) -43140775936/411308931
+Distinct tuples 1024 6 first minimizing minus count 466 minimum times N^(r/2) -10298576601088/99417407243
+Distinct tuples 16 8 first minimizing minus count 2 minimum times N^(r/2) -65536/15
+Distinct tuples 64 8 first minimizing minus count 18 minimum times N^(r/2) -6358564864/1983049
+Distinct tuples 256 8 first minimizing minus count 98 minimum times N^(r/2) -7932426638589952/2560398095475
+Distinct tuples 1024 8 first minimizing minus count 452 minimum times N^(r/2) -62155392318177280/20372821673861

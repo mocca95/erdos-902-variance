@@ -2,7 +2,7 @@
 
 Tony Montero Canete · 28 December 2026 · [Erdős problem 902](https://erdosproblemaday.com/problem/902)
 
-Here is a test of the distinction between the local positivity in [the full degree construction](fullstars.md) and a joint distribution on actual tournaments. At order $M=O(n2^n)$ there exist **relabelling-invariant** local laws with all its consistency, support and positivity conclusions, yet with no extension to a joint law. We change the laws at the very last level only. We do not decide whether the unmodified laws extend, or whether any actual tournament has Schütte's property at such an order.
+Here is a test of the distinction between the local positivity in [the full degree construction](fullstars.md) and a joint distribution on actual tournaments. At order $M=O(n2^n)$ there exist **relabelling-invariant** local laws with all its consistency, support and positivity conclusions, yet with no extension to a joint law. We change the laws at the very last level only. A [subsequent argument](original.md) treats the unmodified laws. Whether any actual tournament has Schütte's property at such an order remains open.
 
 We use the notation and constants of that construction with $n$ sufficiently large. A star is the list of all games incident to one player. We keep the laws on fewer than $n$ stars unchanged. We keep the uniform error bound $e^{-1000n}$ from density one on the valid configurations of $n$ stars, relative to independent fair games. The threshold on every set $U$ is still $|D(U)|\ge b_{n-|U|}$, where $D(U)$ is the set of players who beat all its members.
 
