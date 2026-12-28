@@ -309,3 +309,9 @@ original:
 	@mkdir -p tmp
 	python3 original.py > tmp/original.txt
 	diff -u original.txt tmp/original.txt
+
+.PHONY: opposite
+opposite:
+	@mkdir -p tmp
+	python3 opposite.py > tmp/opposite.txt
+	diff -u opposite.txt tmp/opposite.txt

@@ -1,0 +1,4 @@
+X >= 198 required > 121/50000 available < 117/50000 separation > 1/12500
+X >= 396 required > 2957/1000000 available < 737/250000 separation > 9/1000000
+Limiting coefficient 776623/1000000
+Sign observations tested with opposite observations 360
