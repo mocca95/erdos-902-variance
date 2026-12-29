@@ -531,3 +531,9 @@ layers:
 	@mkdir -p tmp
 	python3 -B layers.py > tmp/layers.txt
 	diff -u layers.txt tmp/layers.txt
+
+.PHONY: tree
+tree:
+	@mkdir -p tmp
+	python3 -B tree.py > tmp/tree.txt
+	diff -u tree.txt tmp/tree.txt

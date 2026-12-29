@@ -1,0 +1,5 @@
+Nonempty team subsets 8191 starting rows 40448 sibling differences 12800
+Message assignments 65536 strict rank inequalities 12723 joint outcomes with two references 16384
+Rank loss counts for three width-six rows [234360, 27342, 441, 1]
+Projected systems 8820 counts by rank [264, 2991, 3615, 1950]
+Viable prefixes by rank drop [43620, 46368, 19752] infeasible prefixes 75480

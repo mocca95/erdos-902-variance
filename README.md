@@ -4,14 +4,18 @@ Tony Montero Canete · 29 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted bounds, for sufficiently large $n$, are
 $$
-             (0.77663853515625-o(1))n2^n\le f(n)\le C n^{7/4}\sqrt{\ln n}\,2^n .
+             (0.77663853515625-o(1))n2^n\le f(n)\le C n^{5/3}(\ln n)^{3/2}2^n .
 $$
 
 Here $C$ is an absolute constant.
 
+## Nested teams
+
+[Teams at the leaves of a tree](tree.md) give the upper bound above. At each level only the new differences between siblings need to contribute to the rank. Extra copies of the tree with some initial messages set to zero supply candidates for lists with several targets on a single tag. Run `make tree` for the [exact checks](tree.txt).
+
 ## Two layers of teams
 
-[The two-layer construction](layers.md) gives the upper bound above. Both layers admit translations when testing a candidate in the first layer. Within the second layer, a player sometimes plays one game against a whole team or tag. In one direction this handles repeated targets. In the other direction it can make the successes of different candidates dependent. Run `make layers` for [the exact finite checks](layers.txt).
+[The two-layer construction](layers.md) gives $f(n)=O(n^{7/4}\sqrt{\ln n}\,2^n)$. Both layers admit translations when testing a candidate in the first layer. Within the second layer, a player sometimes plays one game against a whole team or tag. In one direction this handles repeated targets. In the other direction it can make the successes of different candidates dependent. Run `make layers` for [the exact finite checks](layers.txt).
 
 ## Sharing guard maps
 
