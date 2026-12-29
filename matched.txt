@@ -1,0 +1,12 @@
+Certified coefficient in (0.533649035112, 0.533649035113)
+Verified alpha* bounds, (2 alpha*)^2 < 2, x* > 1/3 and A* B* = 1
+rho 1/4 alpha 18/25 |S| 16 r 0 h 1  max ratios at scales 1,2,4 (rounded)  0.9037888 0.8168343 0.6672182
+rho 1/4 alpha 697/1000 |S| 4 r 1 h 2  max ratios at scales 1,2,4 (rounded)  1.3659335 1.8657744 3.4811141
+rho 1/4 alpha 83/100 |S| 16 r 0 h 1  max ratios at scales 1,2,4 (rounded)  0.0209212 0.0004377 0.0000002
+rho 1/8 alpha 18/25 |S| 4 r 1 h 2  max ratios at scales 1,2,4 (rounded)  0.4301022 0.1849879 0.0342205
+rho 1/8 alpha 697/1000 |S| 4 r 1 h 2  max ratios at scales 1,2,4 (rounded)  0.5100591 0.2601603 0.0676834
+rho 1/8 alpha 83/100 |S| 8 r 0 h 1  max ratios at scales 1,2,4 (rounded)  0.4057639 0.1646443 0.0271078
+rho 2/5 alpha 18/25 |S| 8 r 0 h 1  max ratios at scales 1,2,4 (rounded)  0.7221111 0.5214445 0.2719043
+rho 2/5 alpha 697/1000 |S| 8 r 0 h 1  max ratios at scales 1,2,4 (rounded)  0.9632982 0.9279433 0.8610788
+rho 2/5 alpha 83/100 |S| 8 r 0 h 1  max ratios at scales 1,2,4 (rounded)  0.1252168 0.0156792 0.0002458
+Subspaces 16 ordered tuples 7274 reserve means 576

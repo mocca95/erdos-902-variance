@@ -429,3 +429,9 @@ three:
 	@mkdir -p tmp
 	python3 -B three.py > tmp/three.txt
 	diff -u three.txt tmp/three.txt
+
+.PHONY: matched
+matched:
+	@mkdir -p tmp
+	python3 -B matched.py > tmp/matched.txt
+	diff -u matched.txt tmp/matched.txt

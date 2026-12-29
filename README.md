@@ -4,10 +4,18 @@ Tony Montero Canete · 29 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted bounds, for sufficiently large $n$, are
 $$
-             (0.77663853515625-o(1))n2^n\le f(n)\le 0.5342\,n^2 2^n .
+             (0.77663853515625-o(1))n2^n\le f(n)\le 0.53365\,n^2 2^n .
 $$
 
 ## An upper bound from two translations
+
+[Taking limits in the binary construction](matched.md) gives
+$$
+ \limsup_{n\to\infty}\frac{f(n)}{n^2 2^n}
+ \le \left(1-\big(\log_2(5-\sqrt{13})\big)^2\right)\ln 2
+ =.5336490351\ldots .
+$$
+We also prove a restriction on the dimension in this random model. When the table parameter and the reserve probability ratio are equal as specified there, any fixed dimension ratio above $\log_2(5-\sqrt{13})$ leads to failure with high probability. The proof tests lists built from two kinds of subspaces. Run `make matched` with Python 3.10+ for the [rational comparisons and finite tests](matched.txt).
 
 The [binary construction with three groups of reserves](three.md) proves $f(n)\le .5342 n^2 2^n$ for all sufficiently large $n$. The two outcomes for a pair of main tags have negative correlation. A third group of players covers lists with too many repetitions of a tag. We show that when the same tag appears twice, the average logarithmic cost of beating the two players is exactly the cost of two fair games before occupied teams are removed. Run `make three` with Python 3.10+ for the [rational comparisons and finite tests](three.txt).
 
