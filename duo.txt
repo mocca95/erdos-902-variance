@@ -1,0 +1,6 @@
+Rational comparisons passed. Rounded estimates
+Selector 0.30052357222952  dimensions 0.58496250072116 0.31660821596741  bound 0.38648369511856
+Subspace rank profiles 286 row pairs 2732
+Single-part evaluation tests 384 two-part tests 324
+Joint-win cutoff checks 90
+Translation and guard comparisons 12544 free actions 90

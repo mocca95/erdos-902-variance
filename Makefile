@@ -495,3 +495,21 @@ switch:
 	@mkdir -p tmp
 	python3 -B switch.py > tmp/switch.txt
 	diff -u switch.txt tmp/switch.txt
+
+.PHONY: duo
+duo:
+	@mkdir -p tmp
+	python3 -B duo.py > tmp/duo.txt
+	diff -u duo.txt tmp/duo.txt
+
+.PHONY: reversals
+reversals:
+	@mkdir -p tmp
+	python3 -B reversals.py > tmp/reversals.txt
+	diff -u reversals.txt tmp/reversals.txt
+
+.PHONY: lift
+lift:
+	@mkdir -p tmp
+	python3 -B lift.py > tmp/lift.txt
+	diff -u lift.txt tmp/lift.txt

@@ -1,0 +1,4 @@
+all M=5 n=1 examples 704 moves 898 444 final inequalities 10560 2112
+all M=7 n=2 examples 240 moves 0 0 final inequalities 6720 5040
+sample M=15 n=2 examples 60 moves 1909 240 final inequalities 7200 1260
+Paley extensions M=23 n=3 examples 10 moves 70 0 final inequalities 2760 1710

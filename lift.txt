@@ -1,0 +1,14 @@
+exponent between 1460463/1000000 and 91279/62500
+Paley 7 private normalized lists 1 extensions 1
+Paley 19 private normalized lists 7 extensions 33
+Paley 67 private normalized lists 60 extensions 1164
+order 88 length 2 draws 49 violations 0 bound 27/7
+order 88 length 2 draws 784 violations 0 bound 88/21
+order 88 length 2 draws 1680 violations 0 bound 127/30
+Paley 331 private normalized lists 70 extensions 10720
+order 380 length 3 draws 343 violations 0 bound 3373/343
+order 380 length 3 draws 175616 violations 0 bound 10378/1029
+order 380 length 3 draws 1016064 violations 0 bound 66763/7938
+order 60 length 3 draws 343 violations 336 bound 125/147
+order 60 length 3 draws 175616 violations 172032 bound 305/588
+order 60 length 3 draws 12544 violations 10752 bound 277/336

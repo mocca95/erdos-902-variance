@@ -4,8 +4,18 @@ Tony Montero Canete · 29 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted bounds, for sufficiently large $n$, are
 $$
-             (0.77663853515625-o(1))n2^n\le f(n)\le 0.427\,n^2 2^n .
+             (0.77663853515625-o(1))n2^n\le f(n)\le 0.386484\,n^2 2^n .
 $$
+
+## Two projections
+
+[Two independent projections](duo.md) give $\limsup f(n)/(n^2 2^n)\le .38648369511857$ where the exact upper bound is stated in (1) there. A pair of tags can use either comparison bit, their sum or a constant game. Each coordinate block permits its own translations. Run `make duo` for the [rational comparisons and finite tests](duo.txt).
+
+## Reversals and duplications
+
+[Single-game reversals](reversals.md) can reach a tournament with at least $f(n-1)(f(n-1)+1)/n$ private tests from every $S_n$ tournament, preserving $S_n$ along the path. On a density-one set of indices, for minimum tournaments we can reach at least $(1/2-o(1))M^2/n$ private tests. Run `make reversals` for the [finite tests](reversals.txt).
+
+[Successive duplication with reserves](lift.md) forces $M_n/2^n$ to grow at least as $n^{1.460463-o(1)}$ under the near-minimum order or maximum degree hypotheses stated there. The bound is specific to this iterative construction. Run `make lift` for [the checks](lift.txt).
 
 ## What pair counts can detect
 
