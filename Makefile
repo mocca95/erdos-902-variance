@@ -385,3 +385,15 @@ blockers:
 	@mkdir -p tmp
 	python3 -B blockers.py > tmp/blockers.txt
 	diff -u blockers.txt tmp/blockers.txt
+
+.PHONY: tags
+tags:
+	@mkdir -p tmp
+	python3 -B tags.py > tmp/tags.txt
+	diff -u tags.txt tmp/tags.txt
+
+.PHONY: strengths
+strengths:
+	@mkdir -p tmp
+	python3 -B strengths.py > tmp/strengths.txt
+	diff -u strengths.txt tmp/strengths.txt

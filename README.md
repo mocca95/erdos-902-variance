@@ -1,10 +1,10 @@
 # Bounds and construction limits for Schütte’s tournament problem
 
-Tony Montero Canete · 28 December 2026 · **Partial results for [Erdős problem 902](https://erdosproblemaday.com/problem/902)**
+Tony Montero Canete · 29 December 2026 · **Partial results for [Erdős problem 902](https://erdosproblemaday.com/problem/902)**
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted bounds, for sufficiently large $n$, are
 $$
-             (0.776632-o(1))n2^n\le f(n)\le 0.66\,n^2 2^n .
+             (0.776636171875-o(1))n2^n\le f(n)\le 0.66\,n^2 2^n .
 $$
 
 ## An upper bound from two translations
@@ -14,6 +14,8 @@ The [fixed-field construction](hyperplanes.md) lowers the coefficient of $n^2 2^
 The [growing-field variant](symmetry.md) uses a single translation by a symmetric matrix and a sparse set of guaranteed wins. It has a smaller saving of order $n^2 2^n/\log n$. Run `make hyperplanes symmetry` for the [rational comparisons and finite tests](hyperplanes.txt) and the [variant's checks](symmetry.txt).
 
 ## A lower bound from coupled observations
+
+[Mixing two signal strengths independently](strengths.md) gives $0.776636171875$ for tournaments and for the geometric mean of the two part sizes in the bipartite problem below. The two sign observations still use opposite uniform reference signs. Averaging the posterior errors over the strengths before comparing the two responses reduces the error bound. Run `make strengths` for the [rational comparisons and finite tests](strengths.txt).
 
 The [Hellinger affinity argument](affinity.md) gives $0.776632$ for tournaments and for the geometric mean of the two part sizes in the bipartite problem below. A comparison of square roots of likelihoods permits a stronger signal. We couple the resulting two biased observations through opposite uniform signs to control the average intersection of two responses. Run `make affinity` for the [rational comparisons and finite tests](affinity.txt).
 
@@ -39,6 +41,8 @@ With [a single message about the entire list](message.md) of entropy $o(n^2)$ on
 The [Poisson count argument](counts.md) studies another restriction. Reveal a label of the first player, then use it to classify the opponent. For $S_n$ and $M=2^n n^{O(1)}$, there is a sampling law under which a fixed positive prediction advantage with $I(Y;U)=O(\ln n)$ requires $\Omega(n^2/\ln n)$ classes on average. Here $Y$ is the first player and $U$ is the label. In particular with polynomially many teams of $2^n$ players each, if every team can classify each other team into a bounded number of classes on which its players have constant outcomes, the order must be $\Omega(n^2 2^n/\ln n)$. The [fixed-field upper bound](hyperplanes.md) uses much smaller tags and exponentially many of them. Run `make counts` for the [finite tests](counts.txt).
 
 A [reserve bound](blockers.md) handles schemes where a short list blocks the main players and their games against reserves are predicted by few profiles. With at least two main teams, balanced binary projections, subexponentially many tags, nonzero team vectors and one profile per tag, at least $(0.776632-o(1))n2^n$ reserves are needed. If the games within the reserve population are independently fair, the corresponding lower bound with high probability is $(\ln2-o(1))n^2 2^n$. Run `make blockers` for the [finite tests](blockers.txt).
+
+In a tournament with $S_n$ and [arbitrary rules on projection differences](tags.md) between tags on different teams with full labels, nonzero team vectors and one profile per tag against reserves, the reserves **together with one team** must contain at least $(.776632-o(1))n2^n$ players whenever the number $s$ of tags and the field size $q$ satisfy $\ln(2q)\ln(2s)=o(n)$. This allows constant outcomes between tags. Run `make tags` for the [examples](tags.txt).
 
 ## Random Cayley tournaments
 

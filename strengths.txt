@@ -1,0 +1,8 @@
+Rational channel bounds passed. Weight moments 1.092000800088164 2.5223935858791027
+Depth 8 margin > 1/250000
+Depth 9 margin > 1/250000
+Depth 10 margin > 1/250000
+Depth 11 margin > 1/250000
+Depth >=12 margin > 1/250000
+Limiting coefficient 0.776636171875
+Enumerated three tilted laws, their maximal couplings and the mixed overlap.
