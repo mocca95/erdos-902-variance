@@ -1,0 +1,8 @@
+R 53 profiles 2 d 0 steps 21 states 1373 expected cost 0.00045436018
+forced, random, high-profile drops, error drops: 31 1222 0 0
+R 53 profiles 3 d 1 steps 41 states 2194 expected cost 8.64620927e-29
+forced, random, high-profile drops, error drops: 321 1652 1 271
+dimension 2 shifted balanced rules checked 12
+dimension 3 shifted balanced rules checked 28
+dimension 4 shifted balanced rules checked 60
+dimension 5 shifted balanced rules checked 124

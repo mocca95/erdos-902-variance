@@ -36,6 +36,10 @@ For $M=2^{n+o(n)}$ and $S_n$ there is a sampling law $p$ with the following prop
 
 With [a single message about the entire list](message.md) of entropy $o(n^2)$ one may even choose a partition from the message. Under the list size bounds there, the expected mass of groups where prediction succeeds tends to zero. A common predecessor may be among the exceptions. Run `make coding message` for the Paley examples with [individual labels](coding.txt) and [joint messages](message.txt).
 
+The [Poisson count argument](counts.md) studies another restriction. Reveal a label of the first player, then use it to classify the opponent. For $S_n$ and $M=2^n n^{O(1)}$, there is a sampling law under which a fixed positive prediction advantage with $I(Y;U)=O(\ln n)$ requires $\Omega(n^2/\ln n)$ classes on average. Here $Y$ is the first player and $U$ is the label. In particular with polynomially many teams of $2^n$ players each, if every team can classify each other team into a bounded number of classes on which its players have constant outcomes, the order must be $\Omega(n^2 2^n/\ln n)$. The [fixed-field upper bound](hyperplanes.md) uses much smaller tags and exponentially many of them. Run `make counts` for the [finite tests](counts.txt).
+
+A [reserve bound](blockers.md) handles schemes where a short list blocks the main players and their games against reserves are predicted by few profiles. With at least two main teams, balanced binary projections, subexponentially many tags, nonzero team vectors and one profile per tag, at least $(0.776632-o(1))n2^n$ reserves are needed. If the games within the reserve population are independently fair, the corresponding lower bound with high probability is $(\ln2-o(1))n^2 2^n$. Run `make blockers` for the [finite tests](blockers.txt).
+
 ## Random Cayley tournaments
 
 On a group of odd order $M$ choose one element of each nonidentity inverse pair independently and fairly, and let $a$ beat $b$ if $a^{-1}b$ was chosen.

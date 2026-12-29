@@ -1,0 +1,10 @@
+Paley 7, t = 2, minimum multiplicity 1, Poisson mean 1
+Natural logarithms, tolerance 1e-10
+Label     erase  classes advantage      score    one-dim      joint   original     budget
+constant      0  7.00000  0.500000  0.1250000  0.0725507  0.1667559  0.1667559  0.7270343
+mod 3         0  5.28571  0.500000  0.1726190  0.3339293  0.4733856  0.4847760  1.8060265
+identity      0  2.00000  0.500000  0.3363636  0.8257202  0.8257202  0.8634682  2.6729445
+constant    1/4  8.00000  0.392857  0.0726065  0.0544049  0.1584985  0.1667559  0.7270343
+mod 3       1/4  6.28571  0.392857  0.1018828  0.2465276  0.3775452  0.4847760  1.8060265
+identity    1/4  3.00000  0.392857  0.2067827  0.5924929  0.6562607  0.8634682  2.6729445
+Additional single-count tests 288

@@ -373,3 +373,15 @@ symmetry:
 	@mkdir -p tmp
 	python3 -B symmetry.py > tmp/symmetry.txt
 	diff -u symmetry.txt tmp/symmetry.txt
+
+.PHONY: counts
+counts:
+	@mkdir -p tmp
+	python3 -B counts.py > tmp/counts.txt
+	diff -u counts.txt tmp/counts.txt
+
+.PHONY: blockers
+blockers:
+	@mkdir -p tmp
+	python3 -B blockers.py > tmp/blockers.txt
+	diff -u blockers.txt tmp/blockers.txt
