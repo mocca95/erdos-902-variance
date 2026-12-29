@@ -441,3 +441,9 @@ teammarks:
 	@mkdir -p tmp
 	python3 -B teammarks.py > tmp/teammarks.txt
 	diff -u teammarks.txt tmp/teammarks.txt
+
+.PHONY: active
+active:
+	@mkdir -p tmp
+	python3 -B active.py > tmp/active.txt
+	diff -u active.txt tmp/active.txt

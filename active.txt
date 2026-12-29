@@ -1,0 +1,7 @@
+Rational comparisons passed. Rounded estimates
+ln(7/4) 0.559615787935  threshold 0.476074395785  L 0.565597175854  distance 0.000900288589631
+Reverse H at .5 and .50001  0.022933944057  0.0229146170487
+Profile ratios 7 reserve laws 4
+Conditional activity tests 124
+Profile and cutoff pairs 31 ordered independent products 6727
+Table assignments 2324 truncated second moments 20 strict bounds after ignoring repeats 4
