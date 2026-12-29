@@ -435,3 +435,9 @@ matched:
 	@mkdir -p tmp
 	python3 -B matched.py > tmp/matched.txt
 	diff -u matched.txt tmp/matched.txt
+
+.PHONY: teammarks
+teammarks:
+	@mkdir -p tmp
+	python3 -B teammarks.py > tmp/teammarks.txt
+	diff -u teammarks.txt tmp/teammarks.txt

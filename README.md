@@ -4,10 +4,12 @@ Tony Montero Canete · 29 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted bounds, for sufficiently large $n$, are
 $$
-             (0.77663853515625-o(1))n2^n\le f(n)\le 0.53365\,n^2 2^n .
+             (0.77663853515625-o(1))n2^n\le f(n)\le 0.5088\,n^2 2^n .
 $$
 
 ## An upper bound from two translations
+
+The [construction with team marks](teammarks.md) gives $f(n)\le .5088 n^2 2^n$ for all sufficiently large $n$. Individual reserves mark a small proportion of the teams and have a lower chance of beating the teams they mark. The probabilities for hyperplane reserves can now be chosen independently of the two-bit table law. A product estimate for independent directions controls correlations apart from a small exceptional set. Run `make teammarks` with Python 3.10+ for the [rational comparisons and finite tests](teammarks.txt).
 
 [Taking limits in the binary construction](matched.md) gives
 $$

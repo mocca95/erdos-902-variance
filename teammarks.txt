@@ -1,0 +1,6 @@
+Rational comparisons passed. Rounded estimates
+kappa 2.88539296717e-06  J 0.999999999971  guard rate (nats) 1.799998e-10
+L 0.565597175854  distance using L 0.00744764109964  reverse H 0.0229146170487  reverse T 5.32088917146e-07
+D 0.516349535143  small-list rate 0.51619637  threshold 0.508592584853
+Tag profiles 7 vector assignments 1169 ordered independent moment checks 1519
+Mark assignments 271 reserve scenarios 15 hyperplane ratios 105
