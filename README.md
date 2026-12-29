@@ -4,8 +4,12 @@ Tony Montero Canete · 29 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted bounds, for sufficiently large $n$, are
 $$
-             (0.77663853515625-o(1))n2^n\le f(n)\le 0.386484\,n^2 2^n .
+             (0.77663853515625-o(1))n2^n\le f(n)\le (3+o(1))n^{39/20} 2^n .
 $$
+
+## A power saving in the upper bound
+
+[Grouped teams with random perturbations](grouped.md) give $f(n)=O(n^{1.95}2^n)$. A low dimensional space of perturbations for each group completes the span of the target vectors for most groups of candidates. Constraining the translations on the team and perturbation spaces still leaves enough of them to reduce the union bound. Run `make grouped` for the [exact finite checks](grouped.txt).
 
 ## Two projections
 

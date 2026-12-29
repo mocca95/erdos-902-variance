@@ -1,0 +1,7 @@
+Singleton multisets with K 5280 spanning 4187 violations without spanning 1093
+Two repeated tags with U 462720 tight means 270434
+Guard triples 512 with over four exceptional directions 148
+Mean truncated team weight 608/625
+Joint law per v 41472 weighted outcomes, hit probabilities 119/648 119/648 0 0
+Orbit rank 4 admissible matrices 16 tuples 16 lower bound 16
+Orbit rank 3 admissible matrices 512 tuples 64 lower bound 8

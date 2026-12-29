@@ -513,3 +513,9 @@ lift:
 	@mkdir -p tmp
 	python3 -B lift.py > tmp/lift.txt
 	diff -u lift.txt tmp/lift.txt
+
+.PHONY: grouped
+grouped:
+	@mkdir -p tmp
+	python3 -B grouped.py > tmp/grouped.txt
+	diff -u grouped.txt tmp/grouped.txt
