@@ -4,16 +4,20 @@ Tony Montero Canete · 29 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted bounds, for sufficiently large $n$, are
 $$
-             (0.776636171875-o(1))n2^n\le f(n)\le 0.66\,n^2 2^n .
+             (0.77663853515625-o(1))n2^n\le f(n)\le 0.6465\,n^2 2^n .
 $$
 
 ## An upper bound from two translations
+
+The [two-direction construction](directions.md) gives $f(n)\le .6465 n^2 2^n$ for all sufficiently large $n$. We use the field of five elements and add reserve players indexed by pairs of independent directions. We control a sum of correlations by estimating its square, separating proportional directions. The proof also compares the numbers of projection collisions and full sets of projections within the target tags. Run `make directions` for the [rational comparisons and finite tests](directions.txt).
 
 The [fixed-field construction](hyperplanes.md) lowers the coefficient of $n^2 2^n$ from the classical $\ln 2$ to $0.66$. Main players have vector labels over the field of eleven elements. A matrix translates the target list and its transpose translates the eligible candidates. All games needed to check coverage have unchanged outcomes. The resulting orbits reduce the number of cases in the union bound. Reserve players handle lists with too many dependent trials. We also show why lists containing the reserves themselves are covered.
 
 The [growing-field variant](symmetry.md) uses a single translation by a symmetric matrix and a sparse set of guaranteed wins. It has a smaller saving of order $n^2 2^n/\log n$. Run `make hyperplanes symmetry` for the [rational comparisons and finite tests](hyperplanes.txt) and the [variant's checks](symmetry.txt).
 
 ## A lower bound from coupled observations
+
+[Pairing unequal signal strengths](paired.md) gives $0.77663853515625$ for tournaments and for the geometric mean of the part sizes in the bipartite problem below. The two strengths follow a decreasing piecewise linear curve. The final section shows why these scalar inequalities alone admit constant increments at large depths. Run `make paired` for the [rational comparisons and finite tests](paired.txt) and the [limitation](pairlimit.txt).
 
 [Mixing two signal strengths independently](strengths.md) gives $0.776636171875$ for tournaments and for the geometric mean of the two part sizes in the bipartite problem below. The two sign observations still use opposite uniform reference signs. Averaging the posterior errors over the strengths before comparing the two responses reduces the error bound. Run `make strengths` for the [rational comparisons and finite tests](strengths.txt).
 

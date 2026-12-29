@@ -6,7 +6,7 @@ Let $f(n)$ be the minimum order $M\ge n$ of a tournament where every $n$ vertice
 $$
                  \liminf_{n\to\infty}\frac{f(n)}{n2^n}\ge .776636171875.
 $$
-This also holds for the geometric mean of the part sizes in the bipartite problem with the property on both sides. The order of growth remains open.
+This also holds for the geometric mean of the part sizes of a bipartite tournament in which both parts have at least $n$ players and every $n$ players in either part are beaten by one player in the opposite part. The order of growth remains open.
 
 The [affinity proof](affinity.md) couples two responses at equal signal strength $v$. Here we choose two strengths **independently**, keeping opposite uniform reference signs. The cost of the posterior errors can then be bounded by the square of a weighted average of their norms. This uses the intersection bound between every pair of responses, even when drawn at different strengths.
 

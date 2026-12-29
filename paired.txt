@@ -1,0 +1,7 @@
+Rational channel bounds passed.
+Depth 8 margin > 1/200000
+Depth 9 margin > 1/200000
+Depth 10 margin > 1/200000
+Depth >=11 margin > 1/200000
+Limiting coefficient 0.77663853515625
+Enumerated three tilted laws, their maximal couplings and nine paired overlaps.

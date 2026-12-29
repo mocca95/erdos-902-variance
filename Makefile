@@ -397,3 +397,17 @@ strengths:
 	@mkdir -p tmp
 	python3 -B strengths.py > tmp/strengths.txt
 	diff -u strengths.txt tmp/strengths.txt
+
+.PHONY: paired
+paired:
+	@mkdir -p tmp
+	python3 -B paired.py > tmp/paired.txt
+	diff -u paired.txt tmp/paired.txt
+	python3 -B pairlimit.py > tmp/pairlimit.txt
+	diff -u pairlimit.txt tmp/pairlimit.txt
+
+.PHONY: directions
+directions:
+	@mkdir -p tmp
+	python3 -B directions.py > tmp/directions.txt
+	diff -u directions.txt tmp/directions.txt
