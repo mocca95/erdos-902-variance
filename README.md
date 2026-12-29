@@ -7,6 +7,10 @@ $$
              (0.77663853515625-o(1))n2^n\le f(n)\le 0.427\,n^2 2^n .
 $$
 
+## What pair counts can detect
+
+For every $n\ge3$, [two tournaments of order $f(n)+17$](switch.md) have identical labelled counts of common wins and common losses for every pair, yet exactly one has $S_n$. Only 75 game results differ. Counts for at most three rows determine all common-win counts and decide $S_n$. Run `make switch` for the [exact tests](switch.txt), including the examples of orders 36, 84 and 348.
+
 ## A restriction on the random construction
 
 [Two triples of reserves](triples.md) rule out an order of $o(n^2 2^n)$ with nonvanishing probability in the specified random model. The table correlation and reserve probabilities can depend on $n$. The proof uses teams in a subspace or starts a test with six reserve players. It requires the stated bias, population and guard assumptions. Run `make triples` for the [exact checks](triples.txt).

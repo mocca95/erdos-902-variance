@@ -489,3 +489,9 @@ spectral:
 	@mkdir -p tmp
 	python3 -B spectral.py > tmp/spectral.txt
 	diff -u spectral.txt tmp/spectral.txt
+
+.PHONY: switch
+switch:
+	@mkdir -p tmp
+	python3 -B switch.py > tmp/switch.txt
+	diff -u switch.txt tmp/switch.txt

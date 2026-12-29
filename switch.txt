@@ -1,0 +1,10 @@
+Paley 19 n 3 normalized lists 17 critical (0, 1, 6) player 14
+Order 36 Gram checks per orientation 1296 core and winner checks 2834
+All positive lists checked 7140
+Reconstruction dimension 36 successive counts 8
+Reconstruction dimension 36 successive counts 8
+Paley 67 n 4 normalized lists 2080 critical (0, 1, 3, 30) player 8
+Order 84 Gram checks per orientation 7056 core and winner checks 13667
+All positive lists checked 1929501
+Paley 331 n 5 normalized lists 5881204 critical (0, 1, 3, 13, 78) player 263
+Order 348 Gram checks per orientation 121104 core and winner checks 152153
