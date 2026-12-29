@@ -13,6 +13,10 @@ Here $C$ is an absolute constant.
 
 Samuel Korsky's [*An Elementary Upper Bound for Schütte's Tournament Problem*](https://hexagonmath.org/pdf/2612.10986v2#page=1), dated 29 December 2026, gives the stronger upper bound $O(n^{5/3}2^n)$ in Theorem 1.1. His proof varies the domain of a binary linear system at different sites and records the right-hand sides modulo the images of the maps. The construction below uses random perturbations and weighted paths in trees of teams. Both approaches reduce the number of different failure events by linear algebra. The bound here retains an extra logarithm. The order of growth is still open.
 
+## When the random forest fails
+
+[A converse for the random forest](cluster.md) shows that the tournament fails with high probability if the perturbation spaces can be covered by subspaces with too small a sum of dimensions. In particular, lowering $D$ below order $n^{2/3}\ln n$ while keeping the other scales in the indicated range fails. The note also determines the asymptotic maximum rank deficit when varying the last children on fixed paths. Neither conclusion gives a lower bound for arbitrary tournaments. Run `make cluster` for the [exact checks](cluster.txt).
+
 ## Counting repetitions across levels
 
 [Aggregating the repetitions](forest.md) gives the bound $O(n^{5/3}\ln n\,2^n)$ stated at the start of this page. A single reserve can share results at many different depths. Weighting each branch by its remaining chances of success lets the second layer count the combined savings over all depths. Run `make forest` for the [exact checks](forest.txt).

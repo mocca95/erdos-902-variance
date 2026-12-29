@@ -543,3 +543,9 @@ forest:
 	@mkdir -p tmp
 	python3 -B forest.py > tmp/forest.txt
 	diff -u forest.txt tmp/forest.txt
+
+.PHONY: cluster
+cluster:
+	@mkdir -p tmp
+	python3 -B cluster.py > tmp/cluster.txt
+	diff -u cluster.txt tmp/cluster.txt
