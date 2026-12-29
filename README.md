@@ -17,6 +17,8 @@ Samuel Korsky's [*An Elementary Upper Bound for Schütte's Tournament Problem*](
 
 [A rank obstruction for random blocks](kblock.md) shows that the tournament fails with high probability in the model specified there when $D=o(n^{2/3})$, $g=\Omega(n/D)$ and $kg=O(D)$. This concerns changing the scales of the random construction. Korsky's original parameters are outside these failure regimes. Run `make kblock` for the [exact checks](kblock.txt).
 
+[Arbitrary fixed linear maps](kblockdet.md) still give failure with high probability for $D=o(n^{3/5})$ under the same budgets and the added hypothesis of at least $2^{D/2}$ copies per site and local label at level zero. This statement retains random bits in the games. Run `make kblockdet` for the [exact checks](kblockdet.txt).
+
 ## When the random forest fails
 
 [A converse for the random forest](cluster.md) shows that the tournament fails with high probability if the perturbation spaces can be covered by subspaces with too small a sum of dimensions. In particular, lowering $D$ below order $n^{2/3}\ln n$ while keeping the other scales in the indicated range fails. The note also determines the asymptotic maximum rank deficit when varying the last children on fixed paths. Neither conclusion gives a lower bound for arbitrary tournaments. Run `make cluster` for the [exact checks](cluster.txt).

@@ -1,0 +1,2 @@
+conditional parity bounds, including equalities 6752 3690
+copy second moments, minimum and maximum ratios 16 32/27 7/4
