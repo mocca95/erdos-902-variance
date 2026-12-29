@@ -6,7 +6,7 @@ A tournament of order at least $n$ has property $S_n$ if every $n$ players have 
 $$
           f(n)=O\!\left(n^{5/3}\ln n\,2^n\right).                  \tag{1}
 $$
-The order of growth remains open.
+The order of growth remains open. Samuel Korsky's [Theorem 1.1](https://hexagonmath.org/pdf/2612.10986v2#page=1) gives a stronger upper bound without the logarithm. This note gives a different construction.
 
 ## Idea
 
