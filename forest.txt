@@ -1,0 +1,4 @@
+Player subsets 511 subset/mark pairs 1125008 strict Jensen inequalities 452
+Conditional moment cases 990 under reverse mean bound 405 strict forward gains after truncation 684
+Three-depth removal histories 10773
+Leaves 16384 positive paths 3072 normalizer products 4 retained probability 911/3185 retained weighted mean 15/16

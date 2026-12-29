@@ -537,3 +537,9 @@ tree:
 	@mkdir -p tmp
 	python3 -B tree.py > tmp/tree.txt
 	diff -u tree.txt tmp/tree.txt
+
+.PHONY: forest
+forest:
+	@mkdir -p tmp
+	python3 -B forest.py > tmp/forest.txt
+	diff -u forest.txt tmp/forest.txt

@@ -4,14 +4,18 @@ Tony Montero Canete · 29 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted bounds, for sufficiently large $n$, are
 $$
-             (0.77663853515625-o(1))n2^n\le f(n)\le C n^{5/3}(\ln n)^{3/2}2^n .
+             (0.77663853515625-o(1))n2^n\le f(n)\le C n^{5/3}\ln n\,2^n .
 $$
 
 Here $C$ is an absolute constant.
 
+## Counting repetitions across levels
+
+[Aggregating the repetitions](forest.md) gives the upper bound above. A single reserve can share results at many different depths. Weighting each branch by its remaining chances of success lets the second layer count the combined savings over all depths. Run `make forest` for the [exact checks](forest.txt).
+
 ## Nested teams
 
-[Teams at the leaves of a tree](tree.md) give the upper bound above. At each level only the new differences between siblings need to contribute to the rank. Extra copies of the tree with some initial messages set to zero supply candidates for lists with several targets on a single tag. Run `make tree` for the [exact checks](tree.txt).
+[Teams at the leaves of a tree](tree.md) give $f(n)=O(n^{5/3}(\ln n)^{3/2}2^n)$. At each level only the new differences between siblings need to contribute to the rank. Extra copies of the tree with some initial messages set to zero supply candidates for lists with several targets on a single tag. Run `make tree` for the [exact checks](tree.txt).
 
 ## Two layers of teams
 
