@@ -417,3 +417,15 @@ guards:
 	@mkdir -p tmp
 	python3 -B guards.py > tmp/guards.txt
 	diff -u guards.txt tmp/guards.txt
+
+.PHONY: tables
+tables:
+	@mkdir -p tmp
+	python3 -B tables.py > tmp/tables.txt
+	diff -u tables.txt tmp/tables.txt
+
+.PHONY: three
+three:
+	@mkdir -p tmp
+	python3 -B three.py > tmp/three.txt
+	diff -u three.txt tmp/three.txt

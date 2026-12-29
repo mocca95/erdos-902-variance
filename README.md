@@ -4,10 +4,14 @@ Tony Montero Canete · 29 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted bounds, for sufficiently large $n$, are
 $$
-             (0.77663853515625-o(1))n2^n\le f(n)\le 0.5695\,n^2 2^n .
+             (0.77663853515625-o(1))n2^n\le f(n)\le 0.5342\,n^2 2^n .
 $$
 
 ## An upper bound from two translations
+
+The [binary construction with three groups of reserves](three.md) proves $f(n)\le .5342 n^2 2^n$ for all sufficiently large $n$. The two outcomes for a pair of main tags have negative correlation. A third group of players covers lists with too many repetitions of a tag. We show that when the same tag appears twice, the average logarithmic cost of beating the two players is exactly the cost of two fair games before occupied teams are removed. Run `make three` with Python 3.10+ for the [rational comparisons and finite tests](three.txt).
+
+The [five-element tables](tables.md) give $f(n)\le .55 n^2 2^n$ with two reserve populations. The number of winning positions in a table follows a six-point distribution. Run `make tables` with Python 3.10+ for the [rational comparisons and finite tests](tables.txt).
 
 The [construction with two reserve populations](guards.md) proves $f(n)\le .5695 n^2 2^n$ for all sufficiently large $n$. The first reserves cover lists concentrated on certain teams. A second population covers lists with many first reserves, and linear maps control how much the games of two candidates depend on one another. Only the event of failure for main candidates needs to be invariant under the translations in the final counting step. Run `make guards` with Python 3.10+ for the [rational comparisons and finite tests](guards.txt).
 

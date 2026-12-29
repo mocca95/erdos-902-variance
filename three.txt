@@ -1,0 +1,9 @@
+Rational comparisons passed. Rounded estimates
+L 0.4792305612  c 0.0000028854  kappa 0.0291463457  J 0.9999997115
+Reverse gains H 0.0005833342  M 0.0000028854  G 0.0000002885  guard rate (nats) 0.0000017803
+Small-list rate 0.4790812800  threshold 0.5341107983
+Projection sets 255 pairs with zero mean gain 28
+Orbit sizes with probe ranks 0 through 3 512 64 8 1
+Shared-probe tests 42 large common kernels 22
+Moment examples 5 main and guard table combinations 2336
+Reserve scenarios H, M and G 12

@@ -1,0 +1,9 @@
+Rational comparisons passed. Rounded estimates
+L 0.6926950003  kappa 0.0291463457  J 0.9999997115
+Reverse gains H 0.0001147358  G 0.0000002885  guard rate (nats) 0.0000017803
+Small-list rate 0.6925832310  threshold 0.5499683003
+Win probabilities 1/2 141/625 221/2500 47/1250 3/100
+Conditional bounds 282/625 221/564 94/221 75/94 1
+Table and shift cases, each checked for both winners 248
+Projection lists through zero checked by exact products 12951
+Tag experiments 5 main and guard tables 5120
