@@ -1,0 +1,3 @@
+Sizes at one scale 461 single large gain 406 bounded gains 50
+Two scales 121 retained 83 thinned 38 retained mass 861/1024
+Retained and thinned law, second moment 765033/52428800 hit 1397847/104857600

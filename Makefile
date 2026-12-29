@@ -525,3 +525,9 @@ classes:
 	@mkdir -p tmp
 	python3 -B classes.py > tmp/classes.txt
 	diff -u classes.txt tmp/classes.txt
+
+.PHONY: layers
+layers:
+	@mkdir -p tmp
+	python3 -B layers.py > tmp/layers.txt
+	diff -u layers.txt tmp/layers.txt
