@@ -1,0 +1,9 @@
+Rational comparisons passed. Rounded estimates
+L 0.7084079835  kappa 0.0291463457  j 0.9999971146
+Reverse gains H 0.0004176373  G 0.0000028854  guard rate (nats) 0.0000029507
+Small-list rate 0.7081479000  threshold 0.5693830902
+Normalized projection sets 163185 and one collinear example
+Orbit sizes with probe ranks 0, 1 and 2 2401 49 1
+Independent pairs with shared-probe constraints 2016 large common kernels 1
+Tag experiments 6 main and guard tables 98304
+Hyperplane weight examples 6

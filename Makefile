@@ -411,3 +411,9 @@ directions:
 	@mkdir -p tmp
 	python3 -B directions.py > tmp/directions.txt
 	diff -u directions.txt tmp/directions.txt
+
+.PHONY: guards
+guards:
+	@mkdir -p tmp
+	python3 -B guards.py > tmp/guards.txt
+	diff -u guards.txt tmp/guards.txt
