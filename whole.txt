@@ -1,0 +1,5 @@
+Rational comparisons passed. Rounded estimates
+Dimension 0.5849625007212  threshold 0.4559652969658  sample 0.4559673248718
+Retained-team mean and variance tests 192 occupancy profiles 256
+Singleton cutoffs 63 strict bounds ignoring repeated teams 9
+Translation and guard comparisons 8448 free actions 18

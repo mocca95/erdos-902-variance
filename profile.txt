@@ -1,0 +1,8 @@
+Rounded profiles checked 10000
+Complementary matrix tests 1875 reversed optimizations 1033
+Paley 7, label noise support 1 group size 1 C 0.85714286  label cost 0.84729786
+Paley 7, label noise support 1 group size 2 C 0.85714286  label cost 0.84729786
+Paley 7, label noise support 3 group size 1 C 0.52182857  label cost 0.31097821
+Paley 7, label noise support 3 group size 2 C 0.52182857  label cost 0.70895077
+Paley 7, label noise support 7 group size 1 C 0.12244898  label cost 0.00000000
+Paley 7, label noise support 7 group size 2 C 0.12244898  label cost 0.00000000

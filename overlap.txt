@@ -1,0 +1,6 @@
+Dimension 0 through n 4 ordered cases 57
+Dimension 1 through n 4 ordered cases 1593
+Dimension 2 through n 3 ordered cases 8153
+Dimension 3 through n 2 ordered cases 5457
+Shared circuit, incompatible and compatible offsets 127/512 235/512
+Disjoint bases, joint and one-sided bound 5764801/16777216 2401/4096

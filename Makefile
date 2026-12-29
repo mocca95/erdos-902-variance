@@ -447,3 +447,21 @@ active:
 	@mkdir -p tmp
 	python3 -B active.py > tmp/active.txt
 	diff -u active.txt tmp/active.txt
+
+.PHONY: overlap
+overlap:
+	@mkdir -p tmp
+	python3 -B overlap.py > tmp/overlap.txt
+	diff -u overlap.txt tmp/overlap.txt
+
+.PHONY: profile
+profile:
+	@mkdir -p tmp
+	python3 -B profile.py > tmp/profile.txt
+	diff -u profile.txt tmp/profile.txt
+
+.PHONY: whole
+whole:
+	@mkdir -p tmp
+	python3 -B whole.py > tmp/whole.txt
+	diff -u whole.txt tmp/whole.txt

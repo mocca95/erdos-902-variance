@@ -4,10 +4,19 @@ Tony Montero Canete · 29 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted bounds, for sufficiently large $n$, are
 $$
-             (0.77663853515625-o(1))n2^n\le f(n)\le 0.47608\,n^2 2^n .
+             (0.77663853515625-o(1))n2^n\le f(n)\le 0.45597\,n^2 2^n .
 $$
 
 ## An upper bound from two translations
+
+[Reserves with one result per team](whole.md) give
+$$
+      \limsup_{n\to\infty}\frac{f(n)}{n^2 2^n}
+          \le (1-\log_2^2(3/2))\ln 2=.4559652969658\ldots .
+$$
+Each such reserve plays one shared game against a whole team. As candidates they handle lists concentrated in few teams. Conditioning on their games leaves enough teams for the main candidates because the number of teams now grows exponentially. Run `make whole` for the [rational comparisons and finite tests](whole.txt).
+
+[An order threshold for independent tables](overlap.md) proves a converse for the earlier active team construction. For each fixed admissible dimension ratio $a$, below the coefficient $(1-a^2)\ln 2$ that construction fails with high probability. The proof uses a weighted second moment over pairs of target lists and permits pair-dependent linear projections. It also gives weaker thresholds for arbitrary random matrices between tags under the stated independence assumptions. Run `make overlap` for the [exact comparisons](overlap.txt).
 
 The [active team argument](active.md) proves
 $$
@@ -39,6 +48,8 @@ The [fixed-field construction](hyperplanes.md) lowers the coefficient of $n^2 2^
 The [growing-field variant](symmetry.md) uses a single translation by a symmetric matrix and a sparse set of guaranteed wins. It has a smaller saving of order $n^2 2^n/\log n$. Run `make hyperplanes symmetry` for the [rational comparisons and finite tests](hyperplanes.txt) and the [variant's checks](symmetry.txt).
 
 ## A lower bound from coupled observations
+
+[Groups of targets and block ranks](profile.md) gives restrictions for arbitrary $S_n$ tournaments. For $M=O(n2^n)$ and any partition into $m$ teams, a subset of size $\Omega(M)$ has average real block rank $\Omega(n/(1+\ln m)^2)$, weighted by team sizes and including diagonal blocks. The note also characterizes the profiles that satisfy a complementary matrix inequality and shows why the logarithmic profile is extremal. Run `make profile` for the [finite tests](profile.txt).
 
 [Pairing unequal signal strengths](paired.md) gives $0.77663853515625$ for tournaments and for the geometric mean of the part sizes in the bipartite problem below. The two strengths follow a decreasing piecewise linear curve. The final section shows why these scalar inequalities alone admit constant increments at large depths. Run `make paired` for the [rational comparisons and finite tests](paired.txt) and the [limitation](pairlimit.txt).
 
