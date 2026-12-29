@@ -1,0 +1,9 @@
+Guard exposures 324 mean truncated weight 9477/10000
+Reserve class multisets 69 strict gains 65
+Tuple length 2 ordered map lists 4722366482869645213696 count vectors 31640
+  Mean weight sum 109375/262144 tuple moment 5126953125/34359738368 tail 631/4722366482869645213696
+Tuple length 3 ordered map lists 1048576 count vectors 15504
+  Mean weight sum 252105/32768 tuple moment 1495481875632045/4398046511104 tail 36151/1048576
+Coset True outside 54/125 bound 108/125 inside 147/125 class bound 39/25 hit 424265499/976562500
+Coset False outside 136/125 bound 108/125 inside 147/125 class bound 39/25 hit 23247/62500
+Translations 16 of 65536 nonzero candidate shifts 56

@@ -519,3 +519,9 @@ grouped:
 	@mkdir -p tmp
 	python3 -B grouped.py > tmp/grouped.txt
 	diff -u grouped.txt tmp/grouped.txt
+
+.PHONY: classes
+classes:
+	@mkdir -p tmp
+	python3 -B classes.py > tmp/classes.txt
+	diff -u classes.txt tmp/classes.txt

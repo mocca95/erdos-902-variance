@@ -4,8 +4,14 @@ Tony Montero Canete · 29 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted bounds, for sufficiently large $n$, are
 $$
-             (0.77663853515625-o(1))n2^n\le f(n)\le (3+o(1))n^{39/20} 2^n .
+             (0.77663853515625-o(1))n2^n\le f(n)\le C n^{11/6}\ln n\,2^n .
 $$
+
+Here $C$ is an absolute constant.
+
+## Sharing guard maps
+
+[Guard classes](classes.md) give the upper bound above. A reserve can play one game against a whole marked class. This handles lists concentrated in few classes. For the other lists, a sum over possible differences of two winning labels permits much smaller guard maps. Run `make classes` for [the new checks](classes.txt).
 
 ## A power saving in the upper bound
 
