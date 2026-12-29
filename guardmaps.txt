@@ -1,0 +1,7 @@
+Rational comparisons passed. Rounded estimates
+L 0.623117702  W 0.601171498  eta 0.041958246  gamma 0.735005421  xi 0.091160778
+Main threshold 0.424116659  total 0.426990000
+Guard map averages 119
+Arithmetic means 14004 two-point laws 14
+Conditional table and guard checks 216
+Index comparisons 8448 free actions 70 with incomplete team span tested 16

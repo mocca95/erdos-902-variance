@@ -1,0 +1,4 @@
+Subspaces 67 restricted character checks 3216
+Main tag bounds 192 strict 150
+Guard collisions 1360 at most one private index 470
+Lists of differences 32768 exceptional 2948

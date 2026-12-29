@@ -465,3 +465,15 @@ whole:
 	@mkdir -p tmp
 	python3 -B whole.py > tmp/whole.txt
 	diff -u whole.txt tmp/whole.txt
+
+.PHONY: guardmaps
+guardmaps:
+	@mkdir -p tmp
+	python3 -B guardmaps.py > tmp/guardmaps.txt
+	diff -u guardmaps.txt tmp/guardmaps.txt
+
+.PHONY: slice
+slice:
+	@mkdir -p tmp
+	python3 -B slice.py > tmp/slice.txt
+	diff -u slice.txt tmp/slice.txt

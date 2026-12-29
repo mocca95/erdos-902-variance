@@ -4,10 +4,18 @@ Tony Montero Canete · 29 December 2026 · **Partial results for [Erdős problem
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted bounds, for sufficiently large $n$, are
 $$
-             (0.77663853515625-o(1))n2^n\le f(n)\le 0.45597\,n^2 2^n .
+             (0.77663853515625-o(1))n2^n\le f(n)\le 0.427\,n^2 2^n .
 $$
 
 ## An upper bound from two translations
+
+[Using guard maps](guardmaps.md) gives
+$$
+          \limsup_{n\to\infty}\frac{f(n)}{n^2 2^n}\le .42699 .
+$$
+A guard checks a linear image of each main player's label. Its game against a reserve depends on whether the map kills the reserve's direction. Thus a listed guard either distinguishes two possible winners or makes it easier for a reserve to beat the list. A quadratic lower bound on the arithmetic mean of the main win probabilities handles short lists of reserves. Run `make guardmaps` for the [rational comparisons and finite tests](guardmaps.txt).
+
+[Tests in a subspace of logarithmic codimension](slice.md) prove that $a\le\log_2(2\alpha)$ is necessary in the indicated random model. Here $a$ is the limiting ratio of label dimension to $n$ and $\alpha$ is the success probability of a hyperplane reserve on a perpendicular team. This condition still applies with the additional guards specified there. Combined with the overlap argument it explains the limiting constant of the earlier whole-team model. Run `make slice` for the [finite tests](slice.txt).
 
 [Reserves with one result per team](whole.md) give
 $$
