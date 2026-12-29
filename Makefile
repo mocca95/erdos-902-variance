@@ -561,3 +561,9 @@ kblockdet:
 	@mkdir -p tmp
 	python3 -B kblockdet.py > tmp/kblockdet.txt
 	diff -u kblockdet.txt tmp/kblockdet.txt
+
+.PHONY: kblockcover
+kblockcover:
+	@mkdir -p tmp
+	python3 -B kblockcover.py > tmp/kblockcover.txt
+	diff -u kblockcover.txt tmp/kblockcover.txt

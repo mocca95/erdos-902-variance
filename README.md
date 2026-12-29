@@ -19,6 +19,8 @@ Samuel Korsky's [*An Elementary Upper Bound for Schütte's Tournament Problem*](
 
 [Arbitrary fixed linear maps](kblockdet.md) still give failure with high probability for $D=o(n^{3/5})$ under the same budgets and the added hypothesis of at least $2^{D/2}$ copies per site and local label at level zero. This statement retains random bits in the games. Run `make kblockdet` for the [exact checks](kblockdet.txt).
 
+[Intersecting domains within blocks](kblockcover.md) extends the fixed-map obstruction to $D=o(n^{2/3})$ with the same hypotheses on copies and budgets. The directions needed at each level can be shared by clusters of sites. Run `make kblockcover` for the [exact checks](kblockcover.txt).
+
 ## When the random forest fails
 
 [A converse for the random forest](cluster.md) shows that the tournament fails with high probability if the perturbation spaces can be covered by subspaces with too small a sum of dimensions. In particular, lowering $D$ below order $n^{2/3}\ln n$ while keeping the other scales in the indicated range fails. The note also determines the asymptotic maximum rank deficit when varying the last children on fixed paths. Neither conclusion gives a lower bound for arbitrary tournaments. Run `make cluster` for the [exact checks](cluster.txt).
