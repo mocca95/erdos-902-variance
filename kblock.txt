@@ -1,0 +1,6 @@
+disjoint-set dependence checks 4096
+auxiliary label pairs by distance 27 162 324 216
+joint kernel tests for dimensions 1 and 2 2401 2401
+map and label choices, overlap moments 2304 27
+subspace intersection tail bounds 18
+external second moments, including ratios above one 196 33

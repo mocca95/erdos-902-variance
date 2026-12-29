@@ -549,3 +549,9 @@ cluster:
 	@mkdir -p tmp
 	python3 -B cluster.py > tmp/cluster.txt
 	diff -u cluster.txt tmp/cluster.txt
+
+.PHONY: kblock
+kblock:
+	@mkdir -p tmp
+	python3 -B kblock.py > tmp/kblock.txt
+	diff -u kblock.txt tmp/kblock.txt
