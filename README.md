@@ -7,6 +7,10 @@ $$
              (0.77663853515625-o(1))n2^n\le f(n)\le 0.427\,n^2 2^n .
 $$
 
+## A restriction on the random construction
+
+[Two triples of reserves](triples.md) rule out an order of $o(n^2 2^n)$ with nonvanishing probability in the specified random model. The table correlation and reserve probabilities can depend on $n$. The proof uses teams in a subspace or starts a test with six reserve players. It requires the stated bias, population and guard assumptions. Run `make triples` for the [exact checks](triples.txt).
+
 ## An upper bound from two translations
 
 [Using guard maps](guardmaps.md) gives
@@ -56,6 +60,8 @@ The [fixed-field construction](hyperplanes.md) lowers the coefficient of $n^2 2^
 The [growing-field variant](symmetry.md) uses a single translation by a symmetric matrix and a sparse set of guaranteed wins. It has a smaller saving of order $n^2 2^n/\log n$. Run `make hyperplanes symmetry` for the [rational comparisons and finite tests](hyperplanes.txt) and the [variant's checks](symmetry.txt).
 
 ## A lower bound from coupled observations
+
+[The spectrum after a randomized message](spectral.md) bounds all singular values together under a single sampling law. With $S_n$ and $M=O(n2^n)$, even after a message of information $O(\ln n)$, approximating the sign rows with a fixed mean square saving requires expected real rank $\Omega(n^2/\ln n)$. The proof compares the two halves of a sample after randomly masking individual observations. Run `make spectral` for the [finite tests](spectral.txt).
 
 [Groups of targets and block ranks](profile.md) gives restrictions for arbitrary $S_n$ tournaments. For $M=O(n2^n)$ and any partition into $m$ teams, a subset of size $\Omega(M)$ has average real block rank $\Omega(n/(1+\ln m)^2)$, weighted by team sizes and including diagonal blocks. The note also characterizes the profiles that satisfy a complementary matrix inequality and shows why the logarithmic profile is extremal. Run `make profile` for the [finite tests](profile.txt).
 

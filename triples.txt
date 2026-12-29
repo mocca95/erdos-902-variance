@@ -1,0 +1,7 @@
+Rational comparisons passed, ln 2 between 56/81 and 1123/1620
+Perpendicular directions and counts of projections {2: 9, 4: 6, 6: 1}
+Common tags 0 joint given reserve wins 9388534138727821009/10485760000000000000000 upper 1/1024
+Common tags 4 joint given reserve wins 772869106137197/327680000000000000 upper 1/64
+Common tags 9 joint given reserve wins 2651081733/512000000000 upper 1/2
+Sharp positive joint bounds 6
+Different winning labels required, joint given reserve wins 1/32

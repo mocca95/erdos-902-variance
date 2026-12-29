@@ -477,3 +477,15 @@ slice:
 	@mkdir -p tmp
 	python3 -B slice.py > tmp/slice.txt
 	diff -u slice.txt tmp/slice.txt
+
+.PHONY: triples
+triples:
+	@mkdir -p tmp
+	python3 -B triples.py > tmp/triples.txt
+	diff -u triples.txt tmp/triples.txt
+
+.PHONY: spectral
+spectral:
+	@mkdir -p tmp
+	python3 -B spectral.py > tmp/spectral.txt
+	diff -u spectral.txt tmp/spectral.txt
