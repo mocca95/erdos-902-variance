@@ -588,3 +588,9 @@ netbias:
 	@mkdir -p tmp
 	python3 -B netbias.py > tmp/netbias.txt
 	diff -u netbias.txt tmp/netbias.txt
+
+.PHONY: sitecode
+sitecode:
+	@mkdir -p tmp
+	python3 -B sitecode.py > tmp/sitecode.txt
+	diff -u sitecode.txt tmp/sitecode.txt

@@ -21,6 +21,8 @@ Samuel Korsky's [*An Elementary Upper Bound for Schütte's Tournament Problem*](
 
 [Arbitrary auxiliary biases](netbias.md) preserve the same necessary order in this random model. A test using only auxiliary targets forces a positive advantage on a balanced list. Mixed lists then bound the size of that advantage. Run `make netbias` for the [exact checks](netbias.txt).
 
+[Products of codes for the sites](sitecode.md) give a way to compress the information about domain changes. Even with fixed maps and domains, when the specified description costs $O(nD)$ bits at each fixed level, the same order lower bound holds. The proof uses the compression to find small subspaces meeting many domains simultaneously. Run `make sitecode` for the [exact checks](sitecode.txt).
+
 ## Changing the parameters of the block construction
 
 [A rank obstruction for random blocks](kblock.md) shows that the tournament fails with high probability in the model specified there when $D=o(n^{2/3})$, $g=\Omega(n/D)$ and $kg=O(D)$. This concerns changing the scales of the random construction. Korsky's original parameters are outside these failure regimes. Run `make kblock` for the [exact checks](kblock.txt).

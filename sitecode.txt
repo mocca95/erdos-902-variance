@@ -1,0 +1,7 @@
+product ranks [(1, 9), (2, 720), (3, 3888), (4, 1944)] lists of pairs 6561
+batch dimension 1 draws 2 total defects 1
+batch dimension 2 draws 16 total defects 11
+batch dimension 3 draws 512 total defects 395
+batch dimension 4 draws 65536 total defects 53179
+batch inequalities 76832 equalities 13692 projection drops 24010
+map pairs 2256 independent at all sites 579 nontrivial local choices 555 restricted kernels 2220
