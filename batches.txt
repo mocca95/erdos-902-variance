@@ -1,0 +1,4 @@
+spanning domains, affine maps, failures to span, successful lifts, misses
+149 610304 211744 3165184 23296
+good maps, bad maps, batch pairs, probe dimensions
+161 31 36864 5

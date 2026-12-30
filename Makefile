@@ -612,3 +612,21 @@ planted:
 	@mkdir -p tmp
 	python3 -B planted.py > tmp/planted.txt
 	diff -u planted.txt tmp/planted.txt
+
+.PHONY: copies
+copies:
+	@mkdir -p tmp
+	python3 -B copies.py > tmp/copies.txt
+	diff -u copies.txt tmp/copies.txt
+
+.PHONY: packings
+packings:
+	@mkdir -p tmp
+	python3 -B packings.py > tmp/packings.txt
+	diff -u packings.txt tmp/packings.txt
+
+.PHONY: batches
+batches:
+	@mkdir -p tmp
+	python3 -B batches.py > tmp/batches.txt
+	diff -u batches.txt tmp/batches.txt

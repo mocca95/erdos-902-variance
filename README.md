@@ -13,6 +13,22 @@ Here $C$ is an absolute constant.
 
 Samuel Korsky's [*An Elementary Upper Bound for Schütte's Tournament Problem*](https://hexagonmath.org/pdf/2612.10986v2#page=1), dated 29 December 2026, gives the stronger upper bound $O(n^{5/3}2^n)$ in Theorem 1.1. His proof varies the domain of a binary linear system at different sites and records the right-hand sides modulo the images of the maps. The construction below uses random perturbations and weighted paths in trees of teams. Both approaches reduce the number of different failure events by linear algebra. The bound here retains an extra logarithm. The order of growth is still open.
 
+## Disjoint sets of common predecessors
+
+[The packing estimate](packings.md) concerns families of $t$-sets whose sets of common predecessors are nonempty and pairwise disjoint. Every $S_n$ tournament of order $M$ has such a family of size $\Omega(n4^t/M)$. In a fair random tournament with $M=2^n n^{O(1)}$ and $t/n\to\alpha\in(1/2,1)$ the maximum size is
+$$
+                 (1+o(1))\,\frac{2t\ln M}{M}\,4^t
+$$
+with probability tending to one. The proof also covers the transition for $t$ near $n/2$. This random estimate does not require $S_n$. Run `make packings` for the [checks](packings.txt).
+
+## Changing games after duplication
+
+[Prediction from classes](copies.md) bounds how many games must change if each of $m$ players is replaced by $2^k$ copies to produce an $S_n$ tournament of order $M=O(n2^n)$, with $\ln n=o(k)$ and $k=o(n)$. Under the maximum outdegree bound $(1/2+O(1/n))M$, the fraction of games between classes that must change is $\Omega(k/(n\ln(n/k)))$. Without a degree bound it is at least $\exp(-(B+o(1))n/k)$ where $B=\ln(M/((n+1)2^{n-1}))$. This second bound also applies to the uniform error of an arbitrary prediction given the class of one player and the identity of the other. Run `make copies` for the [checks](copies.txt).
+
+## Affine teams with missing labels
+
+[Choosing targets in batches](batches.md) extends the [bound for full binary teams](teams.tex) to arbitrary dense subsets on both sides of each comparison. In an ordinary $S_n$ tournament with each team containing at least $c2^n$ players in dimension $n+O(1)$ and with separately affine games between distinct teams, there must be at least $(1/2-o(1))n\ln n$ teams. The coefficient increases to one under the additional condition on hyperplanes in the note. Run `make batches` for the [checks](batches.txt).
+
 ## How many players can lose at most k games against a set?
 
 [Uniform bounds](uniform.md) show that for every fixed $\alpha_0<1/2$ with $\alpha_0>0$ there is an $S_n$ tournament of order $M=\Theta_{\alpha_0}(n^{5/3}2^n)$ where every $n$-set has at least

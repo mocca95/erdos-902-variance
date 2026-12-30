@@ -1,0 +1,10 @@
+Paley 3, S_1, weighted constructions: 3
+Paley 7, S_2, weighted constructions: 48
+Paley 19, S_3, weighted constructions: 50435
+Increasing events, checks and equalities: (8855, 1631)
+Covariance, t=2, r=2, pool=5, checks and equalities: (30, 30)
+Covariance, t=2, r=3, pool=7, checks and equalities: (630, 0)
+Covariance, t=2, r=4, pool=9, checks and equalities: (22680, 0)
+Covariance, t=3, r=3, pool=10, checks and equalities: (16800, 0)
+Covariance, t=4, r=3, pool=12, checks and equalities: (34650, 0)
+Nonzero contributions in four overlap types: 752474 650251 60207 19727

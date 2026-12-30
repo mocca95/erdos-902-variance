@@ -1,0 +1,3 @@
+order 7 strength 2 uniform fixed point True rules 327 nonempty balls 814
+order 8 strength 2 uniform fixed point False rules 327 nonempty balls 1815
+order 19 strength 3 uniform fixed point True rules 327 nonempty balls 380
