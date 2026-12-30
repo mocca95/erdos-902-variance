@@ -19,6 +19,8 @@ Samuel Korsky's [*An Elementary Upper Bound for Schütte's Tournament Problem*](
 
 [The auxiliary games](bias.md) force a lower bound on the outside bias and then on the length of a local label. [Independent random domains](projection.md) force an upper bound on the product of the label length and the codimension. These restrictions follow from the failure probability of the tournament. Run `make threshold` for the [bias tests](bias.txt), [projection tests](projection.txt) and related checks below.
 
+[Arbitrary auxiliary biases](netbias.md) preserve the same necessary order in this random model. A test using only auxiliary targets forces a positive advantage on a balanced list. Mixed lists then bound the size of that advantage. Run `make netbias` for the [exact checks](netbias.txt).
+
 ## Changing the parameters of the block construction
 
 [A rank obstruction for random blocks](kblock.md) shows that the tournament fails with high probability in the model specified there when $D=o(n^{2/3})$, $g=\Omega(n/D)$ and $kg=O(D)$. This concerns changing the scales of the random construction. Korsky's original parameters are outside these failure regimes. Run `make kblock` for the [exact checks](kblock.txt).

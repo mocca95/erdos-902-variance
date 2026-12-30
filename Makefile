@@ -582,3 +582,9 @@ projection:
 
 .PHONY: threshold
 threshold: bias projection kblock kblockdet kblockcover
+
+.PHONY: netbias
+netbias:
+	@mkdir -p tmp
+	python3 -B netbias.py > tmp/netbias.txt
+	diff -u netbias.txt tmp/netbias.txt

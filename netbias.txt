@@ -1,0 +1,4 @@
+balanced bounds 4000 exact complete rounds 250
+B only mean 6601/1024 second moment ratio 375744849/348585608
+mixed, no active group mean 3921/512 second moment ratio 3485273/3416498
+mixed, one active group mean 11763/2048 second moment ratio 103349147/92245446
