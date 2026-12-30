@@ -1,6 +1,6 @@
 # Bounds and construction limits for Schütte’s tournament problem
 
-Tony Montero Canete · 29 December 2026 · **Partial results for [Erdős problem 902](https://erdosproblemaday.com/problem/902)**
+Tony Montero Canete · 30 December 2026 · **Partial results for [Erdős problem 902](https://erdosproblemaday.com/problem/902)**
 
 A tournament of order $M \ge n$ has $S_n$ if every $n$-set has a common predecessor. Let $f(n)$ be the minimum possible order. The order of growth remains open. Our current unrestricted bounds, for sufficiently large $n$, are
 $$
@@ -12,6 +12,12 @@ Here $C$ is an absolute constant.
 ## Related result
 
 Samuel Korsky's [*An Elementary Upper Bound for Schütte's Tournament Problem*](https://hexagonmath.org/pdf/2612.10986v2#page=1), dated 29 December 2026, gives the stronger upper bound $O(n^{5/3}2^n)$ in Theorem 1.1. His proof varies the domain of a binary linear system at different sites and records the right-hand sides modulo the images of the maps. The construction below uses random perturbations and weighted paths in trees of teams. Both approaches reduce the number of different failure events by linear algebra. The bound here retains an extra logarithm. The order of growth is still open.
+
+## The sharp order for a random block model
+
+[The model threshold](threshold.md) is $\Theta(n^{5/3}2^n)$ for success probability bounded away from zero under the specified sampling, level sizes and auxiliary game rules. This result uses the upper construction of Korsky. The lower bound for this model also forces the scales of the block width, label length, codimension and bias at this order. It does not settle the order for arbitrary tournaments.
+
+[The auxiliary games](bias.md) force a lower bound on the outside bias and then on the length of a local label. [Independent random domains](projection.md) force an upper bound on the product of the label length and the codimension. These restrictions follow from the failure probability of the tournament. Run `make threshold` for the [bias tests](bias.txt), [projection tests](projection.txt) and related checks below.
 
 ## Changing the parameters of the block construction
 

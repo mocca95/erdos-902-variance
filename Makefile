@@ -567,3 +567,18 @@ kblockcover:
 	@mkdir -p tmp
 	python3 -B kblockcover.py > tmp/kblockcover.txt
 	diff -u kblockcover.txt tmp/kblockcover.txt
+
+.PHONY: bias
+bias:
+	@mkdir -p tmp
+	python3 -B bias.py > tmp/bias.txt
+	diff -u bias.txt tmp/bias.txt
+
+.PHONY: projection
+projection:
+	@mkdir -p tmp
+	python3 -B projection.py > tmp/projection.txt
+	diff -u projection.txt tmp/projection.txt
+
+.PHONY: threshold
+threshold: bias projection kblock kblockdet kblockcover
