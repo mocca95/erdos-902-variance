@@ -600,3 +600,15 @@ stability:
 	@mkdir -p tmp
 	python3 -B stability.py > tmp/stability.txt
 	diff -u stability.txt tmp/stability.txt
+
+.PHONY: uniform
+uniform:
+	@mkdir -p tmp
+	python3 -B uniform.py > tmp/uniform.txt
+	diff -u uniform.txt tmp/uniform.txt
+
+.PHONY: planted
+planted:
+	@mkdir -p tmp
+	python3 -B planted.py > tmp/planted.txt
+	diff -u planted.txt tmp/planted.txt

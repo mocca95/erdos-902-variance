@@ -1,0 +1,10 @@
+Paley sets 990 deletion bounds 8805
+ratio checks 123725
+twin winner checks 68276 tests with repeated projections 1406
+alpha 0.1 limiting exponent 0.1 first j with R_j >= 1 at n=1000 100
+alpha 0.2 limiting exponent 0.2 first j with R_j >= 1 at n=1000 200
+alpha 0.25 limiting exponent 0.262879 first j with R_j >= 1 at n=1000 263
+alpha 0.3 limiting exponent 0.364732 first j with R_j >= 1 at n=1000 365
+alpha 0.35 limiting exponent 0.49142 first j with R_j >= 1 at n=1000 491
+alpha 0.4 limiting exponent 0.640272 first j with R_j >= 1 at n=1000 640
+alpha 0.45 limiting exponent 0.810017 first j with R_j >= 1 at n=1000 810

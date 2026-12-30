@@ -13,11 +13,21 @@ Here $C$ is an absolute constant.
 
 Samuel Korsky's [*An Elementary Upper Bound for Schütte's Tournament Problem*](https://hexagonmath.org/pdf/2612.10986v2#page=1), dated 29 December 2026, gives the stronger upper bound $O(n^{5/3}2^n)$ in Theorem 1.1. His proof varies the domain of a binary linear system at different sites and records the right-hand sides modulo the images of the maps. The construction below uses random perturbations and weighted paths in trees of teams. Both approaches reduce the number of different failure events by linear algebra. The bound here retains an extra logarithm. The order of growth is still open.
 
+## How many players can lose at most k games against a set?
+
+[Uniform bounds](uniform.md) show that for every fixed $\alpha_0<1/2$ with $\alpha_0>0$ there is an $S_n$ tournament of order $M=\Theta_{\alpha_0}(n^{5/3}2^n)$ where every $n$-set has at least
+$$
+          c_{\alpha_0}\,M\,2^{-n}\sum_{j=0}^k\binom nj
+$$
+outside players losing at most $k$ games against it, simultaneously for all integers $0\le k\le\alpha_0 n$. This modifies Korsky's construction. In every tournament and for each $k$ separately, some $n$-set has at most the same quantity with the constant replaced by one. In particular these bounds match up to a constant for the maximum possible minimum at that order. Run `make uniform` for the [checks](uniform.txt).
+
+[One exceptional set](planted.md) can have exponentially fewer such players. For fixed $0<\alpha<1/2$ and strictly fewer than $\alpha n$ losses, we determine the smallest possible exponential rate over tournaments with $S_n$ and order $2^n n^{O(1)}$. Examples attain this rate up to polynomial factors at order $O(n^{5/3}2^n)$. Run `make planted` for the [checks](planted.txt).
+
 ## Changing targets in arbitrary tournaments
 
 [Common predecessors after changing targets](stability.md) gives many $n$-sets with at most $(C-1/2+o(1))n$ common predecessors when the order is $Cn2^n$ and $C=O(n^{2/3})$. They can be chosen so that changing up to $K$ entries can decrease the count by at most $o(n)$, for $CK=o(n)$. An iterated bound improves the cutoff further for bounded $C$.
 
-For a prescribed group of players, how large can it be if we want each member to lose to at least $\alpha n$ of the same $n$ targets? For fixed $0<\alpha<1/2$ the [sharp exponential rate](stability.md#the-endpoint-for-losses-alone) is $I=\ln 2-H(\alpha)$, with binary entropy in nats. Under the same order bound, a group of size at most $n^{5/6}e^{In}$ always admits such targets for large $n$. Above the exponential rate there are counterexamples from Korsky's construction. Run `make stability` for the [checks](stability.txt).
+For a prescribed group of players, how large can it be if we want each member to lose to at least $\alpha n$ of the same $n$ targets? For fixed $0<\alpha<1/2$ the [sharp exponential rate](stability.md#the-endpoint-for-losses-alone) is $I=\ln 2-H(\alpha)$, with binary entropy in nats. Under the same order bound, a group of size at most $n^{5/6}e^{In}$ always admits such targets for large $n$. The [uniform bounds](uniform.md) give counterexamples with a group of size $O_\alpha(n^{5/2}e^{In})$. Run `make stability` for the [checks](stability.txt).
 
 ## The sharp order for a random block model
 

@@ -1,0 +1,4 @@
+five-player tournaments 1024 paths 20480 steps 71680 tight 0
+spaces 374 weight identities 47872
+product ball tests 80000 larger translates 3829 max ratio 3
+recorded loss histograms 3840
