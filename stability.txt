@@ -1,0 +1,11 @@
+rational binomial tail comparisons 21420
+priority 7 2 1 prefixes 588 complete 420 no choice 0
+priority 19 3 1 prefixes 820116 complete 758214 no choice 0
+priority 19 3 2 prefixes 233586 complete 199044 no choice 0
+order 7 minima [3, 1] probes 56 penalties 84 changed 0 comparisons 1470
+order 19 minima [9, 4, 1] probes 3629 penalties 3420 changed 1192 comparisons 1749558
+multiplicity patterns 2713 conditional bounds 13565 equalities for 1/m 100
+numerical C 0.78 inverse at depths 1, 8, 14 0.46407 0.02582 0.02184
+numerical C 1.0 inverse at depths 1, 8, 14 0.70618 0.41508 0.41271
+numerical C 2.0 inverse at depths 1, 8, 14 1.73199 1.47497 1.47301
+numerical C 10.0 inverse at depths 1, 8, 14 9.74679 9.4976 9.49568

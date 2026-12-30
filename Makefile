@@ -594,3 +594,9 @@ sitecode:
 	@mkdir -p tmp
 	python3 -B sitecode.py > tmp/sitecode.txt
 	diff -u sitecode.txt tmp/sitecode.txt
+
+.PHONY: stability
+stability:
+	@mkdir -p tmp
+	python3 -B stability.py > tmp/stability.txt
+	diff -u stability.txt tmp/stability.txt
